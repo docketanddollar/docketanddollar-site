@@ -35,17 +35,17 @@ _EVRG = dict(src="Evergy 10-K for 2025, liquidity section", url="https://www.sec
 _SRE = dict(src="Sempra 10-K for 2025, credit ratings section", url="https://www.sec.gov/Archives/edgar/data/86521/000103220826000010/sre-20251231.htm", asof="Dec 31, 2025 (10-K)", basis="issuer")
 _NG = dict(basis="long-term", asof="Nov 5, 2026", src="National Grid investor relations, credit ratings page", url="https://www.nationalgrid.com/investors/debt-investors/credit-ratings")
 def _fwp(co, url, day, basis): return dict(src=f"{co} bond term sheet filed with the SEC (expected ratings)", url=url, asof=day, basis=basis)
-_PAC = dict(_fwp("PacifiCorp", "https://www.sec.gov/Archives/edgar/data/75594/000110465926033405/tm268502d3_fwp.htm", "Mar 23, 2026", "first mortgage bonds"), moodys="A3, negative", sp="BBB+, negative", fitch="")
+_PAC = dict(_fwp("PacifiCorp", "https://www.sec.gov/Archives/edgar/data/75594/000110465926033405/tm268502d3_fwp.htm", "Mar 23, 2026", "first mortgage bond"), moodys="A3, negative", sp="BBB+, negative", fitch="")
 RATINGS = {
  "hawaiian-electric": dict(src="Hawaiian Electric, key performance metrics: financial", url="https://www.hawaiianelectric.com/about-us/key-performance-metrics/financial", asof="Jul 22, 2026 (latest action listed)", basis="issuer", moodys="Ba1, stable", sp="BB-, stable", fitch="BB-, positive"),
- "midamerican-energy": dict(_fwp("MidAmerican Energy", "https://www.sec.gov/Archives/edgar/data/928576/000119312525262760/d33959dfwp.htm", "Nov 3, 2025", "first mortgage bonds"), moodys="Aa2, stable", sp="A, stable", fitch=""),
+ "midamerican-energy": dict(_fwp("MidAmerican Energy", "https://www.sec.gov/Archives/edgar/data/928576/000119312525262760/d33959dfwp.htm", "Nov 3, 2025", "first mortgage bond"), moodys="Aa2, stable", sp="A, stable", fitch=""),
  "georgia-power": dict(_fwp("Georgia Power", "https://www.sec.gov/Archives/edgar/data/41091/000004109126000012/gpc2026bfixedratefwp.htm", "May 19, 2026", "senior unsecured"), moodys="A3, stable", sp="A, stable", fitch="A, stable"),
  "alabama-power": dict(_fwp("Alabama Power", "https://www.sec.gov/Archives/edgar/data/3153/000000315325000022/apc2025csnfwp.htm", "Sep 2, 2025", "senior unsecured"), moodys="A1, stable", sp="A, stable", fitch="A+, stable"),
  "mississippi-power": dict(_fwp("Mississippi Power", "https://www.sec.gov/Archives/edgar/data/66904/000006690426000004/mpc2026aqrpnotesfwp.htm", "Feb 27, 2026", "senior unsecured"), moodys="A3, stable", sp="A-, stable", fitch="A, stable"),
- "dte-electric": dict(_fwp("DTE Electric", "https://www.sec.gov/Archives/edgar/data/28385/000119312526463669/d175221dfwp.htm", "Nov 16, 2026", "mortgage bonds"), moodys="Aa3, negative", sp="A, stable", fitch="A+, stable"),
+ "dte-electric": dict(_fwp("DTE Electric", "https://www.sec.gov/Archives/edgar/data/28385/000119312526463669/d175221dfwp.htm", "Nov 16, 2026", "mortgage bond"), moodys="Aa3, negative", sp="A, stable", fitch="A+, stable"),
  "pacific-power": _PAC, "rocky-mountain-power": _PAC,
- "nevada-power": dict(_fwp("Nevada Power", "https://www.sec.gov/Archives/edgar/data/71180/000110465926129136/tm2629719d3_fwp.htm", "Nov 17, 2026", "mortgage bonds"), moodys="A2, stable", sp="A, stable", fitch=""),
- "sierra-pacific-power": dict(_fwp("Sierra Pacific Power", "https://www.sec.gov/Archives/edgar/data/90144/000110465926133373/tm2630582d4_fwp.htm", "Dec 1, 2026", "mortgage bonds"), moodys="A3, stable", sp="A, stable", fitch=""),
+ "nevada-power": dict(_fwp("Nevada Power", "https://www.sec.gov/Archives/edgar/data/71180/000110465926129136/tm2629719d3_fwp.htm", "Nov 17, 2026", "mortgage bond"), moodys="A2, stable", sp="A, stable", fitch=""),
+ "sierra-pacific-power": dict(_fwp("Sierra Pacific Power", "https://www.sec.gov/Archives/edgar/data/90144/000110465926133373/tm2630582d4_fwp.htm", "Dec 1, 2026", "mortgage bond"), moodys="A3, stable", sp="A, stable", fitch=""),
  "tampa-electric": dict(src="Tampa Electric 10-K for 2025, risk factors", url="https://www.sec.gov/Archives/edgar/data/96271/000119312526062314/ck0000096271-20251231.htm", asof="Feb 23, 2026 (10-K)", basis="senior unsecured", moodys="A3", sp="BBB+", fitch="A"),
  "aep-texas": dict(_AEP, moodys="Baa3, stable", sp="BBB+, stable", fitch="BBB+, stable"),
  "baltimore-gas-and-electric": dict(_EXC, basis="senior unsecured", moodys="A3, stable", sp="A-, stable", fitch=""),
@@ -70,7 +70,7 @@ RATINGS = {
  "entergy-mississippi": dict(_ETR, moodys="A2, stable", sp="A, stable"),
  "entergy-new-orleans": dict(_ETR, moodys="Baa2, stable", sp="BBB, stable"),
  "entergy-texas": dict(_ETR, moodys="A3, stable", sp="A, stable"),
- "dominion-energy-south-carolina": dict(src="Dominion Energy investor relations, DESC credit rating summary", url="https://investors.dominionenergy.com/fixed-income/south-carolina-electric-and-gas/default.aspx", asof="Dec 29, 2026 (page read; no date given)", basis="first mortgage bonds", moodys="A2, stable", sp="A, stable", fitch="A+, stable"),
+ "dominion-energy-south-carolina": dict(src="Dominion Energy investor relations, DESC credit rating summary", url="https://investors.dominionenergy.com/fixed-income/south-carolina-electric-and-gas/default.aspx", asof="Dec 29, 2026 (page read; no date given)", basis="first mortgage bond", moodys="A2, stable", sp="A, stable", fitch="A+, stable"),
  "southwestern-public-service": dict(_XEL, moodys="A3", sp="A-", fitch="A-"),
  "northern-states-power-wisconsin": dict(_XEL, moodys="A1", sp="A", fitch="A+"),
  "fitchburg-gas-and-electric": _UTL, "unitil-energy-systems": _UTL, "northern-utilities": _UTL,
@@ -89,10 +89,10 @@ RATINGS = {
  "nstar-electric": dict(_ES, basis="senior unsecured", moodys="A2, negative", sp="A-, stable", fitch="A, stable (Aug 2026)"),
  "consolidated-edison": dict(_ED, basis="senior unsecured", moodys="A3", sp="A-", fitch="A-"),
  "orange-and-rockland-utilities": dict(_ED, basis="senior unsecured", moodys="Baa1", sp="A-", fitch="A-"),
- "florida-power-light": dict(_k("NextEra Energy", "https://www.sec.gov/Archives/edgar/data/37634/000075330826000015/nee-20251231.htm", "Feb 13, 2026"), basis="first mortgage bonds", moodys="Aa2", sp="A+", fitch="AA-"),
+ "florida-power-light": dict(_k("NextEra Energy", "https://www.sec.gov/Archives/edgar/data/37634/000075330826000015/nee-20251231.htm", "Feb 13, 2026"), basis="first mortgage bond", moodys="Aa2", sp="A+", fitch="AA-"),
  "avista-utilities": dict(_k("Avista", "https://www.sec.gov/Archives/edgar/data/104918/000119312526067872/ava-20251231.htm", "Feb 24, 2026"), basis="senior secured", moodys="A3", sp="A-", fitch=""),
  "arizona-public-service": dict(src="Pinnacle West 10-Q, liquidity section", url="https://www.sec.gov/Archives/edgar/data/7286/000076462226000050/pnw-20260930.htm", asof="Sep 30, 2026", basis="senior unsecured", moodys="Baa1, stable", sp="BBB+, stable", fitch="A-, stable"),
- "oklahoma-gas-and-electric": dict(_k("OGE Energy", "https://www.sec.gov/Archives/edgar/data/74145/000119312526055414/oge-20251231.htm", "Feb 17, 2026", "; Moody's outlook moved to stable on Apr 20, 2026 per its Sep 30, 2026 10-Q"), basis="senior notes", moodys="A3, stable (Apr 2026)", sp="A-, negative", fitch="A, stable"),
+ "oklahoma-gas-and-electric": dict(_k("OGE Energy", "https://www.sec.gov/Archives/edgar/data/74145/000119312526055414/oge-20251231.htm", "Feb 17, 2026", "; Moody's outlook moved to stable on Apr 20, 2026 per its Sep 30, 2026 10-Q"), basis="senior note", moodys="A3, stable (Apr 2026)", sp="A-, negative", fitch="A, stable"),
  "southwest-gas": dict(_k("Southwest Gas Holdings", "https://www.sec.gov/Archives/edgar/data/92416/000169211526000062/swx-20251231.htm", "Feb 25, 2026"), basis="senior unsecured", moodys="Baa1, stable", sp="BBB+, stable", fitch="A-, stable"),
  "centerpoint-energy-houston-electric": dict(_CNP, basis="senior secured", moodys="A2, stable", sp="A, stable", fitch="A, stable"),
  "centerpoint-energy-arkla": _CERC, "centerpoint-energy-entex": _CERC, "centerpoint-energy-minnesota-gas": _CERC, "centerpoint-energy-texas-gas": _CERC,
