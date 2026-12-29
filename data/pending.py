@@ -611,3 +611,84 @@ for _u in PUPD:
     _c["events"] = sorted([e for e in _c["events"] if (e["d"], e["stage"]) not in _u.get("drop", [])] + _u.get("add", []), key=lambda e: e["d"])
     if "sched_note" in _u: _c["sched_note"] = _u["sched_note"]
     _c["sched_checked"] = CHECKED
+
+# Pending 17: 11 open cases that were missing, found and read Dec 29, 2026.
+# Paste at the VERY END of data/pending.py, after the pending-16 block (each entry carries its own schedule).
+_pnm = ("New Mexico PRC notice to PNM customers, Dec 22, 2026", "https://www.prc.nm.gov/wp-content/uploads/2026/12/Amended-Notice-26-205-Dec-22-26.pdf")
+_aram = ("UNS Gas annual adjustment filing, Sep 1, 2026", "https://docs.uesaz.com/wp-content/uploads/2026-UNS-Gas-ARAM-Update-Filiing.pdf")
+_uesr = ("UniSource release, Sep 1, 2026", "https://www.uesaz.com/news/unisource-requests-first-annual-gas-rate-adjustment/")
+_jcp = ("JCP&L petition to the New Jersey BPU, Aug 6, 2026", "https://www.firstenergycorp.com/content/dam/customer/OpCoHome/files/JCPLRegulatory/2026-08-06-JCPL-Verified-Petition.pdf")
+_jcr = ("FirstEnergy release, Aug 7, 2026", "https://investors.firstenergycorp.com/investor-materials/news-releases/news-details/2026/JCPL-Rate-Proposal-Delays-Bill-Impact-for-Residential-Customers-Until-2028-While-Supporting-Reliability-Investments/default.aspx")
+_jcd = ("JCP&L regulatory documents page", "https://www.firstenergycorp.com/jersey_central_power_light/regulatory.html")
+_opc = ("Maryland Office of People's Counsel case page", "https://opc.maryland.gov/Consumer-Learning/Utility-Rates-and-Basics/Potomac-Edison")
+_opb = ("Maryland Office of People's Counsel bulletin", "https://content.govdelivery.com/accounts/MDOPC/bulletins/433fd64")
+_hin = ("Hawaii PUC notice of public hearings, Docket No. 2026-0162", "https://puc.hawaii.gov/public-notice/notice-of-public-hearings-on-hawaiian-electric-companies-rebasing-proposal-docket-no-2026-0162/")
+_hei = ("Hawaiian Electric Industries investor presentation, December 2026", "https://www.sec.gov/Archives/edgar/data/354707/000035470726000090/heidecemberinvestorprese.htm")
+_dv = "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId={%s}"
+_nml = ("Niagara Mohawk filing letter to the NY PSC, Dec 28, 2026", _dv % "E019BEA2-0000-CC2A-90C4-280820DC090E")
+_kel = ("KEDNY and KEDLI filing letter to the NY PSC, Dec 28, 2026", _dv % "2027BEA2-0000-C73C-B36E-53350C73F465")
+_nmc = ("Niagara Mohawk capital structure testimony", _dv % "F019BEA2-0000-C81C-9B77-19F89FCACEC5")
+_knc = ("KEDNY capital structure testimony", _dv % "1027BEA2-0000-C66D-81F9-7517213C003C")
+_klc = ("KEDLI capital structure testimony", _dv % "104CBEA2-0000-C53B-8BF8-AA0948E835E9")
+_ngk = ("National Grid SEC filing, Dec 29, 2026", "https://www.sec.gov/Archives/edgar/data/1004315/000165495426010852/a5954i.htm")
+_nyv = lambda: [_ev("2028-01-31", "order", "Commission decision expected (early 2028, day not set)", *_ngk, est=True), _ev("2028-04-01", "rates", "New rates proposed to start", *_ngk)]
+_nys = "New York's new review period for major rate cases is 15 months. Hearing dates are not published yet."
+_hiv = lambda: [_ev("2027-01-01", "rates", "First step proposed to start, if approved", *_hin), _ev("2028-01-01", "rates", "Second step proposed to start", *_hin)]
+_his = "Public hearings ran from Sep 22 to Nov 4, 2026. As of December 2026 the company was still waiting for the commission's schedule."
+_hid = "Company expects a final decision in early 2027"
+_P17 = [
+ dict(state="NM", utility="Public Service Co. of New Mexico (PNM)", holding="TXNM Energy", service="Electric", docket="26-0000205", filed="2026-11-24", req_rev=286.3, req_roe=9.9,
+      due_basis="company request", due=None, due_note="No decision date published; the company asks for new rates from Oct 1, 2027",
+      notes="Base rates would rise $286.3M. Lower fuel and rider charges cut the net rise to $172.2M, or about 13% on bills. Asks for a 52% equity share and a 7.53% overall return. Includes a low-income discount and new rates for data centers and other large loads.",
+      src=_pnm[0], url=_pnm[1], fsrc=dict(filed=("TXNM Energy SEC filing, Nov 24, 2026", "https://www.sec.gov/Archives/edgar/data/1108426/000110842626000072/pnm-20261124.htm")),
+      events=[_ev("2027-02-22", "comment", "Public comment hearing, Albuquerque", *_pnm), _ev("2027-03-08", "comment", "Public comment hearing, Deming", *_pnm),
+              _ev("2027-05-10", "hearings", "Evidentiary hearing (May 10–21)", *_pnm), _ev("2027-10-01", "rates", "New rates proposed to start", *_pnm)],
+      sched_note="Other parties' testimony is due Apr 2, 2027."),
+ dict(state="AZ", utility="UNS Gas", holding="Fortis", service="Gas", docket="G-04204A-24-0237", filed="2026-09-01", roe_set=9.61, req_rev=6.07444, req_roe=None,
+      due_basis="company request", due=None, due_note="No decision date published; the company asks for new rates from Apr 1, 2027",
+      notes="First yearly adjustment under the formula approved in February 2026. It keeps the 9.61% ROE set then. A typical home using 45 therms would pay $2.24 more a month.",
+      src=_aram[0], url=_aram[1], events=[_ev("2027-04-01", "rates", "New rates proposed to start", *_uesr)], sched_note="No hearing dates found."),
+ dict(state="NJ", utility="Jersey Central Power & Light", holding="FirstEnergy", service="Electric", docket="ER26080420", filed="2026-08-06", req_rev=253.0, req_roe=10.2,
+      due_basis="company request", due=None, due_note="No decision date published; the company asks for new rates from May 6, 2027",
+      notes="Asks for a 53% equity share and a 7.7% overall return. A separate charge from January 2028 would collect $476M of storm costs over 10 years. With both, a typical home would pay about $14.23 more a month from January 2028; credits would offset the base rate rise until then.",
+      src=_jcp[0], url=_jcp[1], fsrc=dict(docket=_jcd), events=[_ev("2027-05-06", "rates", "New base rates proposed to start", *_jcr), _ev("2028-01-01", "rates", "Storm cost charge proposed to start", *_jcp)],
+      sched_note="No hearing dates found."),
+ dict(state="MD", utility="Potomac Edison (Maryland)", holding="FirstEnergy", service="Electric", docket="Case 9904", filed="2026-09-04", req_rev=52.8, req_roe=10.6,
+      due_basis="company request", due=None, due_note="No decision date published; any increase would reach bills in spring 2027",
+      notes="A home using 1,000 kWh would pay about $9.47 more a month. The Office of People's Counsel says no more than $12.5M should be allowed, with an 8.0% ROE. The ROE allowed today is 9.5%.",
+      positions=[("Office of People's Counsel", 8.0)], src=_opc[0], url=_opc[1], fsrc=dict(req_roe=_opb),
+      events=[_ev("2026-12-01", "comment", "Public comment hearing, Cumberland", *_opb), _ev("2026-12-08", "comment", "Virtual public comment hearing", *_opb),
+              _ev("2027-01-31", "hearings", "Evidentiary hearing (January 2027, day not found)", *_opc, est=True)], sched_note=""),
+ dict(state="NY", utility="Niagara Mohawk (National Grid)", holding="National Grid", service="Electric", docket="26-E-0849", filed="2026-12-28", req_rev=327.1, req_roe=9.75,
+      due_basis="company expectation", due=None, due_note="Company expects a decision in early 2028",
+      notes="One-year request: 5.1% on average bills, or $13.66 a month for a typical home. The company prefers a four-year plan with rises of about 3.8% a year, and would then ask for a 10.25% ROE. The equity share would stay at 48%.",
+      src=_nml[0], url=_nml[1], fsrc=dict(req_roe=_nmc), events=_nyv(), sched_note=_nys),
+ dict(state="NY", utility="Niagara Mohawk (National Grid)", holding="National Grid", service="Gas", docket="26-G-0850", filed="2026-12-28", req_rev=96.1, req_roe=9.75,
+      due_basis="company expectation", due=None, due_note="Company expects a decision in early 2028",
+      notes="One-year request: 7.8% on average bills, or $11.71 a month for a typical home. The company prefers a four-year plan with rises of about 5.1% a year, and would then ask for a 10.25% ROE. The equity share would stay at 48%.",
+      src=_nml[0], url=_nml[1], fsrc=dict(req_roe=_nmc), events=_nyv(), sched_note=_nys),
+ dict(state="NY", utility="Brooklyn Union Gas (KEDNY, National Grid)", holding="National Grid", service="Gas", docket="26-G-0847", filed="2026-12-28", req_rev=473.0, req_roe=9.75,
+      due_basis="company expectation", due=None, due_note="Company expects a decision in early 2028",
+      notes="One-year request: 14.0% on average bills, or $34.13 a month for a typical heating customer. The company prefers a four-year plan with rises of about 8.6% a year. The equity share would stay at 48%. Base rates are frozen until Mar 31, 2028.",
+      src=_kel[0], url=_kel[1], fsrc=dict(req_roe=_knc), events=_nyv(), sched_note=_nys),
+ dict(state="NY", utility="KeySpan Gas East (KEDLI, National Grid)", holding="National Grid", service="Gas", docket="26-G-0848", filed="2026-12-28", req_rev=211.0, req_roe=9.75,
+      due_basis="company expectation", due=None, due_note="Company expects a decision in early 2028",
+      notes="One-year request: 9.5% on average bills, or $27.08 a month for a typical heating customer. The company prefers a four-year plan with rises of about 6.2% a year. The equity share would go from 48% in the first year to 50% in the last two. Base rates are frozen until Mar 31, 2028.",
+      src=_kel[0], url=_kel[1], fsrc=dict(req_roe=_klc), events=_nyv(), sched_note=_nys),
+ dict(state="HI", utility="Hawaiian Electric (Oahu)", holding="Hawaiian Electric Industries", service="Electric", docket="2026-0162", filed="2026-07-17", req_rev=112.2, req_roe=None,
+      due_basis="company expectation", due=None, due_note=_hid,
+      notes="A 4.9% rise on Oahu. Part of a $170M request for all of the company's islands: about $125M from January 2027 and $45M more from January 2028.",
+      src=_hin[0], url=_hin[1], fsrc=dict(filed=_hei, due=_hei), events=_hiv(), sched_note=_his),
+ dict(state="HI", utility="Hawaii Electric Light", holding="Hawaiian Electric Industries", service="Electric", docket="2026-0162", filed="2026-07-17", req_rev=28.4, req_roe=None,
+      due_basis="company expectation", due=None, due_note=_hid,
+      notes="A 5.8% rise on Hawaii Island. Part of a $170M request for all of the company's islands: about $125M from January 2027 and $45M more from January 2028.",
+      src=_hin[0], url=_hin[1], fsrc=dict(filed=_hei, due=_hei), events=_hiv(), sched_note=_his),
+ dict(state="HI", utility="Maui Electric", holding="Hawaiian Electric Industries", service="Electric", docket="2026-0162", filed="2026-07-17", req_rev=29.3, req_roe=None,
+      due_basis="company expectation", due=None, due_note=_hid,
+      notes="A 6.4% rise on Maui, Molokai and Lanai. Part of a $170M request for all of the company's islands: about $125M from January 2027 and $45M more from January 2028.",
+      src=_hin[0], url=_hin[1], fsrc=dict(filed=_hei, due=_hei), events=_hiv(), sched_note=_his),
+]
+for _c in _P17:
+    assert not [c for c in CAL if (c["state"], c["utility"], c["service"]) == (_c["state"], _c["utility"], _c["service"])], _c["utility"]
+    _c["sched_checked"] = "2026-12-29"
+CAL += _P17

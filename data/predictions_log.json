@@ -440,5 +440,75 @@
   "lo": 9.29,
   "hi": 9.71,
   "basis": "recent allowed ROE, NM, all services: 9.38% (last 5 decisions); 10.75% asked less typical cut of 100 bp (NM, all services)"
+ },
+ "NM|Public Service Co. of New Mexico (PNM)|26-0000205": {
+  "made": "2026-12-29",
+  "pred": 9.13,
+  "lo": 8.98,
+  "hi": 9.46,
+  "basis": "recent allowed ROE, NM electric: 9.36% (last 4 decisions); 9.90% asked less typical cut of 100 bp (NM electric)"
+ },
+ "NJ|Jersey Central Power & Light|ER26080420": {
+  "made": "2026-12-29",
+  "pred": 9.5,
+  "lo": 9.35,
+  "hi": 9.65,
+  "basis": "recent allowed ROE, NJ electric: 9.60% (last 5 decisions); 10.20% asked less typical cut of 80 bp (NJ electric)"
+ },
+ "MD|Potomac Edison (Maryland)|Case 9904": {
+  "made": "2026-12-29",
+  "pred": 9.03,
+  "lo": 8.88,
+  "hi": 9.57,
+  "basis": "recent allowed ROE, MD electric: 9.50% (last 5 decisions); 10.60% asked less typical cut of 100 bp (MD electric); staff and intervenor recommendations, median 8.00%"
+ },
+ "NY|Niagara Mohawk (National Grid)|26-E-0849": {
+  "made": "2026-12-29",
+  "pred": 9.38,
+  "lo": 9.2,
+  "hi": 9.53,
+  "basis": "recent allowed ROE, NY electric: 9.50% (last 5 decisions); 9.75% asked less typical cut of 50 bp (NY electric)"
+ },
+ "NY|Niagara Mohawk (National Grid)|26-G-0850": {
+  "made": "2026-12-29",
+  "pred": 9.25,
+  "lo": 9.1,
+  "hi": 9.45,
+  "basis": "recent allowed ROE, NY gas: 9.40% (last 5 decisions); 9.75% asked less typical cut of 65 bp (NY gas)"
+ },
+ "NY|Brooklyn Union Gas (KEDNY, National Grid)|26-G-0847": {
+  "made": "2026-12-29",
+  "pred": 9.25,
+  "lo": 9.1,
+  "hi": 9.45,
+  "basis": "recent allowed ROE, NY gas: 9.40% (last 5 decisions); 9.75% asked less typical cut of 65 bp (NY gas)"
+ },
+ "NY|KeySpan Gas East (KEDLI, National Grid)|26-G-0848": {
+  "made": "2026-12-29",
+  "pred": 9.25,
+  "lo": 9.1,
+  "hi": 9.45,
+  "basis": "recent allowed ROE, NY gas: 9.40% (last 5 decisions); 9.75% asked less typical cut of 65 bp (NY gas)"
+ },
+ "HI|Hawaiian Electric (Oahu)|2026-0162": {
+  "made": "2026-12-29",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US electric: 9.55% (last 5 decisions)"
+ },
+ "HI|Hawaii Electric Light|2026-0162": {
+  "made": "2026-12-29",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US electric: 9.55% (last 5 decisions)"
+ },
+ "HI|Maui Electric|2026-0162": {
+  "made": "2026-12-29",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US electric: 9.55% (last 5 decisions)"
  }
 }

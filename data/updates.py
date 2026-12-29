@@ -3251,4 +3251,15 @@ UPD += [
       was=dict(appr_rb=None, appr_ror=None, bill=None, bill_note=None, note="Phased in: about $727,000 a year from February 2024 bills and the full amount from Jan 1, 2025. The parties agreed no rate base."),
       set=dict(appr_rb=6.259451, appr_ror=8.84, bill=7.62, bill_note="average residential customer, Fort Cobb area", note="Phased in: about $727,000 a year from February 2024 bills and the full amount from Jan 1, 2025. The bill change is $9.17 for residential customers in the LeAnn area."), fsrc={}),
 ]
+_ma24 = ("MA DPU 2024 annual report", "https://www.mass.gov/doc/dpu-annual-report-2024/download")
+UPD += [
+    dict(key=("MA", "Electric", "D.P.U. 23-80", "2024-06-28"), utility="Fitchburg Gas and Electric (Unitil)",
+         was={"req_rev": None, "note": "Department cut the claimed revenue shortfall by about 43%; dollar amounts not in the summary."}, set={"req_rev": 4.101776, "note": "Department cut the claimed revenue shortfall by about 43%; the summary does not state the dollar amount granted."}, fsrc={"req_rev": _ma24}),
+    dict(key=("MA", "Gas", "D.P.U. 23-81", "2024-06-28"), utility="Fitchburg Gas and Electric (Unitil gas)",
+         was={"req_rev": None, "note": "Department cut the claimed revenue shortfall by about 16%; dollar amounts not in the summary."}, set={"req_rev": 6.691625, "note": "Department cut the claimed revenue shortfall by about 16%; the summary does not state the dollar amount granted."}, fsrc={"req_rev": _ma24}),
+    dict(key=("OR", "Electric", "UE 433", "2024-12-19"), utility="Pacific Power (PacifiCorp)",
+         was={"appr_rev": None, "note": "About +8.5% against +17.9% first asked; dollar amount not stated. The company cut its ask to $208.8M and 9.65% ROE during the case."},
+         set={"appr_rev": 139.6, "note": "The order put the rise at about 8.5% against 17.9% first asked, without a dollar amount. The $139.6M (7.5%) is from the company's filing to carry out the order, which left out part of a wind project not yet running. The company cut its ask to $208.8M and 9.65% ROE during the case."},
+         fsrc={"appr_rev": ("Pacific Power compliance filing, Dec 27, 2024", "https://edocs.puc.state.or.us/efdocs/UHR/ue433uhr333825025.pdf")}),
+]
 # ---- new updates go above this line ----

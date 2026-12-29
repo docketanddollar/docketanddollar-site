@@ -123,6 +123,9 @@ for c in CAL:
     if c["no_roe"]:
         c.update(pred=None, pred_lo=None, pred_hi=None, pred_basis="City-owned or member-owned utility: no ROE is set, so we make no prediction")
         continue
+    if c.get("roe_set"):  # yearly formula adjustment: the ROE was fixed in the last decision, so there is nothing to predict
+        c.update(pred=None, pred_lo=None, pred_hi=None, pred_basis=f"The ROE stays at {c['roe_set']:g}%, set in the last decision, so we make no prediction")
+        continue
     parts, notes = [], []
     lab, rows = pool_for(c, ["appr_roe"])
     if rows:

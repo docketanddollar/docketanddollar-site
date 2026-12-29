@@ -31,4 +31,11 @@ PENDING_TOPICS = {
     ('NM', 'Southwestern Public Service (New Mexico)', 'Electric'): ['Future test year'],
     ('NC', 'Dominion Energy North Carolina', 'Electric'): ['Riders and surcharges'],
     ('NM', 'New Mexico Gas Company', 'Gas'): ['Low-income customers'],
+    ('NM', 'Public Service Co. of New Mexico (PNM)', 'Electric'): ['Data centers and large loads', 'Future test year', 'Low-income customers'],
+    ('AZ', 'UNS Gas', 'Gas'): ['Formula rates and annual adjusters'],
+    ('NJ', 'Jersey Central Power & Light', 'Electric'): ['Storm and wildfire costs', 'Riders and surcharges'],
+    ('NY', 'Niagara Mohawk (National Grid)', 'Electric'): ['Low-income customers'],
+    ('NY', 'Niagara Mohawk (National Grid)', 'Gas'): ['Low-income customers'],
+    ('NY', 'Brooklyn Union Gas (KEDNY, National Grid)', 'Gas'): ['Low-income customers'],
+    ('NY', 'KeySpan Gas East (KEDLI, National Grid)', 'Gas'): ['Low-income customers'],
 }
