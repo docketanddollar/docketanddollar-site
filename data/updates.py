@@ -3009,4 +3009,160 @@ UPD += [
       set=dict(src_type="order", src=_a[0], url=_a[1]),
       was=dict(src_type="press", src=_o[0], url=_o[1]), fsrc={}),
 ]
+# verify-27: every 2026 decision with an official source reopened and compared. Corrections, blanks filled, source links that no longer open replaced. Paste last.
+# Docket changes: KS Atmos 2026 "n/s" -> "26-ATMG-026-RTS". Date changes: NJ South Jersey Gas Sep 23 -> Sep 24, 2026; OR NW Natural Oct 30 -> Oct 13, 2026.
+_ce = ("Michigan PSC order, Case No. U-21870, Mar 27, 2026", "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/27395")
+_cg = ("Michigan PSC order, Case No. U-21981, Oct 15, 2026", "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/27597")
+_dg = ("Michigan PSC order, Case No. U-21973, Sep 10, 2026", "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/27554")
+_sj = ("New Jersey BPU agenda, Sep 24, 2026", "https://nj.gov/bpu/pdf/boardagendas/2026/20260924a.pdf")
+_nw = ("Oregon PUC Order No. 26-387, Oct 13, 2026", "https://apps.puc.state.or.us/orders/2026ords/26-387.pdf")
+_av = ("Washington UTC Order 05, Dec 15, 2026", "https://apiproxy.utc.wa.gov/cases/GetDocument?docID=2108&year=2026&docketNumber=260007")
+_avr = ("Washington UTC release, Dec 17, 2026", "https://www.einpresswire.com/article/963287072/utc-approves-avista-electric-and-natural-gas-rates-for-two-years")
+_k26 = ("KCC news release, Feb 26, 2026", "https://www.kcc.ks.gov/component/content/article/760-news-2-26-26?catid=27%3Anews-releases&Itemid=1249")
+_kmin = ("KCC meeting minutes, Feb 26, 2026", "https://www.kcc.ks.gov/commission_meetings_files/minutes_20260226.pdf")
+_k20 = ("Kansas Corporation Commission report to the legislature, 2020", "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2020%20Utilities%20&%20Common%20Carriers%20Report.pdf")
+_k23 = ("Kansas Corporation Commission report to the legislature, 2023", "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2023_Utilities_and_Common_Carriers_Report.pdf")
+_fs = ("Fort Scott Biz report, Feb 5, 2019", "https://fortscott.biz/?p=25916")
+_cb = ("Kansas consumer counsel newsletter, Feb 2020", "https://www.curb.kansas.gov/curb_news/CURBnews_2002.pdf")
+_bn = ("Kansas Corporation Commission public notice, Jun 2021", "https://www.kcc.ks.gov/images/PDFs/your-opinion-matters/Black_Hills_Public_Notice_6-14-21_FINAL.pdf")
+_mo = "https://efis.psc.mo.gov/Document/Display/902824"
+_mi = "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/"
+UPD += [
+ dict(key=("MI", "Electric", "U-21870", "2026-03-27"), utility="Consumers Energy",
+      was=dict(req_rev=None, appr_rb=16110, rb_basis="rounded; excludes renewable plan assets", appr_ror=6.12, appr_cod=None),
+      set=dict(req_rev=436.0, appr_rb=15023.435, rb_basis="the asked figure is rounded and excludes renewable plan assets", appr_ror=6.12, appr_cod=4.43),
+      fsrc=dict(req_rev=_ce, appr_rev=_ce, appr_rb=_ce, appr_ror=_ce, appr_cod=_ce)),
+ dict(key=("MI", "Gas", "U-21981", "2026-10-15"), utility="Consumers Energy",
+      was=dict(appr_rb=None, appr_ror=None, appr_cod=None, rb_basis="rounded"),
+      set=dict(appr_rb=12184.275, appr_ror=6.17, appr_cod=4.51, rb_basis="the asked figure is rounded"),
+      fsrc=dict(appr_rb=_cg, appr_ror=_cg, appr_cod=_cg)),
+ dict(key=("MI", "Gas", "U-21973", "2026-09-10"), utility="DTE Gas",
+      was=dict(filed=None, appr_rb=None, appr_ror=None, appr_cod=None, note="Net of $74.8M IRM charge already in rates (gross request $237.5M)."),
+      set=dict(filed="2025-11-13", appr_rb=7768.974, appr_ror=5.96, appr_cod=4.65, note="Net of a $74.8M infrastructure charge already in rates. With it, the company asked for $237.5M and the order allows $149.3M."),
+      fsrc=dict(filed=_dg, appr_rb=_dg, appr_ror=_dg, appr_cod=_dg, note=_dg)),
+ dict(key=("NJ", "Gas", "GR25110627", "2026-09-23"), utility="South Jersey Gas",
+      was=dict(date="2026-09-23", src="NJ BPU order, Sep 23, 2026 agenda"),
+      set=dict(date="2026-09-24", src="NJ BPU order, Sep 24, 2026 agenda"), fsrc=dict(date=_sj)),
+ dict(key=("OR", "Gas", "UG 527", "2026-10-30"), utility="NW Natural",
+      was=dict(date="2026-10-30", req_rev=15.6, appr_rev=13.0, bill=6.3, bill_note="54 therms/month, +7.3%", filed=None, note="Partial stipulation; +7.3% typical residential bill. Decision date approximate.", src_type="release", src="Oregon PUC press release PR-2026-25", url="https://www.oregon.gov/puc/news-events/Documents/PR-202625.pdf"),
+      set=dict(date="2026-10-13", req_rev=15.5, appr_rev=13.007731, bill=None, bill_note=None, filed="2025-11-25", note="Not a full rate case: a new charge that recovers selected capital projects. The company later lowered its ask to $14.5M. Home rates rise 1.5%.", src_type="order", src=_nw[0], url=_nw[1]),
+      fsrc=dict(req_rev=_nw)),
+ dict(key=("WA", "Electric", "UE-260007", "2026-12-15"), utility="Avista Utilities",
+      was=dict(req_rev=111.0, appr_rev=84.8, appr_eq=None, appr_ror=None, appr_cod=None, filed=None, note="Commission approved two years (a further $35.1M in 2028) and rejected years three and four of Avista's four-year plan. ROE cut from 9.8%. Dollar amounts are from Avista's own release.", src_type="release", src=_avr[0], url=_avr[1]),
+      set=dict(req_rev=111.046, appr_rev=84.752, appr_eq=48.5, appr_ror=7.18, appr_cod=4.95, filed="2026-01-16", note="Commission approved two years (a further $35.1M in 2028) and rejected years three and four of Avista's four-year plan. ROE cut from 9.8%.", src_type="order", src=_av[0], url=_av[1]), fsrc={}),
+ dict(key=("WA", "Gas", "UG-260008", "2026-12-15"), utility="Avista Utilities",
+      was=dict(req_rev=12.4, appr_rev=6.3, appr_eq=None, appr_ror=None, appr_cod=None, filed=None, note="Two-year plan, with a further $7.3M in 2028; ROE cut from 9.8%. Dollar amounts are from Avista's own release.", src_type="release", src=_avr[0], url=_avr[1]),
+      set=dict(req_rev=12.434, appr_rev=6.328, appr_eq=48.5, appr_ror=7.18, appr_cod=4.95, filed="2026-01-16", note="Two-year plan, with a further $7.3M in 2028; ROE cut from 9.8%.", src_type="order", src=_av[0], url=_av[1]), fsrc={}),
+ dict(key=("AR", "Electric", "25-003-U", "2026-01-23"), utility="Southwestern Electric Power (SWEPCO)",
+      was=dict(appr_rev=63.4, note="Joint settlement approved (Order No. 17). Granted figure worked out from the order's revenue requirement ($329.69M approved vs $402.18M asked, i.e. $266.3M current). Equity share is of an imputed capital structure."),
+      set=dict(appr_rev=63.5, note="Joint settlement approved (Order No. 17). The granted figure is the approved revenue requirement ($329.69M) less the one before it ($266.21M). Equity share is of an imputed capital structure."), fsrc={}),
+ dict(key=("KY", "Electric", "2025-00257", "2026-02-28"), utility="Kentucky Power",
+      was=dict(note="Commission cut a contested $77.4M settlement (9.8% ROE). Final allowed ROE not yet confirmed from the order text. Rehearing followed in 2026."),
+      set=dict(note="Commission cut a contested $77.4M settlement (9.8% ROE). The allowed ROE is as the parent company reports it. Rehearing followed in 2026."), fsrc={}),
+ dict(key=("PA", "Electric", "R-2025-3059430", "2026-12-17"), utility="UGI Electric",
+      was=dict(note="Commission rejected a contested $10.7M black-box settlement and set rates itself (+9.08%). The authorized ROE is not yet confirmed from the order text."),
+      set=dict(note="Commission rejected a contested $10.7M black-box settlement and set rates itself (+9.08%)."), fsrc={}),
+ dict(key=("NY", "Electric", "25-E-0333", "2026-02-12"), utility="Village of Rouses Point Electric",
+      was=dict(bill=13.75), set=dict(bill=13.74), fsrc={}),
+ dict(key=("MO", "Electric", "ER-2026-0143", "2026-12-16"), utility="Evergy Missouri Metro",
+      was=dict(url="https://www.efis.psc.mo.gov/Document/Display/902824"), set=dict(url=_mo), fsrc={}),
+ dict(key=("KS", "Gas", "n/s", "2026-02-26"), utility="Atmos Energy (Kansas)",
+      was=dict(docket="n/s", url="https://www.kcc.ks.gov/news-2-26-26"),
+      set=dict(docket="26-ATMG-026-RTS", url=_k26[1]), fsrc=dict(docket=_kmin)),
+ # The commission took its news releases from before 2022 offline.
+ dict(key=("KS", "Gas", "18-KGSG-560-RTS", "2019-02-05"), utility="Kansas Gas Service",
+      was=dict(src="KCC news release, Feb 5, 2019", url="https://www.kcc.ks.gov/news-2-5-19"),
+      set=dict(src=_k20[0], url=_k20[1]), fsrc=dict(date=_fs, req_rev=_fs, bill=_fs, bill_note=_fs)),
+ dict(key=("KS", "Gas", "19-ATMG-525-RTS", "2020-02-24"), utility="Atmos Energy (Kansas)",
+      was=dict(src_type="release", src="Kansas Corporation Commission release, Feb 24, 2020", url="https://kcc.ks.gov/news-2-24-20"),
+      set=dict(src_type="press", src=_cb[0], url=_cb[1]), fsrc=dict(docket=_k20)),
+ dict(key=("KS", "Gas", "21-BHCG-418-RTS", "2021-12-30"), utility="Black Hills Energy (Kansas gas)",
+      was=dict(src="Kansas Corporation Commission news release, Dec 30, 2021", url="https://kcc.ks.gov/news-12-30-21"),
+      set=dict(src=_k23[0], url=_k23[1]), fsrc=dict(docket=_k23, req_rev=_bn, appr_rev=_k23, outcome=_k23)),
+ # Consumers Energy: the orders' own figures in place of the company's rounded ones.
+ *[dict(key=("MI", sv, d, day), utility="Consumers Energy", was=dict(appr_rb=w, rb_basis=b, appr_ror=r, appr_cod=None),
+        set=dict(appr_rb=rb, rb_basis=None, appr_ror=r, appr_cod=c), fsrc=dict(appr_rev=(l, u), appr_rb=(l, u), appr_ror=(l, u), appr_cod=(l, u)))
+   for sv, d, day, w, b, rb, r, c, l, u in [
+    ("Gas", "U-21806", "2025-09-30", 11490, "rounded", 11491.853, 5.99, 4.35, "Michigan PSC order, Case No. U-21806, Sep 30, 2025", _mi + "27261"),
+    ("Electric", "U-21585", "2025-03-21", 14860, "rounded", 14857.152, 5.97, 4.25, "Michigan PSC order, Case No. U-21585, Mar 21, 2025", _mi + "27095"),
+    ("Electric", "U-20963", "2021-12-22", 12430, "rounded", 12428.13, 5.62, 3.55, "Michigan PSC order, Case No. U-20963, Dec 22, 2021", _mi + "26063"),
+ ]],
+]
+# verify-28: decisions of 2016 to 2025 with an official source compared with their orders. Corrections and blanks filled. Paste after verify-27.
+# Date change: DC Washington Gas FC 1180 Nov 19 -> Nov 20, 2025.
+_dc = ("DC PSC Order No. 22741, Formal Case No. 1180, Nov 20, 2025", "https://edocket.dcpsc.org/apis/api/Filing/download?attachId=233375&amp=&guidFileName=47fbf341-5467-4e1b-9306-e9ff7ddd5639.pdf")
+_te = ("Florida PSC Order No. PSC-2025-0038-FOF-EI, Feb 3, 2025", "https://www.floridapsc.com/library/filings/2025/01328-2025/01328-2025.pdf")
+_nd = ("Settlement in PU-20-379", "https://www.psc.nd.gov/webdocs/case/20-0379/138-010.pdf")
+_tn = ("Tennessee PUC order, Sep 29, 2025", "https://tpucdockets.tn.gov/archive/filings/2025/2500028aa.pdf")
+UPD += [
+ dict(key=("DC", "Gas", "FC 1180", "2025-11-19"), utility="Washington Gas Light (DC)",
+      was=dict(date="2025-11-19", src_type="release", src="DC PSC case page and news release, Nov 19, 2025", url="https://dcpsc.org/Newsroom/HotTopics/Rate-Case-Applications/FC1180.aspx",
+               note="Approved 2-1. Includes $12.5M moved from the pipe-replacement surcharge. Overall return 7.43%.",
+               filed=None, req_roe=None, appr_eq=None, appr_ror=None, appr_rb=None, req_ror=None),
+      set=dict(date="2025-11-20", src_type="order", src=_dc[0], url=_dc[1],
+               note="Approved 2-1. The grant includes $12.5M moved from the pipe-replacement surcharge, and the ask $11.7M.",
+               filed="2024-08-05", req_roe=10.5, appr_eq=52.49, appr_ror=7.43, appr_rb=782.9, req_ror=7.874),
+      fsrc=dict(bill=("DC PSC case page, FC 1180", "https://dcpsc.org/Newsroom/HotTopics/Rate-Case-Applications/FC1180.aspx"),
+                note=("DC PSC case page, FC 1180", "https://dcpsc.org/Newsroom/HotTopics/Rate-Case-Applications/FC1180.aspx"))),
+ dict(key=("FL", "Electric", "20240026-EI", "2024-12-03"), utility="Tampa Electric",
+      was=dict(appr_rev=184.9, bill=9.14, bill_note="1,000 kWh residential bill, all clauses included", src="FL PSC Order PSC-2025-0203-FOF-EI and staff memorandum of Dec 13, 2024", url="https://floridapsc.com/library/Orders/2025/04417-2025.pdf"),
+      set=dict(appr_rev=184.762364, bill=None, bill_note=None, src=_te[0], url=_te[1]),
+      fsrc=dict(note=("Florida PSC Order No. PSC-2025-0203-FOF-EI", "https://floridapsc.com/library/Orders/2025/04417-2025.pdf"))),
+ # Bills that cover more than the rate case itself.
+ dict(key=("OR", "Gas", "UG 520", "2025-10-24"), utility="NW Natural",
+      was=dict(bill=4.38, bill_note="typical residential customer, including gas costs and other filings"), set=dict(bill=None, bill_note=None), fsrc={}),
+ dict(key=("CA", "Electric", "A.18-12-009 (2020 GRC)", "2020-12-03"), utility="Pacific Gas and Electric",
+      was=dict(bill=13.44, bill_note="average home, electric and gas, from March 2021, including the 2021 increase and back-billing"), set=dict(bill=None, bill_note=None), fsrc={}),
+ dict(key=("CT", "Electric", "24-10-04", "2025-10-28"), utility="United Illuminating",
+      was=dict(bill=None, bill_note=None), set=dict(bill=9.99, bill_note="average home, 750 kWh a month, delivery part of the bill"), fsrc={}),
+ dict(key=("WA", "Gas", "UG-240008", "2025-02-24"), utility="Cascade Natural Gas",
+      was=dict(bill=None, bill_note=None), set=dict(bill=6.04, bill_note="home using 53 therms a month; $2.06 more in 2026"), fsrc={}),
+ dict(key=("TN", "Gas", "25-00028", "2025-09-29"), utility="Chattanooga Gas",
+      was=dict(req_rev=None, appr_rev=3.835), set=dict(req_rev=3.976804, appr_rev=3.835191), fsrc=dict(req_rev=_tn)),
+ dict(key=("ND", "Gas", "PU-20-379", "2021-05-05"), utility="Montana-Dakota Utilities (North Dakota gas)",
+      was=dict(req_rev=8.972496, appr_rev=6.886091, src="ND PSC order, May 5, 2021"), set=dict(req_rev=8.972496, appr_rev=6.886091, src="Final rates filed under the ND PSC order of May 5, 2021"), fsrc=dict(req_rev=_nd, appr_rev=_nd, note=_nd)),
+ dict(key=("HI", "Gas", "2024-0158", "2025-10-14"), utility="Hawaii Gas",
+      was=dict(filed=None), set=dict(filed="2024-07-26"), fsrc={}),
+]
+# verify-29: decisions of 2024, and the last ones of 2025, compared with the commissions' own papers. Blanks filled from those papers. Paste after verify-28.
+# Docket changes: MN Minnesota Power "E-015/GR-23-155 (to verify)" -> "E-015/GR-23-155"; GA Georgia Power 2025 "n/s" -> "44280 (2025 extension)". Both have a topic label key in data/extras.py to change too: "E-015/GR-23-155 (to verify)" and "GA|2025-07-01" become the new docket numbers.
+_mi = "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/"
+_im = ("Michigan PSC order, Case No. U-21461, Jul 2, 2024", _mi + "26859")
+_al = ("Michigan PSC order, Case No. U-21488, Jul 23, 2024", _mi + "26888")
+_ce = ("Michigan PSC order, Case No. U-21490, Jul 23, 2024", _mi + "26891")
+_mg = ("Michigan PSC order, Case No. U-21540, Sep 26, 2024", _mi + "26953")
+_um = ("Michigan PSC order, Case No. U-21541, Oct 10, 2024", _mi + "26969")
+_ns = ("Michigan PSC order, Case No. U-21565, Dec 19, 2024", _mi + "27025")
+_mn = ("Minnesota PUC rate case list", "https://mn.gov/puc/activities/financial-analysis/general-rate-case/")
+_ga = ("Georgia PSC order approving the rate plan extension, Docket 44280, Jul 1, 2025", "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/223495/104714")
+_oc = ("Connecticut Office of Consumer Counsel release, Nov 18, 2024", "https://portal.ct.gov/occ/latest-news/occ-news-and-information/latest-news---2024/cng-scg-final-decision")
+_pu = ("PURA 2024 annual report", "https://portal.ct.gov/-/media/pura/1---website-media/pura-2024-annual-report---complete.pdf")
+def _f(key, utility, vals, src=None):
+    "Fill blank fields; src only when the main link does not state them."
+    return dict(key=key, utility=utility, was={k: None for k in vals}, set=vals, fsrc={k: src for k in vals if k != "bill_note"} if src else {})
+UPD += [
+ dict(key=("MN", "Electric", "E-015/GR-23-155 (to verify)", "2024-10-24"), utility="Minnesota Power (ALLETE)",
+      was=dict(docket="E-015/GR-23-155 (to verify)"), set=dict(docket="E-015/GR-23-155"), fsrc=dict(docket=_mn)),
+ dict(key=("GA", "Electric", "n/s", "2025-07-01"), utility="Georgia Power",
+      was=dict(docket="n/s", src_type="release", src="Georgia PSC media advisory, Dec 19, 2025; Southern Company release, Jul 1, 2025", url="https://psc.ga.gov/site/assets/files/9176/media_advisory_dec_19_decision.pdf"),
+      set=dict(docket="44280 (2025 extension)", src_type="order", src=_ga[0], url=_ga[1]), fsrc={}),
+ _f(("MI", "Electric", "U-21461", "2024-07-02"), "Indiana Michigan Power", dict(filed="2023-09-15", appr_rb=1233.103, appr_ror=6.03, appr_cod=4.59), _im),
+ _f(("MI", "Electric", "U-21488", "2024-07-23"), "Alpena Power", dict(filed="2023-12-11", appr_ror=6.29), _al),
+ _f(("MI", "Gas", "U-21490", "2024-07-23"), "Consumers Energy", dict(filed="2023-12-15"), _ce),
+ _f(("MI", "Gas", "U-21540", "2024-09-26"), "Michigan Gas Utilities", dict(filed="2024-03-01"), _mg),
+ _f(("MI", "Electric", "U-21541", "2024-10-10"), "Upper Michigan Energy Resources", dict(filed="2024-05-01"), _um),
+ dict(key=("MI", "Electric", "U-21565", "2024-12-19"), utility="Northern States Power-Wisconsin (Michigan)",
+      was=dict(filed="2024-07", appr_ror=None), set=dict(filed="2024-07-01", appr_ror=6.57), fsrc=dict(filed=_ns, appr_ror=_ns)),
+ *[dict(key=("CT", "Gas", "23-11-02 (%s)" % k, "2024-11-18"), utility=u, was=dict(filed=None, bill=b), set=dict(filed="2023-11-03", bill=b), fsrc=dict(filed=_pu, bill=_oc, req_rev=_oc, appr_rev=_oc))
+   for k, u, b in [("CNG", "Connecticut Natural Gas", -8.18), ("SCG", "Southern Connecticut Gas", -3.25)]],
+ _f(("PA", "Gas", "R-2024-3046519", "2024-11-21"), "Columbia Gas of Pennsylvania", dict(bill=9.90, bill_note="70 therms a month: $118.16 to $128.06")),
+ _f(("PA", "Electric", "R-2024-3046523", "2024-11-07"), "Duquesne Light", dict(filed="2024-03-20", bill=5.21, bill_note="600 kWh a month: $130.67 to $135.88")),
+ _f(("WA", "Electric", "UE-240006", "2024-12-20"), "Avista Utilities", dict(bill=2.0, bill_note="945 kWh a month; $5.07 more in 2026")),
+ _f(("WA", "Gas", "UG-240007", "2024-12-20"), "Avista Utilities", dict(bill=4.85, bill_note="66 therms a month; $1.32 more in 2026")),
+ _f(("WA", "Electric", "UE-230172", "2024-03-19"), "Pacific Power (PacifiCorp)", dict(bill=4.37, bill_note="1,200 kWh a month; $6.07 more in 2025")),
+ _f(("CA", "Gas", "A.22-05-015 (2024 GRC)", "2024-12-19"), "Southern California Gas", dict(bill=2.48, bill_note="37 therms a month, before the catch-up charge for 2024")),
+ _f(("VA", "Electric", "PUR-2024-00024", "2024-11-20"), "Appalachian Power", dict(filed="2024-04-25")),
+ _f(("VA", "Electric", "PUR-2024-00052", "2025-01-25"), "Kentucky Utilities (Old Dominion Power, Virginia)", dict(filed="2024-04-30")),
+ _f(("VT", "Electric", "24-3432-TF", "2025-08-13"), "Vermont Electric Cooperative", dict(filed="2024-11-15")),
+]
 # ---- new updates go above this line ----

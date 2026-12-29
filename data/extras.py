@@ -61,7 +61,7 @@ _T = {
         "25-0958-EL-AIR",
         "UE 433",
         "PUCT 57568",
-        "GA|2025-07-01",
+        "44280 (2025 extension)",
         "Cause 46120",
         "Cause 46258",
         "Case 9849",
@@ -377,7 +377,7 @@ _T = {
         "UG-240008",
         "G-01551A-23-0341",
         "DE 23-039",
-        "E-015/GR-23-155 (to verify)",
+        "E-015/GR-23-155",
         "Case 9695",
         "Case 9610",
         "PUCT 56165",
@@ -687,7 +687,7 @@ _T = {
     ],
     "Storm and wildfire costs": [
         "20260026-GU",
-        "GA|2025-07-01",
+        "44280 (2025 extension)",
         "PUCT 53601",
         "Case No. 9820",
         "Cause 46038",
@@ -761,8 +761,8 @@ _T = {
         "20190156-EI",
         "U-36339",
     ],
-    # Base rate increases for one plant or project, not full rate cases: labeled and left out of share-granted figures.
     "Project step": [
+        "UG 527",
         "20250134-EI",
         "20250034-EI",
         "20200245-EI",

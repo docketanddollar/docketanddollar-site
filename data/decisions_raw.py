@@ -4071,5 +4071,20 @@ pr("NM","El Paso Electric (New Mexico)","Infrastructure Investments Fund","Elect
 D[-1].update(filed="2015-05-11",fsrc={k:_eq for k in ("req_rev","appr_rev","filed","note")})
 LABELS = {}
 
+# Batch 77: three Iowa cases from company reports and news (the board's own orders sit on a site that declines automated reading).
+_pr=("Alliant Energy news release, Feb 2, 2018","https://www.prnewswire.com/news-releases/alliant-energys-rate-settlement-approved-300592963.html")
+_ps=("Alliant Energy news release on the settlement, Sep 2017","https://www.prnewswire.com/news-releases/alliant-energys-iowa-energy-company-reaches-partial-settlement-on-pending-rate-review-300524197.html")
+_q2=("Alliant Energy quarterly report (10-Q), Jun 30, 2017","https://www.sec.gov/Archives/edgar/data/352541/000035254117000081/lnt630201710-q.htm")
+pr("IA","Interstate Power and Light","Alliant Energy","Electric","RPU-2017-0001","2018-02-02",176.0,130.0,None,None,None,49.0,"Settled","The board approved a partial, non-unanimous settlement. The company described its blended ROE only as about 10%, with 9.6% for assets not covered by advance ratemaking principles, so no single ROE is shown. Final rates took effect May 1, 2018.","Alliant Energy quarterly report (10-Q), Mar 31, 2018","https://www.sec.gov/Archives/edgar/data/352541/000035254118000051/lnt331201810-q.htm","press")
+D[-1].update(filed="2017-04-03",fsrc=dict(date=_pr,filed=_pr,req_rev=_q2,appr_eq=_ps,note=_ps))
+_q1=("Alliant Energy quarterly report (10-Q), Mar 31, 2018","https://www.sec.gov/Archives/edgar/data/352541/000035254118000051/lnt331201810-q.htm")
+_fy=("FY 2018 annual report of the Iowa Utilities Board (Iowa Legislature copy)","https://www.legis.iowa.gov/docs/publications/DF/1023273.pdf")
+pr("IA","Interstate Power and Light (gas)","Alliant Energy","Gas","RPU-2018-0002","2019-01-17",20.0,14.0,None,None,None,None,"Settled","The company filed in May 2018 and the board approved the settlement in December 2018; the date is when the final rates took effect. No ROE was found.","Alliant Energy 2018 results release","https://investors.alliantenergy.com/News--Presentations/news/news-details/2019/Alliant-Energy-Announces-2018-Results/default.aspx","press")
+D[-1].update(fsrc=dict(req_rev=_q1,docket=_fy))
+_tf=("Liberty Utilities Iowa gas tariff","https://iowa.libertyutilities.com/uploads/IA%20CURRENT%20GAS%20TARIFF%20110125.pdf")
+pr("IA","Liberty Utilities (Midstates, Iowa gas)","Algonquin Power & Utilities","Gas","RPU-2016-0003","2017-04-28",1.0,0.87,None,None,None,None,"Settled","The board approved a settlement. Customers also repay about $814,643 of rate case costs over seven years. No ROE was found. New tariff sheets took effect Jun 18, 2017.","Tri States Public Radio, May 5, 2017","https://www.tspr.org/tspr-local/2017-05-05/iowa-utilities-board-approves-natural-gas-rate-hike-keokuk-considering-legal-action","press")
+D[-1].update(fsrc=dict(docket=_tf,note=_tf))
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
