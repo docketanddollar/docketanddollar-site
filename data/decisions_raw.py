@@ -3160,7 +3160,7 @@ _k=("Kansas Corporation Commission minutes, Nov 29, 2016","https://www.kcc.ks.go
 D[-1].update(filed="2016-05",fsrc={"docket":_k,"date":_k})
 
 LABELS = {
-"Formula rates and annual adjusters": ["n/s (Oklahoma Natural Gas 2026 review)"],
+"Formula rates and annual adjusters": ["PUD 2026-000010"],
 }
 
 # Batch 38 (round 34), collected Dec 24, 2026: OR, IL, WI, WY, CT, MD, AZ, AK 2021-26.
@@ -4096,6 +4096,16 @@ D[-1].update(fsrc=dict(note=_a19))
 pr("OK","Summit Utilities Oklahoma (formerly CenterPoint Energy Oklahoma)","Summit Utilities","Gas","PUD 201900019","2019-08-29",1.979801,1.943367,None,None,None,None,"Not stated","Yearly review of 2018 results, not a full rate case. The commission adopted its judge's report. No new ROE was set.","Oklahoma Corporation Commission Order No. 701439, Aug 29, 2019",_od%9089389,"order")
 D[-1].update(fsrc=dict(req_rev=_a19))
 LABELS = {"Formula rates and annual adjusters": ["PUD 201900018","PUD 201900019"]}
+
+# Batch 79: three more Oklahoma decisions read in the commission's own public records (order numbers in the source names).
+_od="https://public.occ.ok.gov/WebLink/DocView.aspx?id=%d&dbid=0&repo=OCC"
+pr("OK","Arkansas Oklahoma Gas (Oklahoma)","Summit Utilities","Gas","PUD 2026-000012","2026-12-11",1.950978,1.35,None,10.1,None,55.71,"Settled","The settlement was signed by the company and the commission's Public Utility Division; the Attorney General did not object.","Oklahoma Corporation Commission Order No. 762500, Dec 11, 2026",_od%21804670,"order")
+D[-1].update(filed="2026-05-01",bill=7.13,bill_note="average home")
+pr("OK","Oklahoma Natural Gas","ONE Gas","Gas","PUD 2025-000011","2025-07-23",41.50475,41.078183,None,None,None,None,"Settled","Yearly review of the company's earnings, not a full rate case.","Oklahoma Corporation Commission Order No. 750859, Jul 23, 2025",_od%17980904,"order")
+D[-1].update(filed="2025-02-27")
+pr("OK","Oklahoma Natural Gas","ONE Gas","Gas","PUD 2023-000012","2023-07-11",27.635039,26.296719,None,None,None,None,"Settled","Yearly review that sets no new ROE; the allowed range stays 8.9% to 9.9%. New rates had begun Jun 29, 2023, subject to refund.","Oklahoma Corporation Commission Order No. 735662, Jul 11, 2023",_od%13820792,"order")
+D[-1].update(filed="2023-03-01")
+LABELS = {"Formula rates and annual adjusters": ["PUD 2025-000011","PUD 2023-000012"]}
 
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

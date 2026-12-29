@@ -3198,4 +3198,51 @@ UPD += [
  _f(("TN", "Gas", "23-00029", "2023-10-06"), "Chattanooga Gas", dict(req_rev=11.937, filed="2023-04-20", bill=4.19, bill_note="typical home, +6.22%, under the yearly cap")),
  _f(("AZ", "Gas", "G-01551A-21-0368", "2023-02-01"), "Southwest Gas (Arizona)", dict(bill=2.94, bill_note="24 therms a month, +6.64%")),
 ]
+# verify-31: seven Oklahoma decisions read in the commission's own orders (links open without an account). Paste after verify-30.
+# Docket changes: OG&E 2017 "n/s (OG&E 2015 case)" -> "PUD 201500273"; Oklahoma Natural Gas 2016 "n/s (Oklahoma Natural Gas 2015 case)" -> "PUD 201500213". No label or summary keys use the old strings.
+# Also ONG 2026 "n/s (Oklahoma Natural Gas 2026 review)" -> "PUD 2026-000010": it HAS a topic label key, in data/extras.py (line 491) and in the labels near data/decisions_raw.py line 3163; change both.
+# Date change: Summit Utilities Oklahoma 2026-01-01 (new rates) -> 2026-02-18 (order).
+def _o(name, i): return (name, "https://public.occ.ok.gov/WebLink/DocView.aspx?id=%d&dbid=0&repo=OCC" % i)
+_ong = _o("Oklahoma Corporation Commission Order No. 648326, PUD 201500213", 7913065)
+_oge17 = _o("Oklahoma Corporation Commission Order No. 662059, PUD 201500273", 8213719)
+_oge25 = _o("Oklahoma Corporation Commission Order No. 748265, PUD 2023-000087", 17662578)
+_oge24 = _o("Oklahoma Corporation Commission interim Order No. 745601, Nov 26, 2024, Attachment A", 17247851)
+_pso = _o("Oklahoma Corporation Commission Order No. 746624, PUD 2023-000086", 17426689)
+_sum = _o("Oklahoma Corporation Commission Order No. 755384, PUD 2025-000028", 20552284)
+_psi = _o("Oklahoma Corporation Commission interim Order No. 761871, PUD 2025-000075", 21755717)
+_ps2 = _o("Oklahoma Corporation Commission Order No. 762508, Dec 11, 2026, changing the interim order", 21834478)
+_o26 = _o("Oklahoma Corporation Commission Order No. 761269, PUD 2026-000010", 21434382)
+_n26 = ("ONE Gas third quarter 2026 results", "https://www.sec.gov/Archives/edgar/data/1587732/000158773226000050/ogskmmddyyyearningsrelease.htm")
+_gcn = ("Report of OCC order, Nov 2026", "https://gcn.com/oklahoma-regulators-approve-pso-rate-hike/23300/")
+_n8k = ("ONE Gas filing (8-K), Jan 6, 2016", "https://www.sec.gov/Archives/edgar/data/1587732/000158773216000074/a8-kogsokratecaseapproval.htm")
+_dei = ("Daily Energy Insider, Mar 23, 2017", "https://dailyenergyinsider.com/news/3851-oklahoma-commission-issues-final-order-gas-electric-rate-case/")
+_sw1 = ("Southwest Ledger, Jan 2025", "https://www.southwestledger.news/node/20058")
+_sw2 = ("Southwest Ledger, 2025", "https://www.southwestledger.news/node/21546")
+_sw3 = ("Southwest Ledger, 2025", "https://www.southwestledger.news/node/20790")
+_okt = ("OK Energy Today report, Mar 2025", "https://www.okenergytoday.com/2025/03/regulators-affirm-interim-oge-rates-adopted-last-summer")
+UPD += [
+ dict(key=("OK", "Gas", "n/s (Oklahoma Natural Gas 2015 case)", "2016-01-06"), utility="Oklahoma Natural Gas",
+      was=dict(docket="n/s (Oklahoma Natural Gas 2015 case)", src_type="press", src=_n8k[0], url=_n8k[1], outcome="Not stated", filed=None, appr_eq=None, appr_cod=None, appr_rb=None),
+      set=dict(docket="PUD 201500213", src_type="order", src=_ong[0], url=_ong[1], outcome="Settled", filed="2015-07-08", appr_eq=60.5, appr_cod=3.95, appr_rb=1201.618), fsrc=dict(note=_n8k)),
+ dict(key=("OK", "Electric", "n/s (OG&E 2015 case)", "2017-03-20"), utility="Oklahoma Gas and Electric",
+      was=dict(docket="n/s (OG&E 2015 case)", appr_rev=8.9, src_type="press", src=_dei[0], url=_dei[1], appr_eq=None, appr_cod=None, appr_rb=None, appr_ror=None, req_ror=None),
+      set=dict(docket="PUD 201500273", appr_rev=8.803215, src_type="order", src=_oge17[0], url=_oge17[1], appr_eq=53.31, appr_cod=5.62, appr_rb=4202.129, appr_ror=7.688, req_ror=8.088), fsrc=dict(req_rev=_dei, note=_dei)),
+ dict(key=("OK", "Electric", "PUD 2023-000087", "2025-03-27"), utility="Oklahoma Gas and Electric",
+      was=dict(src_type="press", src=_okt[0], url=_okt[1]), set=dict(src_type="order", src=_oge25[0], url=_oge25[1]),
+      fsrc=dict(req_rev=_oge24, appr_rev=_oge24, appr_roe=_oge24, note=_okt)),
+ dict(key=("OK", "Electric", "PUD2023-000086", "2025-01-15"), utility="Public Service Co. of Oklahoma",
+      was=dict(src_type="press", src=_sw1[0], url=_sw1[1], req_rev=217.6, outcome="Not stated", appr_ror=None, appr_cod=None),
+      set=dict(src_type="order", src=_pso[0], url=_pso[1], req_rev=217.637, outcome="Settled", appr_ror=6.98, appr_cod=4.34), fsrc=dict(bill=_sw1, note=_sw1)),
+ dict(key=("OK", "Gas", "PUD2025-000028", "2026-01-01"), utility="Summit Utilities Oklahoma",
+      was=dict(date="2026-01-01", src_type="press", src=_sw2[0], url=_sw2[1], appr_roe=None, appr_eq=None, outcome="Not stated", note="The date is when new rates took effect; approval came shortly before."),
+      set=dict(date="2026-02-18", src_type="order", src=_sum[0], url=_sum[1], appr_roe=10.0, appr_eq=56.24, outcome="Settled", note="The commission approved a settlement with the attorney general. New rates had begun January 1, 2026."),
+      fsrc=dict(req_roe=_sw3, req_ror=_sw3, note=_sw2)),
+ dict(key=("OK", "Electric", "PUD2025-000075", "2026-11-05"), utility="Public Service Co. of Oklahoma",
+      was=dict(src_type="press", src=_gcn[0], url=_gcn[1], appr_roe=None, appr_eq=None, appr_cod=None, note="2-1 vote; 3.55% increase vs about 15% requested; Commission did not adopt the settlement in full. Order No. 761871."),
+      set=dict(src_type="order", src=_psi[0], url=_psi[1], appr_roe=9.375, appr_eq=49.85, appr_cod=4.72, note="An interim order; a final one is still to come. The vote was 2-1, and the commission did not adopt the settlement in full. The order states no total dollar increase. A second order on Dec 11, 2026, changed how some costs are shared among customer classes and widened a transmission charge, and left the ROE as it was."),
+      fsrc=dict(note=_ps2)),
+ dict(key=("OK", "Gas", "n/s (Oklahoma Natural Gas 2026 review)", "2026-10-14"), utility="Oklahoma Natural Gas",
+      was=dict(docket="n/s (Oklahoma Natural Gas 2026 review)", src_type="press", src=_n26[0], url=_n26[1], req_rev=28.7, appr_rev=28.7, appr_rb=None),
+      set=dict(docket="PUD 2026-000010", src_type="order", src=_o26[0], url=_o26[1], req_rev=28.730412, appr_rev=28.730412, appr_rb=2619.687), fsrc=dict(filed=_n26, req_rev=_o26, appr_rev=_o26)),
+]
 # ---- new updates go above this line ----
