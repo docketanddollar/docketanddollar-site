@@ -440,5 +440,47 @@
   "lo": 9.36,
   "hi": 9.9,
   "basis": "recent allowed ROE, KY gas: 9.75% (last 5 decisions)"
+ },
+ "MI|DTE Electric|U-22046": {
+  "made": "2026-12-29",
+  "pred": 9.84,
+  "lo": 9.69,
+  "hi": 9.99,
+  "basis": "recent allowed ROE, MI electric: 9.90% (last 5 decisions); 10.25% asked less typical cut of 47 bp (MI electric)"
+ },
+ "OK|Oklahoma Gas and Electric|PUD2026-000067": {
+  "made": "2026-12-29",
+  "pred": 9.5,
+  "lo": 9.35,
+  "hi": 9.65,
+  "basis": "recent allowed ROE, OK electric: 9.50% (last 5 decisions)"
+ },
+ "MI|Consumers Energy|U-22261": {
+  "made": "2026-12-29",
+  "pred": 9.8,
+  "lo": 9.65,
+  "hi": 9.95,
+  "basis": "recent allowed ROE, MI gas: 9.80% (last 5 decisions)"
+ },
+ "NM|Southwestern Public Service (New Mexico)|25-00079-UT": {
+  "made": "2026-12-29",
+  "pred": 9.43,
+  "lo": 9.2,
+  "hi": 9.58,
+  "basis": "recent allowed ROE, NM electric: 9.36% (last 4 decisions); 10.50% asked less typical cut of 100 bp (NM electric)"
+ },
+ "WY|Rocky Mountain Power (Wyoming)|20000-710-ER-26": {
+  "made": "2026-12-29",
+  "pred": 9.27,
+  "lo": 9.12,
+  "hi": 9.67,
+  "basis": "recent allowed ROE, WY electric: 9.60% (last 5 decisions); 9.70% asked less typical cut of 75 bp (WY electric)"
+ },
+ "NM|New Mexico Gas Company|26-0000187": {
+  "made": "2026-12-29",
+  "pred": 9.56,
+  "lo": 9.29,
+  "hi": 9.71,
+  "basis": "recent allowed ROE, NM, all services: 9.38% (last 5 decisions); 10.75% asked less typical cut of 100 bp (NM, all services)"
  }
 }

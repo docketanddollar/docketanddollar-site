@@ -472,3 +472,142 @@ for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]
     _c.update(sched_checked="2026-12-22", events=[], sched_note="")
     _c.update(_S.get(_k, {}))
+
+# Pending 16: gaps filled and schedules refreshed for open cases, checked Dec 29, 2026.
+# Paste at the VERY END of data/pending.py, below the final "for _c in CAL" loop.
+# set = changed fields, fsrc = source of each changed figure or date, drop = (date, stage) of events to replace, add = new events.
+def _ev(d, stage, what, src, url, est=False):
+    e = dict(d=d, stage=stage, what=what, src=src, url=url)
+    if est: e["est"] = True
+    return e
+_ut = "https://apiproxy.utc.wa.gov/cases/GetDocument?docID=%d&year=2026&docketNumber=%d"
+_dps = ("NYSEG and RG&E letter to the NY PSC, Dec 18, 2026", "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId={608A8AA2-0000-C817-9360-4A54EDF6EEAA}")
+_dpsb = ("NY DPS staff brief", "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId={C0E94F9D-0000-CB52-94C7-368AAFBBE804}")
+_gsc = ("CPUC scoping memo, Aug 24, 2026", "https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M615/K649/615649003.PDF")
+_duk = ("Duke Energy quarterly report, Sep 30, 2026", "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000051/R90.htm")
+_nmn = ("New Mexico PRC legal notices", "https://www.prc.nm.gov/nmprc-legal-notices/")
+_cal28 = dict(set=dict(due="2028-01-31", due_basis="commission schedule", due_note="Expected: commission decision in January 2028 (CPUC scoping memo)"),
+  add=[_ev("2027-04-26", "hearings", "Evidentiary hearing starts (up to four weeks)", *_gsc), _ev("2027-12-01", "rec", "Proposed decision due", *_gsc),
+       _ev("2028-01-31", "order", "Commission decision (January 2028, day not set)", *_gsc, est=True)],
+  sched_note="The SoCalGas and SDG&E cases are heard together on the schedule in the commission's scoping memo.")
+_ott = ("Otter Tail investor presentation, Q4 2026", "https://s25.q4cdn.com/922585978/files/content_files/Otter-Tail-Corporation-Q4-2026-Investor-Presentation.pdf")
+_pge = ("CPUC page on PG&E rate cases", "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-rates/general-rate-case/pacific-gas-and-electric-grc-proceedings")
+_ago = ("Washington Attorney General case page", "https://www.atg.wa.gov/cascade-natural-gas-docket-UG-260127")
+_dpa = ("Delaware Public Advocate release, Dec 23, 2026", "https://news.delaware.gov/2026/12/23/delaware-public-advocate-recommends-rejecting-96-of-delmarva-powers-proposed-electric-rate-increase/")
+_akn = ("Alaska News report", "https://alaska.news/c/alaska-news/regulators-accept-gvea-deal-cutting-42-million-in-depreciation-as-two-disputes-remain")
+_inf = ("The Inference report, Dec 24, 2026", "https://theinference.org/article/arkansas-regulators-zero-out-entergy-s-44-6-million-rate-request")
+_apv = ("Appalachian Power rate page", "https://www.appalachianpower.com/company/about/rates/va/")
+PUPD = [
+ dict(key=("MI", "DTE Electric", "Electric"), set=dict(docket="U-22046", req_roe=10.25),
+      fsrc=dict(docket=("DTE Electric application letter, Apr 28, 2026", "https://mi-psc.my.site.com/sfc/servlet.shepherd/version/download/068cs00001xvw01AAA"),
+                req_roe=("DTE Electric application letter, Apr 28, 2026", "https://mi-psc.my.site.com/sfc/servlet.shepherd/version/download/068cs00001xvw01AAA"))),
+ dict(key=("MN", "Minnesota Power (ALLETE)", "Electric"), set=dict(req_roe=9.78),
+      fsrc=dict(req_roe=("Minnesota Power testimony (Taran)", "https://minnesotapower.blob.core.windows.net/content/Content/Documents/CustomerService/RateRequest/2026/filing-documents/volume-2-taran-direct-testimony-and-schedules-public.pdf"))),
+ dict(key=("MN", "Otter Tail Power", "Electric"), set=dict(req_rev=38.7, req_roe=10.65, due_note="Company expects the commission's decision in April 2027",
+        notes_sub=("Asks for about $44.8M (17.7%) more in Minnesota retail electric rates.", "First asked for about $44.8M (17.7%) more in Minnesota retail electric rates; the company has since lowered this to $38.7M (15.3%).")),
+      fsrc=dict(req_rev=_ott, req_roe=_ott, due=_ott), drop=[("2026-11-09", "rec"), ("2027-03-15", "order")],
+      add=[_ev("2027-01-31", "rec", "Administrative law judge's report expected (January 2027, day not set)", *_ott, est=True),
+           _ev("2027-04-30", "order", "Commission decision expected (April 2027, day not set)", *_ott, est=True)],
+      sched_note="Final rates are expected in the second half of 2027."),
+ dict(key=("CA", "Pacific Gas and Electric", "Electric"), set=dict(req_rev=885.0,
+        notes_sub=("2027 general rate case covering electric and gas. Asks for", "2027 general rate case covering electric and gas. In July 2026 PG&E lowered its request to an $885M increase for 2027. It first asked for")),
+      fsrc=dict(req_rev=_pge, due=("CPUC fact sheet", "https://www.cpuc.ca.gov/-/media/cpuc-website/proceedings-and-rulemaking/documents/pge-2027-gre-pph/fact-sheet-pge-2027-grc-a2505009---english.pdf")),
+      add=[_ev("2027-01-01", "interim", "Interim rates start: 51.5% of the requested increase", *_pge)],
+      sched_note="The CPUC expects the proposed decision in the second quarter of 2027. The parties then have 20 days to comment before a vote."),
+ dict(key=("OR", "Pacific Power (PacifiCorp)", "Electric"), set=dict(req_roe=9.7),
+      fsrc=dict(req_roe=("Pacific Power reply testimony (Bulkley), Sep 21, 2026", "https://www.pacificpower.net/content/dam/pcorp/documents/en/pacificpower/rates-regulation/oregon/filings/docket-ue-470-advice-26-011/9-21-26-reply-testimony/1200_Ann_E_Bulkley_Reply_Testimony_and_Exhibits.pdf"))),
+ dict(key=("MO", "Ameren Missouri", "Electric"), set=dict(req_roe=10.25),
+      fsrc=dict(req_roe=("Ameren Missouri rate review slides, Jun 26, 2026", "https://s21.q4cdn.com/448935352/files/doc_events/2026/Jun/26/MO-Electric-Rate-Review-Filing-vFINAL.pdf")),
+      add=[_ev("2027-06-01", "rates", "New rates expected by this date", "Ameren Missouri rate review slides, Jun 26, 2026", "https://s21.q4cdn.com/448935352/files/doc_events/2026/Jun/26/MO-Electric-Rate-Review-Filing-vFINAL.pdf")]),
+ dict(key=("MO", "Evergy Missouri West", "Electric"), set=dict(req_roe=10.25),
+      fsrc=dict(req_roe=("Evergy testimony (Bulkley)", "https://efis.psc.mo.gov/Document/Display/896402"))),
+ dict(key=("NY", "New York State Electric & Gas", "Electric"),
+      set=dict(req_roe=10.0, due="2027-06-27", due_basis="end of rate suspension", due_note="Rate suspension now runs to Jun 27, 2027; settlement talks are going on"),
+      fsrc=dict(req_roe=_dpsb, due=_dps), add=[_ev("2027-06-27", "order", "Rate suspension ends (extended from Apr 28)", *_dps)],
+      sched_note="On Dec 18, 2026 the companies agreed to extend the suspension by 60 days. A settlement update is due Dec 31, 2026."),
+ dict(key=("NY", "Rochester Gas and Electric", "Electric"),
+      set=dict(req_roe=10.0, due="2027-06-27", due_basis="end of rate suspension", due_note="Rate suspension now runs to Jun 27, 2027; settlement talks are going on"),
+      fsrc=dict(req_roe=_dpsb, due=_dps), add=[_ev("2027-06-27", "order", "Rate suspension ends (extended from Apr 28)", *_dps)],
+      sched_note="On Dec 18, 2026 the companies agreed to extend the suspension by 60 days. A settlement update is due Dec 31, 2026."),
+ dict(key=("MD", "Baltimore Gas and Electric (electric)", "Electric"),
+      set=dict(due_basis="commission release", due_note="Commission expects to decide in January 2027; the initial 180-day suspension runs from Aug 1, 2026"),
+      fsrc=dict(due=("Maryland PSC release, July 2026", "https://psc.maryland.gov/news/2026/bge-seeks-156-million-electric-rate-increase/"))),
+ dict(key=("WA", "Puget Sound Energy", "Electric"), set=dict(req_roe=10.8, notes_sub=(" Requested ROE is not in the documents we could read.", "")),
+      fsrc=dict(req_roe=("PSE testimony (Bulkley, AEB-17T)", _ut % (4749, 260005)))),
+ dict(key=("WA", "Puget Sound Energy", "Gas"), set=dict(req_roe=10.8), fsrc=dict(req_roe=("PSE testimony (Bulkley, AEB-17T)", _ut % (4749, 260005)))),
+ dict(key=("KY", "Columbia Gas of Kentucky", "Gas"), set=dict(req_roe=10.95),
+      fsrc=dict(req_roe=("Columbia Gas of Kentucky testimony (Rea)", "https://psc.ky.gov/pscecf/2026-00099/heather@hloky.com/05202026041825/Tab_22_-_Direct_Testimony_-_Vincent_V._Rea.pdf"))),
+ dict(key=("CT", "Connecticut Light & Power (Eversource)", "Electric"),
+      set=dict(req_roe=10.25, due="2027-06-28", due_note="Final decision expected around Jun 28, 2027"),
+      fsrc=dict(req_roe=("Acadia Center case guide", "https://acadiacenter.org/eversources-2026-rate-case-whats-at-stake-and-how-to-weigh-in"), due=("Acadia Center case guide", "https://acadiacenter.org/eversources-2026-rate-case-whats-at-stake-and-how-to-weigh-in")),
+      drop=[("2027-06-30", "order")],
+      add=[_ev("2027-02-01", "hearings", "Evidentiary hearings begin (February 2027, day not found)", "Acadia Center case guide", "https://acadiacenter.org/eversources-2026-rate-case-whats-at-stake-and-how-to-weigh-in", est=True),
+           _ev("2027-06-28", "order", "Final decision expected around this date", "Acadia Center case guide", "https://acadiacenter.org/eversources-2026-rate-case-whats-at-stake-and-how-to-weigh-in", est=True)]),
+ dict(key=("NM", "El Paso Electric (New Mexico)", "Electric"), set=dict(notes_sub=("heard in December", "is set for hearing in January 2027")), fsrc={},
+      drop=[("2026-12-09", "hearings")], add=[_ev("2027-01-07", "hearings", "Evidentiary hearing begins (moved from December)", *_nmn)]),
+ dict(key=("OK", "Oklahoma Gas and Electric", "Electric"), set=dict(docket="PUD2026-000067", due_note="No decision date published; new rates are to start no later than April 2027"),
+      fsrc=dict(docket=("Oklahoma Corporation Commission legal notice", "https://marketplace.enidnews.com/enid-ok/public-notices/before-the-corporation-commiss/AC1E035C1db7e02B30JZsH2869C7")),
+      add=[_ev(d, s, w, "Oklahoma Corporation Commission legal notice", "https://marketplace.enidnews.com/enid-ok/public-notices/before-the-corporation-commiss/AC1E035C1db7e02B30JZsH2869C7") for d, s, w in
+           (("2027-02-25", "comment", "Public comment hearing (9:30 am)"), ("2027-03-23", "hearings", "Hearing on the merits resumes"))],
+      sched_note="Dates are from the commission's legal notice."),
+ dict(key=("MI", "Consumers Energy", "Gas"), set=dict(docket="U-22261"),
+      fsrc=dict(docket=("Michigan PSC case page", "https://mi-psc.my.site.com/s/case/500cs00002PsqqFAAR/in-the-matter-of-the-application-of-consumers-energy-company-for-authority-to-increase-its-rates-for-the-distribution-of-natural-gas-and-for-other-relief"))),
+ dict(key=("OH", "Duke Energy Ohio", "Electric"), set=dict(req_roe=10.5), fsrc=dict(req_roe=_duk)),
+ dict(key=("NM", "Southwestern Public Service (New Mexico)", "Electric"), set=dict(docket="25-00079-UT"),
+      fsrc=dict(docket=("New Mexico PRC notice, Mar 2, 2026", "https://www.prc.nm.gov/wp-content/uploads/2026/03/25-00066-UT-and-25-00079-UT-2026-03-02-Notice_.pdf")),
+      sched_note="No final order found on the commission's pages by Dec 29, 2026."),
+ dict(key=("NM", "New Mexico Gas Company", "Gas"), set=dict(docket="26-0000187"), fsrc=dict(docket=("New Mexico Gas Company regulatory filings page", "https://www.nmgco.com/en/regulatory_filings"))),
+ dict(key=("WY", "Rocky Mountain Power (Wyoming)", "Electric"), set=dict(docket="20000-710-ER-26"),
+      fsrc=dict(docket=("Wyoming PSC notice of application", "https://wyomingdigitalcollections.ptfs.com/aw-server/rest/product/purl/WSL/s/4dc91eea-41fb-4523-aa62-e0ad729d766a")),
+      add=[_ev("2026-12-01", "hearings", "Public hearing, Cheyenne", "Wyoming PSC public notices", "https://psc.wyo.gov/home/public-notices")],
+      sched_note="The commission has not published a decision date."),
+ dict(key=("CA", "San Diego Gas & Electric", "Electric"), fsrc=dict(due=_gsc), **_cal28),
+ dict(key=("CA", "Southern California Gas", "Gas"), fsrc=dict(due=_gsc), **_cal28),
+ dict(key=("IN", "Indiana Michigan Power", "Electric"), set={}, fsrc={}, drop=[("2027-01-01", "interim")],
+      add=[_ev("2027-01-01", "interim", "Temporary bill credit starts, until the final order", "Indiana commission interim order, Dec 9, 2026", "https://www.in.gov/iurc/files/ord_46454_120926.pdf")],
+      sched_note="The commission approved the interim credit on Dec 9, 2026. It has not published a decision date."),
+ dict(key=("WA", "Cascade Natural Gas", "Gas"), set=dict(req_roe=10.5, notes_sub=("The commission is holding its January hearing date for a possible settlement.", "A settlement with all parties except Public Counsel would set a 9.5% ROE and raise the average home bill by about 37% less than first asked.")),
+      fsrc=dict(req_roe=("Cascade testimony (Bulkley)", "https://www.cngc.com/wp-content/uploads/PDFs/Rates-Tariffs/Pending-Tariff-Changes/2026/Ann-Buckley.pdf"), notes=_ago),
+      drop=[("2027-01-26", "hearings")], add=[_ev("2027-01-12", "comment", "Public comment hearing (6 pm)", *_ago), _ev("2027-01-26", "hearings", "Evidentiary hearing, only if the commissioners ask for one", *_ago)],
+      sched_note="Dates are from the Washington Attorney General's case page."),
+ dict(key=("DE", "Delmarva Power (Delaware)", "Electric"), set=dict(notes_sub=("Interim rates now collect", "The state's Public Advocate recommends $3M and an 8.0% ROE. Interim rates now collect")), fsrc=dict(notes=_dpa),
+      add=[_ev("2027-02-28", "comment", "Company's reply testimony due (late February, day not found)", *_dpa, est=True), _ev("2027-04-30", "hearings", "Evidentiary hearing begins (late April 2027, day not found)", *_dpa, est=True)],
+      sched_note="The Public Advocate says the case will continue well into 2027. No decision date is published."),
+ dict(key=("AK", "Golden Valley Electric Association", "Electric"), set=dict(docket="TA399-13", due="2027-02-24", due_note="Final order due Feb 24, 2027, per news report"),
+      fsrc=dict(docket=("Alaska public notice", "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=221912"), due=_akn),
+      add=[_ev("2026-11-17", "hearings", "Hearing begins", *_akn), _ev("2027-02-24", "order", "Final order due", *_akn)],
+      sched_note="Regulators accepted a partial settlement on Nov 10, 2026. The customer charge and one depreciation question are still disputed."),
+ dict(key=("AR", "Entergy Arkansas", "Electric"), set=dict(due=None, due_basis="conditional order issued", due_note="Conditional order issued Dec 23, 2026; we have not yet found an official paper showing it is final"), fsrc=dict(due=_inf),
+      add=[_ev("2026-12-23", "order", "Conditional order: no increase, 9.70% ROE", *_inf)],
+      sched_note="The order becomes final only if Entergy and commission staff accept it; they had until 4 pm on Dec 28, 2026."),
+ dict(key=("VA", "Appalachian Power", "Electric"), set=dict(notes_sub=("New rates would start", "A proposed settlement would leave home base rates unchanged for a year, then add about 92 cents a month. New rates would start")), fsrc=dict(notes=_apv),
+      sched_note="The company also expects the final decision in January 2027."),
+ dict(key=("KY", "Navitas KY NG", "Gas"), set={}, sched_note="An informal conference was held in early December 2026. No hearing date or final order is on the commission's case page."),
+ dict(key=("IL", "MidAmerican Energy (Illinois)", "Electric"), set={}),
+ dict(key=("IL", "MidAmerican Energy (Illinois gas)", "Gas"), set={}),
+ dict(key=("NJ", "New Jersey Natural Gas", "Gas"), set={}),
+ dict(key=("NC", "Dominion Energy North Carolina", "Electric"), set={}),
+ dict(key=("OH", "Enbridge Gas Ohio", "Gas"), set={}),
+ dict(key=("TX", "Southwestern Electric Power (Texas)", "Electric"), set={}),
+ dict(key=("TX", "Electric Transmission Texas", "Electric"), set={}, sched_note="A revised proposed order was filed on Nov 5, 2026 and awaits a commission vote."),
+ dict(key=("TX", "Rayburn Country Electric Cooperative", "Electric"), set=dict(due_note="Case paused on Dec 14, 2026; no decision date published"),
+      fsrc=dict(due=("Texas PUC Order No. 4, Dec 14, 2026", "https://interchange.puc.texas.gov/Documents/59742_14_1709434.PDF")), sched_note="The commission paused the case on Dec 14, 2026."),
+ dict(key=("TX", "Pedernales Electric Cooperative", "Electric"), set={}, sched_note="The hearing is on hold and the cooperative files weekly status updates, the latest on Dec 21, 2026."),
+ dict(key=("TX", "CPS Energy", "Electric"), set={}, sched_note="Commission staff filed their testimony in December 2026."),
+ dict(key=("TX", "Bryan Texas Utilities", "Electric"), set={}, sched_note="Commission staff filed supplemental testimony in December 2026."),
+]
+CHECKED = "2026-12-29"
+for _u in PUPD:
+    _m = [c for c in CAL if (c["state"], c["utility"], c["service"]) == _u["key"]]
+    assert len(_m) == 1, _u["key"]
+    _c = _m[0]
+    _s = dict(_u["set"]); _n = _s.pop("notes_sub", None)
+    if _n:
+        assert _n[0] in _c["notes"], _u["key"]
+        _c["notes"] = _c["notes"].replace(*_n)
+    _c.update(_s); _c.setdefault("fsrc", {}).update(_u.get("fsrc", {}))
+    for _d in _u.get("drop", []):
+        assert any((e["d"], e["stage"]) == _d for e in _c["events"]), (_u["key"], _d)
+    _c["events"] = sorted([e for e in _c["events"] if (e["d"], e["stage"]) not in _u.get("drop", [])] + _u.get("add", []), key=lambda e: e["d"])
+    if "sched_note" in _u: _c["sched_note"] = _u["sched_note"]
+    _c["sched_checked"] = CHECKED
