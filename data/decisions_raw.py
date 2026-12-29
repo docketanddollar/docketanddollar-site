@@ -4086,5 +4086,16 @@ pr("IA","Liberty Utilities (Midstates, Iowa gas)","Algonquin Power & Utilities",
 D[-1].update(fsrc=dict(docket=_tf,note=_tf))
 LABELS = {}
 
+# Batch 78: three Oklahoma decisions read in the commission's own public records (order numbers in the source names).
+_od="https://public.occ.ok.gov/WebLink/DocView.aspx?id=%d&dbid=0&repo=OCC"
+_a19=("Oklahoma Corporation Commission annual report, fiscal 2019","https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/about/annual-reports/FY2019-annual-report.pdf")
+pr("OK","Public Service Co. of Oklahoma","American Electric Power","Electric","PUD 201500208","2016-11-10",83.828673,14.469574,None,9.5,None,44.0,"Not stated","The amount asked is the company's pro forma increase as shown in the order's own table. Order No. 658529 of Dec 1, 2016 later changed a rider and the refund method.","Oklahoma Corporation Commission Order No. 657877, Nov 10, 2016",_od%8115883,"order")
+D[-1].update(appr_rb=2024.773269,appr_ror=6.9352,appr_cod=4.92,fsrc=dict(note=("Oklahoma Corporation Commission Order No. 658529, Dec 1, 2016",_od%8127189)))
+pr("OK","Oklahoma Natural Gas","ONE Gas","Gas","PUD 201900018","2019-08-20",None,-15.555397,None,None,None,None,"Settled","Yearly review of the company's earnings, not a full rate case. The amount is a credit paid to customers over 12 months, because the company had earned more than its allowed range. Customers also got a one-time tax credit of $12,681,293. The company had not asked for an increase.","Oklahoma Corporation Commission Order No. 701025, Aug 20, 2019",_od%9085896,"order")
+D[-1].update(fsrc=dict(note=_a19))
+pr("OK","Summit Utilities Oklahoma (formerly CenterPoint Energy Oklahoma)","Summit Utilities","Gas","PUD 201900019","2019-08-29",1.979801,1.943367,None,None,None,None,"Not stated","Yearly review of 2018 results, not a full rate case. The commission adopted its judge's report. No new ROE was set.","Oklahoma Corporation Commission Order No. 701439, Aug 29, 2019",_od%9089389,"order")
+D[-1].update(fsrc=dict(req_rev=_a19))
+LABELS = {"Formula rates and annual adjusters": ["PUD 201900018","PUD 201900019"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
