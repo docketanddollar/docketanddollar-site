@@ -4107,5 +4107,28 @@ pr("OK","Oklahoma Natural Gas","ONE Gas","Gas","PUD 2023-000012","2023-07-11",27
 D[-1].update(filed="2023-03-01")
 LABELS = {"Formula rates and annual adjusters": ["PUD 2025-000011","PUD 2023-000012"]}
 
+# Batch 80: twelve Oklahoma yearly gas reviews read in the commission's own public records (order numbers in the source names).
+_od="https://public.occ.ok.gov/WebLink/DocView.aspx?id=%d&dbid=0&repo=OCC"
+_su="Summit Utilities Oklahoma"; _sc="Summit Utilities Oklahoma (formerly CenterPoint Energy Oklahoma)"; _ao="Arkansas Oklahoma Gas (Oklahoma)"
+_y="Yearly review of the company's earnings, not a full rate case. "
+_r="The 10.50% ROE dates from 2013; no new one was set. "
+_o9=("Oklahoma Corporation Commission Order No. 739294, Dec 21, 2023",_od%14279496)
+def _k(u,docket,date,day,no,i,ask,got,out,note,**kw):
+    pr("OK",u,"Summit Utilities","Gas",docket,date,ask,got,None,None,None,None,out,note.strip(),"Oklahoma Corporation Commission Order No. %s, %s"%(no,day),_od%i,"order")
+    D[-1].update(**kw)
+_k(_su,"PUD 2026-000021","2026-12-11","Dec 11, 2026","762501",21813932,3.390111,3.854306,"Not stated",_y+"The amount asked is from the company's first testimony; it later raised its figure to the amount granted.",filed="2026-04-13",appr_rb=228.113998)
+_k(_ao,"PUD 2025-000029","2025-12-04","Dec 4, 2025","753797",20397163,1.428901,1.0,"Settled",_y+_r,filed="2025-04-30",bill=6.5,bill_note="average home")
+_k(_ao,"PUD 2024-000023","2024-11-26","Nov 26, 2024","745597",17221249,0.984901,0.744181,"Settled",_y+_r+"Interim rates had begun Sep 1, 2024.",filed="2024-04-30")
+_k(_su,"PUD 2024-000022","2024-10-30","Oct 30, 2024","745070",17152659,16.7,11.8,"Settled",_y+"Interim rates had begun Oct 1, 2024.",filed="2024-04-30",bill=7.61,bill_note="average home")
+_k(_ao,"PUD 2023-000028","2023-12-21","Dec 21, 2023","739294",14279496,1.352783,0.0,"Not stated",_y+_r+"The company later lowered its request to $1,119,659. The commission left rates unchanged; one commissioner dissented.",filed="2023-04-27")
+_k(_ao,"PUD 2022-000042","2022-11-29","Nov 29, 2022","730172",12470255,None,1.6012,"Settled",_y+_r+"New rates from Jan 1, 2023.",filed="2022-04-29",fsrc=dict(appr_rev=_o9))
+_k(_sc,"PUD 202100054","2021-08-19","Aug 19, 2021","720135",8618692,-0.843697,-0.883697,"Settled",_y+"Both amounts are credits to customers.",filed="2021-03")
+_k(_ao,"PUD 202000051","2020-09-22","Sep 22, 2020","714513",9198630,None,0.392967,"Settled",_y+_r,filed="2020-04-30")
+_k(_sc,"PUD 202000028","2020-07-14","Jul 14, 2020","713127",9188778,-1.972761,-2.46,"Settled",_y+"Both amounts are credits to customers.",filed="2020-03-13")
+_k(_ao,"PUD 201900028","2019-10-02","Oct 2, 2019","703084",9105089,-0.47633,-0.487305,"Settled",_y+_r+"Both amounts are credits to customers.")
+_k(_ao,"PUD 201600494","2017-03-28","Mar 28, 2017","662210",8215821,0.880917,0.880917,"Settled",_y+_r+"The order also says authorized revenue rises only $429,064 over the review before.",filed="2016-11-15")
+_k(_ao,"PUD 201500425","2016-03-30","Mar 30, 2016","651288",7952829,0.445813,0.445813,"Not stated",_y+_r,filed="2015-11-13")
+LABELS = {"Formula rates and annual adjusters": ["PUD 2026-000021","PUD 2025-000029","PUD 2024-000023","PUD 2024-000022","PUD 2023-000028","PUD 2022-000042","PUD 202100054","PUD 202000051","PUD 202000028","PUD 201900028","PUD 201600494","PUD 201500425"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
