@@ -178,6 +178,11 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
         rows = sorted(rows, key=lambda r: r["date"], reverse=True); name = re.sub(r"\s*\(.*?\)", "", rows[0]["utility"]).strip(); hold = __import__("tickers").CURRENT.get(k, rows[0]["holding"])
         states = sorted({r["_sn"] for r in rows}); first = min(r["date"] for r in rows)[:4]
         figs, roe = _figs(rows); last = rows[0]
+        _r = __import__("ratings").RATINGS.get(k)
+        if _r:
+            figs = (f'<div class="uhd">{figs.replace(' style="max-width:720px"', '', 1)}<aside class="rbox" aria-label="Credit ratings"><b>Credit ratings</b><dl>'
+                    f'<dt>Moody\'s</dt><dd>{E(_r["moodys"] or "–")}</dd><dt>S&amp;P</dt><dd>{E(_r["sp"] or "–")}</dd><dt>Fitch</dt><dd>{E(_r["fitch"] or "–")}</dd></dl>'
+                    f'<small>{E(_r["basis"][0].upper() + _r["basis"][1:])} ratings, as of {E(_r["asof"])}. <a href="{E(_r["url"])}">Source</a>.</small></aside></div>')
         lastt = (f'Latest decision: {_d(last["date"])}, {last["service"].lower()}, {last["_sn"]}'
                  + (f', allowed ROE {_p(last["appr_roe"])}' if last["appr_roe"] is not None else "")
                  + ("" if last["appr_rev"] is None else ", no change in revenue" if last["appr_rev"] == 0 else f', {_bm(last["appr_rev"])} granted')
@@ -189,7 +194,7 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
         body = (f'<p class="crumb"><a href="{root}utilities/{ix}">Utilities</a></p><h1>{E(name)}</h1>'
                 f'<p class="sub">{(f'<a href="{root}parents/{_slug(__import__("parent_pages").canon(hold))}/{ix}">' + E(hold) + '</a>') if __import__("parent_pages").canon(hold) in PARENTS else E(hold)}{" (" + E(__import__("tickers").TICKERS[hold][0]) + ")" if hold in __import__("tickers").TICKERS else ""}{" · " if hold else ""}{", ".join(f"<a href=\"{root}states/{_slug(s)}/{ix}\">{E(s)}</a>" for s in states)}</p>{figs}{_brief(rows, name, pc)}'
                 f'<h2>Rate case decisions</h2>{_dec_table(rows, root, ix, show_utility=len({r["utility"] for r in rows}) > 1, show_state=len(states) > 1)}{UM.compare(rows, dec)}{UM.notes(rows)}{_pend(pc, root, ix)}{UM.others(rows, dec, coms, root, ix)}'
-                f'<p style="margin-top:28px"><a href="{root}utilities/{ix}#u-{k}">Open {E(name)} in the interactive database, with credit ratings &rarr;</a></p>')
+                f'<p style="margin-top:28px"><a href="{root}utilities/{ix}#u-{k}">Open {E(name)} in the interactive database &rarr;</a></p>')
         canon = f"{site_url}utilities/{k}/"
         d_ = os.path.join(docs, "utilities", k); os.makedirs(d_, exist_ok=True)
         open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(_shell(html, title, desc, canon, make_nav(root, "utilities"), home, body, signup_url, root, ix).replace("</style>\n</head>", UM.CSS + "</style>\n</head>", 1))
