@@ -3245,4 +3245,10 @@ UPD += [
       was=dict(docket="n/s (Oklahoma Natural Gas 2026 review)", src_type="press", src=_n26[0], url=_n26[1], req_rev=28.7, appr_rev=28.7, appr_rb=None),
       set=dict(docket="PUD 2026-000010", src_type="order", src=_o26[0], url=_o26[1], req_rev=28.730412, appr_rev=28.730412, appr_rb=2619.687), fsrc=dict(filed=_n26, req_rev=_o26, appr_rev=_o26)),
 ]
+# Updates 38: Fort Cobb Fuel Authority 2024: rate base and overall return added, note corrected (the settlement does state a rate base).
+UPD += [
+ dict(key=("OK","Gas","PUD 2023-000030","2024-05-14"), utility="Fort Cobb Fuel Authority",
+      was=dict(appr_rb=None, appr_ror=None, bill=None, bill_note=None, note="Phased in: about $727,000 a year from February 2024 bills and the full amount from Jan 1, 2025. The parties agreed no rate base."),
+      set=dict(appr_rb=6.259451, appr_ror=8.84, bill=7.62, bill_note="average residential customer, Fort Cobb area", note="Phased in: about $727,000 a year from February 2024 bills and the full amount from Jan 1, 2025. The bill change is $9.17 for residential customers in the LeAnn area."), fsrc={}),
+]
 # ---- new updates go above this line ----
