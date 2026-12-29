@@ -60,6 +60,22 @@ for i, r in enumerate(sorted(D, key=lambda r: r["date"], reverse=True)):
     if _key in SM.SRC and _key in SM.ISSUES: r["sum_src"] = list(SM.SRC[_key])
     dec.append(r)
 
+# The same utility's last decision for the same service: pv = its row id, only when both state an ROE.
+# Project steps and cases that set an ROE for riders only are not counted as a last decision.
+def _pkey(r):
+    u = re.sub(r"\s*\((formerly .*?|gas|electric|Xcel|New York|North Dakota|North Dakota gas)\)", "", r["utility"])
+    return r["state"], u, r["service"]
+def _counts(r):
+    return "Project step" not in r["tags"] and not ("Cost of capital only" in r["tags"] and "riders" in (r.get("note") or ""))
+_hist = {}
+for r in dec:
+    if _counts(r): _hist.setdefault(_pkey(r), []).append(r)
+for r in dec:
+    if r.get("appr_roe") is None or not _counts(r): continue
+    e = [x for x in _hist[_pkey(r)] if x["date"] < r["date"] and (x["docket"] == "n/s" or x["docket"] != r["docket"])]
+    e = [x for x in e if x["date"] == max(y["date"] for y in e)]
+    if e and len({x.get("appr_roe") for x in e}) == 1 and e[0].get("appr_roe") is not None: r["pv"] = e[0]["id"]
+
 _sk = {r["docket"] if r["docket"] != "n/s" else f"{r['state']}|{r['date']}" for r in dec}
 _so = sorted(k for k in set(SM.ISSUES) | set(SM.ROE_WHY) | set(SM.SRC) if k not in _sk)
 if _so:

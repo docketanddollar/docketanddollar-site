@@ -43,7 +43,7 @@ nav.scroll{display:flex;gap:20px;white-space:nowrap;font-size:16px;scrollbar-wid
 .ddm a{display:block;padding:10px 12px;border:0;border-radius:4px;text-decoration:none;font-weight:400}.ddm a b{display:block;font-weight:700;font-size:15px}.ddm a span{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.35}.ddm a:hover,.ddm a:focus{background:var(--soft);outline:none}.ddm a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}.ddm a.all{border-top:1px solid var(--line);border-radius:0 0 4px 4px;margin-top:4px}.ddm a.all b{font-size:14px;color:var(--red)}
 .rform label.wide{grid-column:1/-1;max-width:520px}.rform input{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}.rform input:focus{outline:2px solid var(--red);outline-offset:-1px}.rassume{margin-top:14px}
 .dx .cap{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.dx .cap dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0 0 8px;font-size:14px}.dx .cap dt{color:var(--mute)}.dx .cap dd{margin:0}
-#decisions .filters{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}#decisions .filters>*{width:100%;margin:0;min-height:44px;font-size:15px}@media(max-width:900px){#decisions .filters{grid-template-columns:1fr 1fr}#decisions .filters>#q{grid-column:1/-1}}#dt td{padding-top:12px;padding-bottom:12px}#dt th{font-size:13px}#dt td.dd8{white-space:nowrap;font-weight:600;font-size:14px}#dt a.un{font-weight:700;font-size:15.5px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:4px}#dt a.un:hover,#dt a.un:focus-visible{color:var(--red);text-decoration-color:var(--red)}#dt td small.dn,#dbody td small.dn{display:block;margin-top:4px;line-height:1.45;max-width:46em;color:var(--mute)}#dt td.n b{font-weight:700}#dt td.n{white-space:nowrap}#dt td.bl small{display:block;max-width:12em;margin-left:auto;font-size:12px;line-height:1.35;white-space:normal}#dt td.src{font-size:13px;max-width:12em}#dt .tg,#dbody .tg,#calt .tg{display:block;margin-top:6px}#calt .tg+button.more{margin-top:8px}#dt .mo{display:block;margin-top:8px}#dt .dash{color:var(--mute)}@media(max-width:720px){#dt td{padding-top:5px;padding-bottom:5px}#dt td.src,#dt td.bl,#dt td.bl small{max-width:none;margin-left:0}#dt td.bl small{white-space:normal}#dt tr:not(.dx){padding:10px 0}}
+#dbody td small.dn{display:block;margin-top:4px;line-height:1.45;max-width:46em;color:var(--mute)}#dbody .tg,#calt .tg{display:block;margin-top:6px}#calt .tg+button.more{margin-top:8px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body[data-page="home"] main#home{display:flex;flex-direction:column}body[data-page="home"] #lead{order:1}body[data-page="home"] #email{order:2}body[data-page="home"] #scorecards{order:3}body[data-page="home"] #next{order:4}body[data-page="home"] #hfeat{order:5}body[data-page="home"] #method{order:6}
 body[data-page="home"] #scorecards #sc{display:none}body[data-page="home"] #method li:nth-child(n+3){display:none}
@@ -127,7 +127,7 @@ details.com summary{padding:7px 0}
 .out .big{font-size:48px}.calc label{margin-bottom:8px}
 .signup .wrap{gap:16px}.signup p{margin:0}
 }
-td.bl{white-space:normal;min-width:9em;max-width:12em}#dt td:nth-child(2),.view table td:nth-child(2){min-width:14em}
+td.bl{white-space:normal;min-width:9em;max-width:12em}.view table td:nth-child(2){min-width:14em}
 .more{font:600 12px "Instrument Sans","IS Stand-in",sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:3px 8px;margin-top:6px;cursor:pointer;min-height:28px}
 tr.dx>td{background:var(--soft);padding:16px 18px}.dx .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.cols.one{grid-template-columns:minmax(0,1fr)}.dx h4{font:600 14px "Instrument Sans","IS Stand-in",sans-serif;margin:0 0 6px}.dx ul{margin:6px 0 0;padding-left:18px}.dx li{margin-bottom:4px}
 .pos{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:13px;margin-bottom:3px}.pos .tr{position:relative;height:14px;border-bottom:1px solid var(--line)}.pos .tr i{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translateX(-5px)}.pos .tr b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}.pos.al{color:var(--red);font-weight:600}.pos .v{text-align:right;font-variant-numeric:tabular-nums}
@@ -191,6 +191,46 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}footer .wrap{padding
 #calt .cr td.n{order:4;margin-top:10px;font-size:16px}#calt .cr td.n::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
 #calt .cr td.ac{order:5;grid-column:1/-1;margin-top:12px;display:flex;gap:8px}#calt .cr .cbt i{display:inline}#calt .cr .cbt{flex:1;margin:0;min-height:44px;font-size:14px}
 #calt .mo,#calt .mo td{display:block;border:0;padding:12px 0 0}#calt .mo .cbt{width:100%;min-height:44px}#cal:not(.open) .fo{display:none!important}#cal.open .mo{display:none}#calt tr.dx:not([hidden]),#calt tr.dx>td{display:block}
+}
+</style>
+<style>
+/* decisions page: one line per decision, details behind a button, cards on phones */
+#decisions .filters{display:grid;grid-template-columns:minmax(200px,1.5fr) repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}#decisions .filters>*{width:100%;margin:0;min-height:44px;font-size:15px}
+.dbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;min-height:32px;margin-bottom:4px}.dbar .count{margin:0;font-size:14px}.dbar .cbt[hidden]{display:none}
+#dt td,#dt th{white-space:nowrap}
+#dt .mh th{font:800 21px/1.1 "Sofia Sans Condensed","SSC Stand-in",sans-serif;color:var(--ink);text-align:left;padding:22px 8px 8px;border-bottom:2px solid var(--ink);cursor:default}
+#dt .mh small{font:400 14px "Instrument Sans","IS Stand-in",sans-serif;color:var(--mute);margin-left:8px}
+#dt .cr td{padding-top:8px;padding-bottom:8px;line-height:1.35;vertical-align:middle}
+#dt .cr td small{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
+#dt .cr td.dd8{font-weight:600}
+#dt .cr td.ut{white-space:normal;min-width:15em}#dt .cr td.ut a.un{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}#dt .cr td.ut a.un:hover,#dt .cr td.ut a.un:focus-visible{color:var(--red);text-decoration:underline}
+#dt .cr td.ut small:not(.dn){display:inline-block;margin-right:8px}#dt .cr td.ut a.un{display:table}#dt .cr td.ut .tag{font-size:11px;padding:0 6px}
+#dt .cr td.ra b{color:var(--red);font-size:1.15em}
+#dt .cr td.dk{font-size:13px}#dt .cr td.dk.long{white-space:normal;max-width:10em;overflow-wrap:anywhere}
+#dt .cr td.ac{text-align:right}
+#dt tr.dx>td{white-space:normal}
+#dt .dtop p{margin:0 0 8px;font-size:15px;line-height:1.5}#dt .dtop dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0 0 14px;font-size:14px}#dt .dtop dt{color:var(--mute)}#dt .dtop dd{margin:0}#dt .dtop .tag.topic{margin-top:0}
+#dfil{display:none}#dmore{display:block;margin:18px auto 0;min-height:44px;padding:8px 28px;font-size:15px}#dmore[hidden]{display:none}
+@media(scripting:enabled){#dt tr.lt,#dt small.dn{display:none!important}}
+@media(max-width:1340px){#dt th:nth-child(9),#dt .cr td.dk{display:none}.fh th:nth-child(9):not(:last-child){display:none}}
+@media(max-width:1200px){#dt .cr td.ut{min-width:11em}#dt td,#dt th{padding-inline:6px}}
+@media(max-width:1000px){
+#decisions .filters{grid-template-columns:repeat(3,minmax(0,1fr))}#decisions .filters>*{font-size:16px}
+#dt,#dt tbody{display:block}#dt thead{display:none}
+#dt .mh,#dt .mh th{display:block}#dt .mh th{padding:22px 0 8px}
+#dt .cr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;border:1px solid var(--line);padding:12px 14px;margin-top:12px}#dt .cr[hidden]{display:none}
+#dt .cr td{display:block;border:0;padding:0;text-align:left}
+#dt .cr td.ut{order:1;grid-column:1/-1}#dt .cr td.ut a.un{font-size:17px}#dt .cr td.ut small{font-size:14px}
+#dt .cr td.dd8{order:2;grid-column:1/-1;margin-top:8px;font-size:15px}#dt .cr td.dd8::before{content:"Decided ";color:var(--mute);font-weight:400}
+#dt .cr td.n{order:3;margin-top:10px;font-size:16px;white-space:normal}#dt .cr td.n::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
+#dt .cr td.ac{order:4;grid-column:1/-1;margin-top:12px}#dt .cr .cbt{width:100%;min-height:44px;font-size:14px}
+#dt tr.dx:not([hidden]),#dt tr.dx>td{display:block}#dt tr.dx>td{padding:14px}#dt .dtop dl,#dt .cap dl{grid-template-columns:minmax(0,1fr);gap:0}#dt .dtop dd,#dt .cap dd{margin-bottom:8px}
+#dmore{width:100%}
+}
+@media(max-width:720px){
+#decisions .filters{grid-template-columns:1fr 1fr}#decisions .filters>#q,#decisions .filters>#ft{grid-column:1/-1}#decisions .filters>#fy{order:1}#decisions .filters>#q,#decisions .filters>#fst{order:0}#decisions .filters>#fs{order:2}#decisions .filters>#fo{order:3}#decisions .filters>#ft{order:4}
+#decisions .filters:not(.open)>.xf{display:none}#dfil{display:inline-block}.dbar .cbt{min-height:44px;padding-inline:12px}.dbar .count{flex:1 1 auto}
+#dt .mh th{padding-top:12px}
 }
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -304,25 +344,28 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
   <a class="fcard" id="fc3" data-tool="exhibit"><b>Exhibit builder</b><span>A peer table of allowed ROEs, ready for testimony.</span><div class="fx" id="fx3"></div><em>Build an exhibit &rarr;</em></a>
  </div>
 </div></section>
+<section class="band" id="decisions" data-pg="decisions"><div class="wrap">
+ <h2>Decisions</h2>
+ <p class="lede">US electric and gas rate case decisions from 2016 to 2026, newest first. Money is in $ millions a year (first year for multi-year plans). Open Details for the story, home bill and sources.</p>
+ <div class="filters">
+  <input type="search" id="q" placeholder="Search utility, state, docket" aria-label="Search decisions">
+  <select id="fst" aria-label="State"><option value="">All states</option></select>
+  <select id="fs" class="xf" aria-label="Service"><option value="">All services</option><option>Electric</option><option>Gas</option></select>
+  <select id="fy" aria-label="Year"><option value="">All years</option></select>
+  <select id="fo" class="xf" aria-label="Outcome"><option value="">All outcomes</option><option>Settled</option><option>Partly settled</option><option>Fully litigated</option></select>
+  <select id="ft" class="xf" aria-label="Hot topic"><option value="">All topics</option></select>
+ </div>
+ <div class="dbar"><p class="count" id="dcount" role="status"></p><button type="button" class="cbt" id="dfil" aria-expanded="false">More filters</button><button type="button" class="cbt" id="dclear" hidden>Clear filters</button></div>
+ <div class="scroll"><table id="dt"><thead><tr><th>Decided</th><th>Utility</th><th class="n">Asked $M</th><th class="n">Granted $M</th><th class="n">ROE asked</th><th class="n">ROE allowed</th><th class="n">vs US average</th><th class="n">Case length</th><th>Docket</th><th><span class="vh">Details</span></th></tr></thead><tbody></tbody></table></div>
+ <button type="button" class="cbt" id="dmore" hidden>Show 25 more</button>
+ <p class="note">"Up from" and "down from" compare the allowed ROE with the same utility's last decision for the same service, where both state one. "vs US average" is the gap to the average allowed ROE that year for the same service, in percentage points. Case length runs from filing to decision. A dash means the source doesn't state the figure. Rows labeled <span class="tag press">Source: company filing</span>, <span class="tag press">Source: news report</span> or similar rest on that source, not yet on the commission's own order; we are checking each one against the order.</p>
+ <p class="dl"><a class="xl" href="__ROOT__downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="__ROOT__downloads/us-rate-case-decisions.csv">or decisions as CSV</a> · <a href="__ROOT__rate-case-data/__IX__">What each file holds</a></p>
+</div></section>
 <section class="band" id="totals" data-pg="decisions"><div class="wrap">
  <h2>National totals</h2>
  <div class="tot" id="tot"></div>
  <div class="scroll"><table id="toty"></table></div>
  <p style="font-size:14px;color:var(--mute)" id="totn"></p>
-</div></section>
-<section class="band" id="decisions" data-pg="decisions"><div class="wrap">
- <h2>Decisions</h2>
- <p class="lede">Final orders from 2016 to 2026, largest utilities first. Money in $ millions per year (first year for multi-year plans). Home bill is the monthly change for a typical household where the source states it. Rows labeled <span class="tag press">Source: company filing</span>, <span class="tag press">Source: news report</span> or similar rest on that source, not yet on the commission's own order; we are checking each one against the order. Gray tags mark hot topics the order deals with; click one to filter.</p>
- <div class="filters">
-  <input type="search" id="q" placeholder="Search utility, state, docket" aria-label="Search decisions">
-  <select id="fs" aria-label="Service"><option value="">All services</option><option>Electric</option><option>Gas</option></select>
-  <select id="fst" aria-label="State"><option value="">All states</option></select>
-  <select id="fo" aria-label="Outcome"><option value="">Settled or litigated</option><option>Settled</option><option>Partly settled</option><option>Fully litigated</option></select>
-  <select id="ft" aria-label="Hot topic"><option value="">All topics</option></select>
- </div>
- <div class="scroll"><table class="stack" id="dt"><thead><tr><th>Date</th><th>Utility</th><th>State</th><th>Service</th><th class="n">Asked $M</th><th class="n">Granted $M</th><th class="n">ROE asked / allowed</th><th class="n">Equity</th><th class="n">Home bill</th><th>Outcome</th><th>Source</th></tr></thead><tbody></tbody></table></div>
- <p class="count" id="dcount"></p>
- <p class="dl"><a class="xl" href="__ROOT__downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="__ROOT__downloads/us-rate-case-decisions.csv">or decisions as CSV</a> · <a href="__ROOT__rate-case-data/__IX__">What each file holds</a></p>
 </div></section>
 
 <section class="band" id="calc" data-pg="tools"><div class="wrap">
@@ -576,19 +619,55 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.cbtn');if
 function detailHTML(r){const all=r.recs.map(x=>x[1]).concat(r.appr_roe!=null?[r.appr_roe]:[]),lo=Math.floor(Math.min(...all,9)),hi=Math.ceil(Math.max(...all,11)),X=v=>(v-lo)/(hi-lo)*100;
  const pos=r.recs.length?`<h4>Who recommended what (ROE)</h4>${r.recs.map(x=>`<div class="pos"><span>${esc(x[0])}${x[3]?`<br><small style="color:var(--mute)">witness ${esc(x[3])}</small>`:''}</span><span class="tr">${r.appr_roe!=null?`<b style="left:${X(r.appr_roe)}%"></b>`:''}<i style="left:${X(x[1])}%"></i></span><span class="v">${x[1]}%${x[2]!=null?`<br><small>${x[2]}% eq.</small>`:''}</span></div>`).join('')}${r.appr_roe!=null?`<div class="pos al"><span>Commission allowed</span><span class="tr"><b style="left:${X(r.appr_roe)}%"></b></span><span class="v">${r.appr_roe}%</span></div>`:''}<small style="color:var(--mute)">Scale ${lo}% to ${hi}%. Positions as recorded in the order.</small>`:'';
  return `<div class="cols${r.recs.length?'':' one'}"><div><h4>Summary</h4><p style="font-size:14px;margin:0">${esc(summary(r))}</p>${r.issues.length?`<ul style="font-size:14px">${r.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<small style="color:var(--mute)">Written by Docket &amp; Dollar from the <a href="${esc(r.sum_src?r.sum_src[1]:r.url)}">${r.sum_src?esc(r.sum_src[0]):'cited source'}</a>.</small></div><div>${pos}</div></div>${capHTML(r)}${citeHTML(r)}`}
-document.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const row=b.closest('table').querySelector('#dx-'+b.dataset.x);if(!row)return;row.hidden=!row.hidden;b.setAttribute('aria-expanded',String(!row.hidden))});
+document.addEventListener('click',e=>{const b=e.target.closest('.more,.cbt[data-x]');if(!b)return;const row=b.closest('table').querySelector('#dx-'+b.dataset.x);if(!row)return;row.hidden=!row.hidden;b.setAttribute('aria-expanded',String(!row.hidden))});
 // decisions table
 const st=[...new Set(DEC.map(r=>r.state))].sort((a,b)=>SN[a].localeCompare(SN[b]));
 $('#fst').innerHTML+=st.map(s=>`<option value="${s}">${esc(SN[s])}</option>`).join('');
 function rowHTML(r){return `<tr><td class="dd8">${fmtD(r.date)}</td><td><a class="un" href="#u-${r.ukey}">${esc(r.utility)}</a>${r.note?`<small class="dn">${esc(r.note)}</small>`:''}${r.tags.length?`<span class="tg">${r.tags.map(g=>`<button type="button" class="tag topic" data-t="${esc(g)}">${esc(g)}</button>`).join(' ')}</span>`:''}<span class="mo"><button class="more" type="button" data-x="${r.id}" aria-expanded="false">Summary${r.recs.length?' and who recommended what':''}</button></span></td><td><a href="#s-${r.state}">${esc(r.state)}</a></td><td>${esc(r.service)}</td><td class="n">${num(r.req_rev)}</td><td class="n">${num(r.appr_rev)}${r.share!=null?`<br><small class="cut">${r.share<0?'Rate cut':Math.round(r.share)+'%'}</small>`:''}</td><td class="n">${r.req_roe==null&&r.appr_roe==null?'<span class="dash">–</span>':`${r.req_roe!=null?pct(r.req_roe):'–'} / <b>${r.appr_roe!=null?pct(r.appr_roe):'–'}</b>`}</td><td class="n">${r.appr_eq!=null?num(r.appr_eq,1)+'%':'<span class="dash">–</span>'}</td><td class="n bl">${r.bill!=null?`${r.bill<0?'-':'+'}$${num(Math.abs(r.bill),2)}/mo<br><small style="color:var(--mute)">${esc(r.bill_note)}</small>`:'<small style="color:var(--mute)">Not stated</small>'}</td><td>${esc(r.outcome)}</td><td class="src"><a href="${esc(r.url)}">${esc(r.docket)}</a>${r.src_type==='press'?` <span class="tag press" title="Not yet confirmed by the commission's own order. We are checking it.">Source: ${esc(r.src_kind)}</span>`:''}</td></tr><tr class="dx" id="dx-${r.id}" hidden><td colspan="11">${detailHTML(r)}</td></tr>`}
-let shown=DEC;
-function renderDec(){const q=$('#q').value.toLowerCase(),s=$('#fs').value,t=$('#fst').value,o=$('#fo').value,g=$('#ft').value;
- shown=DEC.filter(r=>(!s||r.service===s)&&(!t||r.state===t)&&(!o||r.outcome===o)&&(!g||r.tags.includes(g))&&(!q||[r.utility,r.holding,r.docket,SN[r.state],r.state].join(' ').toLowerCase().includes(q)));
- $('#dt tbody').innerHTML=shown.map(rowHTML).join('');$('#dcount').textContent=`${shown.length} of ${DEC.length} decisions`}
+// average allowed ROE by year and service, as in the national totals
+const YA={};for(const r of DEC)if(r.appr_roe!=null)(YA[r.date.slice(0,4)+r.service]??=[]).push(r.appr_roe);
+const LASTY=DEC.reduce((m,r)=>r.date>m?r.date:m,'').slice(0,4),BYID=new Map(DEC.map(r=>[r.id,r]));
+const yavg=r=>{const a=YA[r.date.slice(0,4)+r.service];return a&&a.length>=10?{v:+avg(a).toFixed(2),n:a.length}:null};
+const gapPts=(a,b)=>+(a-b).toFixed(2),pv=r=>r.pv!=null?BYID.get(r.pv):null;
+const vsAvg=r=>{const a=r.appr_roe!=null&&yavg(r);if(!a)return'–';const d=gapPts(r.appr_roe,a.v);return d?`${d>0?'+':'−'}${Math.abs(d).toFixed(2)} pts`:'Same'};
+const vsLast=r=>{const p=pv(r);if(!p)return'';const d=gapPts(r.appr_roe,p.appr_roe);return `<small title="Last decision: ${fmtD(p.date)}">${d?`${d>0?'up':'down'} from ${pct(p.appr_roe)}`:'unchanged'}</small>`};
+const mths=r=>r.months?(m=>m<1?'Under 1 month':m===1?'1 month':m+' months')(Math.round(r.months)):'–';
+function roeText(r){if(r.appr_roe==null)return'';const p=pv(r),a=yavg(r),y=r.date.slice(0,4),cmp=(d,u,o)=>d?`${Math.abs(d).toFixed(2)} percentage points ${d>0?u:o}`:'the same as',t=[];
+ if(p){const d=gapPts(r.appr_roe,p.appr_roe);t.push(`${cmp(d,'above','below')} the ${pct(p.appr_roe)} in its last decision (${fmtD(p.date)})`)}
+ if(a)t.push(`${cmp(gapPts(r.appr_roe,a.v),'above','below')} the ${y} US average for ${r.service.toLowerCase()} decisions${y===LASTY?' so far':''} (${a.v.toFixed(2)}%, ${a.n} decisions)`);
+ return t.length?`${pct(r.appr_roe)} is ${t.join(', and ')}.`:''}
+function topHTML(r){const L=[],eq=v=>num(v,1)+'%',x=roeText(r);
+ if(x)L.push(['ROE allowed',x]);
+ if(r.appr_eq!=null||r.req_eq!=null)L.push(['Equity ratio',r.req_eq!=null&&r.appr_eq!=null?`${eq(r.req_eq)} asked, ${eq(r.appr_eq)} allowed`:r.appr_eq!=null?eq(r.appr_eq)+' allowed':eq(r.req_eq)+' asked']);
+ if(r.bill!=null)L.push(['Home bill',`${r.bill<0?'-':'+'}$${num(Math.abs(r.bill),2)} a month${r.bill_note?` (${esc(r.bill_note)})`:''}`]);
+ L.push(['Docket',`<a href="${esc(r.url)}">${esc(r.docket)}</a>`]);
+ if(r.holding&&r.holding!==r.utility)L.push(['Parent company',esc(r.holding)]);
+ return `<div class="dtop">${r.tags.length?`<p>${r.tags.map(g=>`<button type="button" class="tag topic" data-t="${esc(g)}">${esc(g)}</button>`).join(' ')}</p>`:''}${r.note?`<p>${esc(r.note)}</p>`:''}<dl>${L.map(l=>`<dt>${l[0]}</dt><dd>${l[1]}</dd>`).join('')}</dl></div>`}
+const RC=new Map();
+function decRow(r){let h=RC.get(r.id);if(h)return h;
+ h=`<tr class="cr" data-r><td class="dd8">${fmtD(r.date)}</td><td class="ut"><a class="un" href="#u-${r.ukey}">${esc(r.utility)}</a><small><a href="#s-${r.state}">${esc(r.state)}</a> · ${esc(r.service)}${r.outcome==='Not stated'?'':' · '+esc(r.outcome.toLowerCase())}</small>${r.src_type==='press'?`<span class="tag press" title="Not yet confirmed by the commission's own order. We are checking it.">Source: ${esc(r.src_kind)}</span>`:''}</td><td class="n" data-l="Asked $M">${num(r.req_rev)}</td><td class="n" data-l="Granted $M">${num(r.appr_rev)}${r.share!=null?`<small>${r.share<0?'rate cut':Math.round(r.share)+'% of ask'}</small>`:''}</td><td class="n" data-l="ROE asked">${r.req_roe!=null?pct(r.req_roe):'–'}</td><td class="n ra" data-l="ROE allowed">${r.appr_roe!=null?`<b>${pct(r.appr_roe)}</b>${vsLast(r)}`:'–'}</td><td class="n" data-l="vs US average">${vsAvg(r)}</td><td class="n" data-l="Case length">${mths(r)}</td><td class="dk${r.docket.length>16?' long':''}"><a href="${esc(r.url)}" title="${esc(r.src)}">${esc(r.docket)}</a></td><td class="ac"><button class="cbt" type="button" data-x="${r.id}" aria-expanded="false" aria-label="Details: ${esc(r.utility)}, ${fmtD(r.date)}">Details</button></td></tr><tr class="dx" id="dx-${r.id}" hidden><td colspan="10">${topHTML(r)}${detailHTML(r)}</td></tr>`;
+ RC.set(r.id,h);return h}
+let shown=DEC,lim=25;
+const STEP=25,FL=['#q','#fs','#fst','#fy','#fo','#ft'];
+{const n={};for(const r of DEC)n[r.date.slice(0,4)]=(n[r.date.slice(0,4)]||0)+1;$('#fy').innerHTML+=Object.keys(n).sort().reverse().map(y=>`<option value="${y}">${y} (${n[y]})</option>`).join('')}
+// on phones three of the filters start folded
+const openF=o=>{$('#decisions .filters').classList.toggle('open',o);$('#dfil').textContent=o?'Fewer filters':'More filters';$('#dfil').setAttribute('aria-expanded',String(o))};
+// every matching decision is in the page; those past the first 25 stay hidden until asked for
+function limDec(){let i=0,hd=null;for(const e of $('#dt tbody').children){if(e.classList.contains('mh')){hd=e;e.hidden=true}else if(e.dataset.r!=null){e.hidden=i++>=lim;if(!e.hidden&&hd)hd.hidden=false}}
+ const n=Math.min(lim,shown.length);$('#dcount').textContent=shown.length?`Showing ${n.toLocaleString('en-US')} of ${shown.length.toLocaleString('en-US')} ${shown.length===DEC.length?'decisions':'matching decisions'}`:'No decisions match. Try fewer filters.';
+ $('#dmore').hidden=n>=shown.length;$('#dmore').textContent=`Show ${Math.min(STEP,shown.length-n)} more`;$('#dclear').hidden=!FL.some(i=>$(i).value);if(['#fs','#fo','#ft'].some(i=>$(i).value))openF(true)}
+function renderDec(){const q=$('#q').value.trim().toLowerCase(),s=$('#fs').value,t=$('#fst').value,y=$('#fy').value,o=$('#fo').value,g=$('#ft').value;lim=STEP;
+ shown=DEC.filter(r=>(!s||r.service===s)&&(!t||r.state===t)&&(!y||r.date.startsWith(y))&&(!o||r.outcome===o)&&(!g||r.tags.includes(g))&&(!q||[r.utility,r.holding,r.docket,SN[r.state],r.state].join(' ').toLowerCase().includes(q)));
+ const n={};for(const r of shown)n[r.date.slice(0,4)]=(n[r.date.slice(0,4)]||0)+1;
+ let last='',h='';for(const r of shown){const k=r.date.slice(0,4);if(k!==last){last=k;h+=`<tr class="mh"><th colspan="10" scope="colgroup">${k}<small>${n[k]} decision${n[k]>1?'s':''}</small></th></tr>`}h+=decRow(r)}
+ $('#dt tbody').innerHTML=h;limDec()}
+$('#dmore').addEventListener('click',()=>{const at=lim;lim+=STEP;limDec();$('#dt tbody').querySelectorAll('tr[data-r]')[at]?.querySelector('a.un').focus({preventScroll:true})});
+$('#dfil').addEventListener('click',()=>openF(!$('#decisions .filters').classList.contains('open')));
+$('#dclear').addEventListener('click',()=>{FL.forEach(i=>$(i).value='');renderDec();$('#q').focus()});
 for(const g of TAGS){const n=DEC.filter(r=>r.tags.includes(g)).length;if(n)$('#ft').insertAdjacentHTML('beforeend',`<option value="${esc(g)}">${esc(g)} (${n})</option>`)}
 {const qt=new URLSearchParams(location.search).get('topic');if(qt&&[...$('#ft').options].some(o=>o.value===qt))setTimeout(()=>{$('#ft').value=qt;$('#ft').dispatchEvent(new Event('input',{bubbles:true}))},0)}
 document.addEventListener('click',e=>{const b=e.target.closest('button.tag.topic');if(!b)return;if(b.closest('#cal')){$('#ctp').value=b.dataset.t;renderCal();return}$('#ft').value=b.dataset.t;$('#ft').dispatchEvent(new Event('input',{bubbles:true}))});
-for(const id of ['#q','#fs','#fst','#fo','#ft'])$(id).addEventListener('input',renderDec);renderDec();
+for(const id of FL)$(id).addEventListener('input',renderDec);renderDec();
 addEventListener('claude:export',e=>e.detail.setRows('#dt',shown.map(r=>({Date:r.date,Utility:r.utility,State:r.state,Service:r.service,'Asked $M':r.req_rev??'','Granted $M':r.appr_rev??'','ROE asked':r.req_roe??'','ROE allowed':r.appr_roe??'',Equity:r.appr_eq??'','Home bill $/month':r.bill??'',Outcome:r.outcome,Topics:r.tags.join('; '),Docket:r.docket,Source:r.url}))));
 
 
@@ -865,7 +944,7 @@ $('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#semail'
  $('#smsg').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Thanks. The mailing list opens in January; sign-ups are not being collected yet, so please check back soon.':'Please enter a valid email address.'});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cst,#csv2,#ctp,#csv,#crev,#croe,#q,#fs,#fst,#fo,#ft,#rst,#rsv,#mm').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cst,#csv2,#ctp,#csv,#crev,#croe,#q,#fs,#fst,#fy,#fo,#ft,#rst,#rsv,#mm').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
 (()=>{const nav=document.querySelector('header.top nav'),links=[...nav.querySelectorAll('a[data-spy]')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
  const set=id=>{links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');const l=a.offsetLeft-nav.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:Math.max(0,l-24),behavior:'smooth'})}else a.removeAttribute('aria-current')})};

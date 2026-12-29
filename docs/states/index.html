@@ -43,7 +43,7 @@ nav.scroll{display:flex;gap:20px;white-space:nowrap;font-size:16px;scrollbar-wid
 .ddm a{display:block;padding:10px 12px;border:0;border-radius:4px;text-decoration:none;font-weight:400}.ddm a b{display:block;font-weight:700;font-size:15px}.ddm a span{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.35}.ddm a:hover,.ddm a:focus{background:var(--soft);outline:none}.ddm a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}.ddm a.all{border-top:1px solid var(--line);border-radius:0 0 4px 4px;margin-top:4px}.ddm a.all b{font-size:14px;color:var(--red)}
 .rform label.wide{grid-column:1/-1;max-width:520px}.rform input{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}.rform input:focus{outline:2px solid var(--red);outline-offset:-1px}.rassume{margin-top:14px}
 .dx .cap{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.dx .cap dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0 0 8px;font-size:14px}.dx .cap dt{color:var(--mute)}.dx .cap dd{margin:0}
-#decisions .filters{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}#decisions .filters>*{width:100%;margin:0;min-height:44px;font-size:15px}@media(max-width:900px){#decisions .filters{grid-template-columns:1fr 1fr}#decisions .filters>#q{grid-column:1/-1}}#dt td{padding-top:12px;padding-bottom:12px}#dt th{font-size:13px}#dt td.dd8{white-space:nowrap;font-weight:600;font-size:14px}#dt a.un{font-weight:700;font-size:15.5px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:4px}#dt a.un:hover,#dt a.un:focus-visible{color:var(--red);text-decoration-color:var(--red)}#dt td small.dn,#dbody td small.dn{display:block;margin-top:4px;line-height:1.45;max-width:46em;color:var(--mute)}#dt td.n b{font-weight:700}#dt td.n{white-space:nowrap}#dt td.bl small{display:block;max-width:12em;margin-left:auto;font-size:12px;line-height:1.35;white-space:normal}#dt td.src{font-size:13px;max-width:12em}#dt .tg,#dbody .tg,#calt .tg{display:block;margin-top:6px}#calt .tg+button.more{margin-top:8px}#dt .mo{display:block;margin-top:8px}#dt .dash{color:var(--mute)}@media(max-width:720px){#dt td{padding-top:5px;padding-bottom:5px}#dt td.src,#dt td.bl,#dt td.bl small{max-width:none;margin-left:0}#dt td.bl small{white-space:normal}#dt tr:not(.dx){padding:10px 0}}
+#dbody td small.dn{display:block;margin-top:4px;line-height:1.45;max-width:46em;color:var(--mute)}#dbody .tg,#calt .tg{display:block;margin-top:6px}#calt .tg+button.more{margin-top:8px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body[data-page="home"] main#home{display:flex;flex-direction:column}body[data-page="home"] #lead{order:1}body[data-page="home"] #email{order:2}body[data-page="home"] #scorecards{order:3}body[data-page="home"] #next{order:4}body[data-page="home"] #hfeat{order:5}body[data-page="home"] #method{order:6}
 body[data-page="home"] #scorecards #sc{display:none}body[data-page="home"] #method li:nth-child(n+3){display:none}
@@ -127,7 +127,7 @@ details.com summary{padding:7px 0}
 .out .big{font-size:48px}.calc label{margin-bottom:8px}
 .signup .wrap{gap:16px}.signup p{margin:0}
 }
-td.bl{white-space:normal;min-width:9em;max-width:12em}#dt td:nth-child(2),.view table td:nth-child(2){min-width:14em}
+td.bl{white-space:normal;min-width:9em;max-width:12em}.view table td:nth-child(2){min-width:14em}
 .more{font:600 12px "Instrument Sans","IS Stand-in",sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:3px 8px;margin-top:6px;cursor:pointer;min-height:28px}
 tr.dx>td{background:var(--soft);padding:16px 18px}.dx .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.cols.one{grid-template-columns:minmax(0,1fr)}.dx h4{font:600 14px "Instrument Sans","IS Stand-in",sans-serif;margin:0 0 6px}.dx ul{margin:6px 0 0;padding-left:18px}.dx li{margin-bottom:4px}
 .pos{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:13px;margin-bottom:3px}.pos .tr{position:relative;height:14px;border-bottom:1px solid var(--line)}.pos .tr i{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translateX(-5px)}.pos .tr b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}.pos.al{color:var(--red);font-weight:600}.pos .v{text-align:right;font-variant-numeric:tabular-nums}
@@ -191,6 +191,46 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}footer .wrap{padding
 #calt .cr td.n{order:4;margin-top:10px;font-size:16px}#calt .cr td.n::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
 #calt .cr td.ac{order:5;grid-column:1/-1;margin-top:12px;display:flex;gap:8px}#calt .cr .cbt i{display:inline}#calt .cr .cbt{flex:1;margin:0;min-height:44px;font-size:14px}
 #calt .mo,#calt .mo td{display:block;border:0;padding:12px 0 0}#calt .mo .cbt{width:100%;min-height:44px}#cal:not(.open) .fo{display:none!important}#cal.open .mo{display:none}#calt tr.dx:not([hidden]),#calt tr.dx>td{display:block}
+}
+</style>
+<style>
+/* decisions page: one line per decision, details behind a button, cards on phones */
+#decisions .filters{display:grid;grid-template-columns:minmax(200px,1.5fr) repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}#decisions .filters>*{width:100%;margin:0;min-height:44px;font-size:15px}
+.dbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;min-height:32px;margin-bottom:4px}.dbar .count{margin:0;font-size:14px}.dbar .cbt[hidden]{display:none}
+#dt td,#dt th{white-space:nowrap}
+#dt .mh th{font:800 21px/1.1 "Sofia Sans Condensed","SSC Stand-in",sans-serif;color:var(--ink);text-align:left;padding:22px 8px 8px;border-bottom:2px solid var(--ink);cursor:default}
+#dt .mh small{font:400 14px "Instrument Sans","IS Stand-in",sans-serif;color:var(--mute);margin-left:8px}
+#dt .cr td{padding-top:8px;padding-bottom:8px;line-height:1.35;vertical-align:middle}
+#dt .cr td small{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
+#dt .cr td.dd8{font-weight:600}
+#dt .cr td.ut{white-space:normal;min-width:15em}#dt .cr td.ut a.un{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}#dt .cr td.ut a.un:hover,#dt .cr td.ut a.un:focus-visible{color:var(--red);text-decoration:underline}
+#dt .cr td.ut small:not(.dn){display:inline-block;margin-right:8px}#dt .cr td.ut a.un{display:table}#dt .cr td.ut .tag{font-size:11px;padding:0 6px}
+#dt .cr td.ra b{color:var(--red);font-size:1.15em}
+#dt .cr td.dk{font-size:13px}#dt .cr td.dk.long{white-space:normal;max-width:10em;overflow-wrap:anywhere}
+#dt .cr td.ac{text-align:right}
+#dt tr.dx>td{white-space:normal}
+#dt .dtop p{margin:0 0 8px;font-size:15px;line-height:1.5}#dt .dtop dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0 0 14px;font-size:14px}#dt .dtop dt{color:var(--mute)}#dt .dtop dd{margin:0}#dt .dtop .tag.topic{margin-top:0}
+#dfil{display:none}#dmore{display:block;margin:18px auto 0;min-height:44px;padding:8px 28px;font-size:15px}#dmore[hidden]{display:none}
+@media(scripting:enabled){#dt tr.lt,#dt small.dn{display:none!important}}
+@media(max-width:1340px){#dt th:nth-child(9),#dt .cr td.dk{display:none}.fh th:nth-child(9):not(:last-child){display:none}}
+@media(max-width:1200px){#dt .cr td.ut{min-width:11em}#dt td,#dt th{padding-inline:6px}}
+@media(max-width:1000px){
+#decisions .filters{grid-template-columns:repeat(3,minmax(0,1fr))}#decisions .filters>*{font-size:16px}
+#dt,#dt tbody{display:block}#dt thead{display:none}
+#dt .mh,#dt .mh th{display:block}#dt .mh th{padding:22px 0 8px}
+#dt .cr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;border:1px solid var(--line);padding:12px 14px;margin-top:12px}#dt .cr[hidden]{display:none}
+#dt .cr td{display:block;border:0;padding:0;text-align:left}
+#dt .cr td.ut{order:1;grid-column:1/-1}#dt .cr td.ut a.un{font-size:17px}#dt .cr td.ut small{font-size:14px}
+#dt .cr td.dd8{order:2;grid-column:1/-1;margin-top:8px;font-size:15px}#dt .cr td.dd8::before{content:"Decided ";color:var(--mute);font-weight:400}
+#dt .cr td.n{order:3;margin-top:10px;font-size:16px;white-space:normal}#dt .cr td.n::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
+#dt .cr td.ac{order:4;grid-column:1/-1;margin-top:12px}#dt .cr .cbt{width:100%;min-height:44px;font-size:14px}
+#dt tr.dx:not([hidden]),#dt tr.dx>td{display:block}#dt tr.dx>td{padding:14px}#dt .dtop dl,#dt .cap dl{grid-template-columns:minmax(0,1fr);gap:0}#dt .dtop dd,#dt .cap dd{margin-bottom:8px}
+#dmore{width:100%}
+}
+@media(max-width:720px){
+#decisions .filters{grid-template-columns:1fr 1fr}#decisions .filters>#q,#decisions .filters>#ft{grid-column:1/-1}#decisions .filters>#fy{order:1}#decisions .filters>#q,#decisions .filters>#fst{order:0}#decisions .filters>#fs{order:2}#decisions .filters>#fo{order:3}#decisions .filters>#ft{order:4}
+#decisions .filters:not(.open)>.xf{display:none}#dfil{display:inline-block}.dbar .cbt{min-height:44px;padding-inline:12px}.dbar .count{flex:1 1 auto}
+#dt .mh th{padding-top:12px}
 }
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -300,25 +340,28 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
   <a class="fcard" id="fc3" data-tool="exhibit"><b>Exhibit builder</b><span>A peer table of allowed ROEs, ready for testimony.</span><div class="fx" id="fx3"></div><em>Build an exhibit &rarr;</em></a>
  </div>
 </div></section></script>
+<script type="text/html" class="px"><section class="band" id="decisions" data-pg="decisions"><div class="wrap">
+ <h2>Decisions</h2>
+ <p class="lede">US electric and gas rate case decisions from 2016 to 2026, newest first. Money is in $ millions a year (first year for multi-year plans). Open Details for the story, home bill and sources.</p>
+ <div class="filters">
+  <input type="search" id="q" placeholder="Search utility, state, docket" aria-label="Search decisions">
+  <select id="fst" aria-label="State"><option value="">All states</option></select>
+  <select id="fs" class="xf" aria-label="Service"><option value="">All services</option><option>Electric</option><option>Gas</option></select>
+  <select id="fy" aria-label="Year"><option value="">All years</option></select>
+  <select id="fo" class="xf" aria-label="Outcome"><option value="">All outcomes</option><option>Settled</option><option>Partly settled</option><option>Fully litigated</option></select>
+  <select id="ft" class="xf" aria-label="Hot topic"><option value="">All topics</option></select>
+ </div>
+ <div class="dbar"><p class="count" id="dcount" role="status"></p><button type="button" class="cbt" id="dfil" aria-expanded="false">More filters</button><button type="button" class="cbt" id="dclear" hidden>Clear filters</button></div>
+ <div class="scroll"><table id="dt"><thead><tr><th>Decided</th><th>Utility</th><th class="n">Asked $M</th><th class="n">Granted $M</th><th class="n">ROE asked</th><th class="n">ROE allowed</th><th class="n">vs US average</th><th class="n">Case length</th><th>Docket</th><th><span class="vh">Details</span></th></tr></thead><tbody></tbody></table></div>
+ <button type="button" class="cbt" id="dmore" hidden>Show 25 more</button>
+ <p class="note">"Up from" and "down from" compare the allowed ROE with the same utility's last decision for the same service, where both state one. "vs US average" is the gap to the average allowed ROE that year for the same service, in percentage points. Case length runs from filing to decision. A dash means the source doesn't state the figure. Rows labeled <span class="tag press">Source: company filing</span>, <span class="tag press">Source: news report</span> or similar rest on that source, not yet on the commission's own order; we are checking each one against the order.</p>
+ <p class="dl"><a class="xl" href="../downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="../downloads/us-rate-case-decisions.csv">or decisions as CSV</a> · <a href="../rate-case-data/">What each file holds</a></p>
+</div></section></script>
 <script type="text/html" class="px"><section class="band" id="totals" data-pg="decisions"><div class="wrap">
  <h2>National totals</h2>
  <div class="tot" id="tot"></div>
  <div class="scroll"><table id="toty"></table></div>
  <p style="font-size:14px;color:var(--mute)" id="totn"></p>
-</div></section></script>
-<script type="text/html" class="px"><section class="band" id="decisions" data-pg="decisions"><div class="wrap">
- <h2>Decisions</h2>
- <p class="lede">Final orders from 2016 to 2026, largest utilities first. Money in $ millions per year (first year for multi-year plans). Home bill is the monthly change for a typical household where the source states it. Rows labeled <span class="tag press">Source: company filing</span>, <span class="tag press">Source: news report</span> or similar rest on that source, not yet on the commission's own order; we are checking each one against the order. Gray tags mark hot topics the order deals with; click one to filter.</p>
- <div class="filters">
-  <input type="search" id="q" placeholder="Search utility, state, docket" aria-label="Search decisions">
-  <select id="fs" aria-label="Service"><option value="">All services</option><option>Electric</option><option>Gas</option></select>
-  <select id="fst" aria-label="State"><option value="">All states</option></select>
-  <select id="fo" aria-label="Outcome"><option value="">Settled or litigated</option><option>Settled</option><option>Partly settled</option><option>Fully litigated</option></select>
-  <select id="ft" aria-label="Hot topic"><option value="">All topics</option></select>
- </div>
- <div class="scroll"><table class="stack" id="dt"><thead><tr><th>Date</th><th>Utility</th><th>State</th><th>Service</th><th class="n">Asked $M</th><th class="n">Granted $M</th><th class="n">ROE asked / allowed</th><th class="n">Equity</th><th class="n">Home bill</th><th>Outcome</th><th>Source</th></tr></thead><tbody></tbody></table></div>
- <p class="count" id="dcount"></p>
- <p class="dl"><a class="xl" href="../downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="../downloads/us-rate-case-decisions.csv">or decisions as CSV</a> · <a href="../rate-case-data/">What each file holds</a></p>
 </div></section></script>
 
 <script type="text/html" class="px"><section class="band" id="calc" data-pg="tools"><div class="wrap">
@@ -507,8 +550,8 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 <script>(()=>{const t=document.getElementById('totop');if(!t)return;const f=()=>t.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f();t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});t.blur()})})()</script></footer>
 
 <script>document.querySelectorAll('script.px').forEach(s=>{s.outerHTML=s.textContent})</script>
-<script src="../assets/data.js?v=7f683abc7d"></script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cst,#csv2,#ctp,#csv,#crev,#croe,#q,#fs,#fst,#fo,#ft,#rst,#rsv,#mm').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="../assets/data.js?v=68177a6911"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cst,#csv2,#ctp,#csv,#crev,#croe,#q,#fs,#fst,#fy,#fo,#ft,#rst,#rsv,#mm').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
 (()=>{const nav=document.querySelector('header.top nav'),links=[...nav.querySelectorAll('a[data-spy]')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
  const set=id=>{links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');const l=a.offsetLeft-nav.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:Math.max(0,l-24),behavior:'smooth'})}else a.removeAttribute('aria-current')})};

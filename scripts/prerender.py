@@ -65,28 +65,52 @@ def home(out, dec, cal, root):
                   f'<div class="ar-v"><b>{M(r["appr_rev"])}</b> of {M(r["req_rev"])} asked <span>({_r(s)}%)</span>{roe}</div></div>')
     return _set(out, "avg", "".join(av))
 
-N_DEC = 100
+N_DEC, N_SHOW = 100, 25
 def decisions(out, dec):
-    """The newest decisions as plain rows; the script replaces them with the full, filterable table."""
+    """The newest decisions as plain rows, in the page script's columns; the script replaces them with the full,
+    filterable table. Rows past the first 25 (class lt) and the notes (class dn) show only without scripts."""
     def n(v, d=1): return "–" if v is None else _fx(v, d)
-    def p(v): return "–" if v is None else f"{v:.2f}%"
-    rows = []
-    for r in sorted(dec, key=lambda r: r["date"], reverse=True)[:N_DEC]:
-        cut = f'<br><small class="cut">{"Rate cut" if r["share"] < 0 else str(_r(r["share"])) + "%"}</small>' if r.get("share") is not None else ""
-        roe = '<span class="dash">–</span>' if r.get("req_roe") is None and r.get("appr_roe") is None else f'{p(r.get("req_roe"))} / <b>{p(r.get("appr_roe"))}</b>'
-        bill = (f'{"-" if r["bill"] < 0 else "+"}${abs(r["bill"]):,.2f}/mo' if r.get("bill") is not None else "Not stated")
-        lab = f' <span class="tag press">Source: {E(r.get("src_kind") or "")}</span>' if r.get("src_type") == "press" else ""
-        rows.append(f'<tr><td class="dd8">{_fd(r["date"])}</td><td><a class="un" href="../utilities/{E(r["ukey"])}/">{E(r["utility"])}</a>'
-                    + (f'<small class="dn">{E(r["note"])}</small>' if r.get("note") else "") + "</td>"
-                    f'<td>{E(r["state"])}</td><td>{E(r["service"])}</td><td class="n">{n(r.get("req_rev"))}</td><td class="n">{n(r.get("appr_rev"))}{cut}</td>'
-                    f'<td class="n">{roe}</td><td class="n">{n(r.get("appr_eq")) + "%" if r.get("appr_eq") is not None else "–"}</td><td class="n bl">{bill}</td>'
-                    f'<td>{E(r.get("outcome") or "–")}</td><td class="src"><a href="{E(r.get("url") or "")}">{E(r.get("docket") or "–")}</a>{lab}</td></tr>')
-    rows.append(f'<tr><td colspan="11">Showing the newest {N_DEC} of {len(dec)} decisions. All of them are in the '
+    def p(v):
+        if v is None: return "–"
+        s = f"{v:.3f}"; return (s[:-1] if s.endswith("0") else s) + "%"
+    byid = {r["id"]: r for r in dec}; ya = {}
+    for r in dec:
+        if r.get("appr_roe") is not None: ya.setdefault((r["date"][:4], r["service"]), []).append(r["appr_roe"])
+    def last(r):
+        if r.get("pv") is None: return ""
+        o = byid[r["pv"]]["appr_roe"]; d = round(r["appr_roe"] - o, 2)
+        return "<small>" + (f'{"up" if d > 0 else "down"} from {p(o)}' if d else "unchanged") + "</small>"
+    def vs(r):
+        a = ya.get((r["date"][:4], r["service"]), [])
+        if r.get("appr_roe") is None or len(a) < 10: return "–"
+        d = round(r["appr_roe"] - round(sum(a) / len(a), 2), 2)
+        return f'{"+" if d > 0 else "−"}{abs(d):.2f} pts' if d else "Same"
+    def mo(r):
+        if not r.get("months"): return "–"
+        m = _r(r["months"]); return "Under 1 month" if m < 1 else "1 month" if m == 1 else f"{m} months"
+    rows, yr = [], None
+    for i, r in enumerate(sorted(dec, key=lambda r: r["date"], reverse=True)[:N_DEC]):
+        lt = " lt" if i >= N_SHOW else ""
+        if r["date"][:4] != yr:
+            yr = r["date"][:4]; k = sum(x["date"][:4] == yr for x in dec)
+            rows.append(f'<tr class="mh{lt}"><th colspan="10" scope="colgroup">{yr}<small>{k} decision{"s" if k > 1 else ""}</small></th></tr>')
+        share = f'<small>{"rate cut" if r["share"] < 0 else str(_r(r["share"])) + "% of ask"}</small>' if r.get("share") is not None else ""
+        note = " ".join(x for x in (f'Equity ratio {n(r["appr_eq"])}%.' if r.get("appr_eq") is not None else "",
+                                    f'Home bill {"-" if r["bill"] < 0 else "+"}${abs(r["bill"]):,.2f} a month.' if r.get("bill") is not None else "", E(r.get("note") or "")) if x)
+        lab = f'<span class="tag press">Source: {E(r.get("src_kind") or "")}</span>' if r.get("src_type") == "press" else ""
+        oc = "" if r.get("outcome") in (None, "Not stated") else " · " + E(r["outcome"].lower())
+        dk = r.get("docket") or "–"
+        rows.append(f'<tr class="cr{lt}"><td class="dd8">{_fd(r["date"])}</td><td class="ut"><a class="un" href="../utilities/{E(r["ukey"])}/">{E(r["utility"])}</a>'
+                    f'<small>{E(r["state"])} · {E(r["service"])}{oc}</small>{lab}' + (f'<small class="dn">{note}</small>' if note else "") + "</td>"
+                    f'<td class="n" data-l="Asked $M">{n(r.get("req_rev"))}</td><td class="n" data-l="Granted $M">{n(r.get("appr_rev"))}{share}</td><td class="n" data-l="ROE asked">{p(r.get("req_roe"))}</td>'
+                    f'<td class="n ra" data-l="ROE allowed">{"–" if r.get("appr_roe") is None else "<b>" + p(r["appr_roe"]) + "</b>" + last(r)}</td><td class="n" data-l="vs US average">{vs(r)}</td><td class="n" data-l="Case length">{mo(r)}</td>'
+                    f'<td class="dk{" long" if len(dk) > 16 else ""}"><a href="{E(r.get("url") or "")}">{E(dk)}</a></td><td class="ac"></td></tr>')
+    rows.append(f'<tr class="lt"><td colspan="10">These are the newest {N_DEC} of {len(dec):,} decisions. All of them are in the '
                 f'<a href="../downloads/us-rate-case-decisions.csv">CSV download</a> and on each utility page.</td></tr>')
-    m = re.search(r'(<table class="stack" id="dt">.*?<tbody>)(</tbody>)', out, re.S)
+    m = re.search(r'(<table id="dt">.*?<tbody>)(</tbody>)', out, re.S)
     assert m, "prerender: decisions table not found"
     out = out[:m.end(1)] + "".join(rows) + out[m.end(1):]
-    return _set(out, "dcount", f"{N_DEC} of {len(dec)} decisions") if 'id="dcount"' in out else out
+    return _set(out, "dcount", f"The newest of {len(dec):,} decisions")
 
 def calendar(out, cal):
     """Same columns and month groups as the page script, which replaces these rows on load."""
