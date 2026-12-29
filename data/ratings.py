@@ -31,7 +31,29 @@ _ES = _k("Eversource", "https://www.sec.gov/Archives/edgar/data/13372/0001628280
 _ED = _k("Con Edison", "https://www.sec.gov/Archives/edgar/data/23632/000104786226000031/ed-20251231.htm", "Feb 19, 2026")
 _UTL = dict(src="Unitil 10-Q, liquidity section", url="https://www.sec.gov/Archives/edgar/data/755001/000075500126000038/utl-20260930.htm", asof="Sep 30, 2026 (10-Q)", basis="long-term", fitch="", moodys="Baa1", sp="BBB+")
 _ETR = dict(src="Entergy Q2 2026 earnings presentation, credit ratings slide", url="https://s201.q4cdn.com/714390239/files/doc_financials/2026/q2/2Q26-Presentation.pdf", asof="Jun 2026", basis="senior secured", fitch="")
+_EVRG = dict(src="Evergy 10-K for 2025, liquidity section", url="https://www.sec.gov/Archives/edgar/data/54476/000171126926000017/evrg-20251231.htm", asof="Feb 18, 2026 (10-K)", basis="senior secured", fitch="")
+_SRE = dict(src="Sempra 10-K for 2025, credit ratings section", url="https://www.sec.gov/Archives/edgar/data/86521/000103220826000010/sre-20251231.htm", asof="Dec 31, 2025 (10-K)", basis="issuer")
+_NG = dict(basis="long-term", asof="Nov 5, 2026", src="National Grid investor relations, credit ratings page", url="https://www.nationalgrid.com/investors/debt-investors/credit-ratings")
 RATINGS = {
+ "tampa-electric": dict(src="Tampa Electric 10-K for 2025, risk factors", url="https://www.sec.gov/Archives/edgar/data/96271/000119312526062314/ck0000096271-20251231.htm", asof="Feb 23, 2026 (10-K)", basis="senior unsecured", moodys="A3", sp="BBB+", fitch="A"),
+ "aep-texas": dict(_AEP, moodys="Baa3, stable", sp="BBB+, stable", fitch="BBB+, stable"),
+ "baltimore-gas-and-electric": dict(_EXC, basis="senior unsecured", moodys="A3, stable", sp="A-, stable", fitch=""),
+ "delmarva-power-light": dict(_EXC, moodys="A2, positive", sp="A, stable", fitch=""),
+ "atlantic-city-electric": dict(_EXC, moodys="A2, stable", sp="A, stable", fitch=""),
+ "massachusetts-electric": dict(_NG, moodys="Baa1, stable", sp="BBB+, stable", fitch="not rated"),
+ "boston-gas": dict(_NG, moodys="Baa1, stable", sp="BBB+, stable", fitch="not rated"),
+ "brooklyn-union-gas": dict(_NG, moodys="Baa2, positive", sp="BBB+, stable", fitch="BBB+"),
+ "keyspan-gas-east": dict(_NG, moodys="Baa1, stable", sp="BBB+, stable", fitch="A-"),
+ "kentucky-power": dict(_AEP, moodys="Baa3, stable", sp="BBB, stable", fitch="BBB+, stable"),
+ "duke-energy-ohio": dict(_DUKE, asof="Dec 29, 2026 (page read; no date given)", moodys="A2, stable", sp="A, stable", fitch=""),
+ "piedmont-natural-gas": dict(_DUKE, asof="Dec 29, 2026 (page read; no date given)", basis="senior unsecured", moodys="A3, stable", sp="BBB+, stable", fitch=""),
+ "oncor-electric-delivery": dict(src="Oncor 10-Q, liquidity section", url="https://www.sec.gov/Archives/edgar/data/1193311/000119331126000026/c311-20260930x10q.htm", asof="Nov 5, 2026", basis="senior secured", moodys="A2, stable", sp="A, stable", fitch="A, stable"),
+ "evergy-kansas-central": dict(_EVRG, moodys="A2, stable", sp="A, stable"),
+ "evergy-kansas-metro": dict(_EVRG, moodys="A2, stable", sp="A, stable"),
+ "evergy-missouri-metro": dict(_EVRG, moodys="A2, stable", sp="A, stable"),
+ "evergy-missouri-west": dict(_EVRG, moodys="Baa1, stable", sp="A, stable"),
+ "san-diego-gas-electric": dict(_SRE, moodys="A3, stable", sp="BBB+, stable", fitch="BBB+, stable"),
+ "southern-california-gas": dict(_SRE, basis="issuer (Moody's: senior unsecured)", moodys="A2, stable", sp="A-, stable", fitch="A, stable"),
  "entergy-arkansas": dict(_ETR, moodys="A2, stable", sp="A, stable"),
  "entergy-louisiana": dict(_ETR, moodys="A2, stable", sp="A, stable"),
  "entergy-mississippi": dict(_ETR, moodys="A2, stable", sp="A, stable"),
