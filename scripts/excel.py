@@ -4,6 +4,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 
 HEAD = Font(bold=True, color="FFFFFF"); FILL = PatternFill("solid", fgColor="111111")
+PAGE = "https://docketanddollar.com/rate-case-data/"
 RED = Font(bold=True, color="FF4A1C", size=16)
 
 def sheet(wb, title, cols, rows, widths=None, links=()):
@@ -24,7 +25,7 @@ def sheet(wb, title, cols, rows, widths=None, links=()):
 
 def write(path, dec, cal, coms, updated, site):
     wb = Workbook(); rm = wb.active; rm.title = "Read me"
-    lines = [(site, RED), ("Free database of US electric and gas rate case decisions", Font(bold=True)), ("", None),
+    lines = [(site, RED), ("Free database of US electric and gas rate case decisions", Font(bold=True)), (PAGE, Font(color="0563C1", underline="single")), ("", None),
              (f"Last updated: {updated}", None),
              ("Sheets: Decisions (one row per decision), ROE positions (who recommended what), Pending cases (calendar with our predicted ROE), Commissioners.", None),
              ("Money is $ millions a year (first year for multi-year plans unless the note says totals). ROE and equity are percentages.", None),
@@ -35,6 +36,7 @@ def write(path, dec, cal, coms, updated, site):
     for t, f in lines:
         rm.append([t]);
         if f: rm.cell(rm.max_row, 1).font = f
+        if t == PAGE: rm.cell(rm.max_row, 1).hyperlink = PAGE; rm.cell(rm.max_row, 1).font = f
     rm.column_dimensions["A"].width = 120
     sheet(wb, "Decisions", [("date", "Decision date"), ("state", "State"), ("utility", "Utility"), ("holding", "Parent"), ("service", "Service"),
         ("docket", "Docket"), ("req_rev", "Asked $M"), ("appr_rev", "Granted $M"), ("share", "Granted % of ask"), ("req_roe", "ROE asked %"),
@@ -59,4 +61,6 @@ def write(path, dec, cal, coms, updated, site):
                 party=p["party"], party_src=p.get("party_src", ""), role=p.get("role", ""), role_src=p.get("role_src", ""), by=p.get("by", ""), by_party=p.get("by_party", ""), by_src=p.get("by_src", ""), start=p["start"], end=(p["end"] + " (est.)" if p.get("end_est") else p["end"]), term_note=((p.get("term_note", "") + "; " if p.get("term_note") else "") + "end estimated from start and legal term length: " + p["term_law"] if p.get("end_est") else p.get("term_note", "")), term_src=p.get("term_src", ""), src=p["src"]) for c in coms for p in c["people"]]
     sheet(wb, "Commissioners", [("state", "State"), ("commission", "Commission"), ("sel", "Selection"), ("seats", "Seats"), ("name", "Commissioner"),
         ("chair", "Chair"), ("party", "Party"), ("party_src", "Party source"), ("role", "Past party role"), ("role_src", "Past role source"), ("by", "Appointed by"), ("by_party", "Appointer's party"), ("by_src", "Appointment source"), ("start", "Term start"), ("end", "Term end"), ("term_note", "Term note"), ("term_src", "Term source"), ("src", "Source")], ppl, {"Commission": 40, "Commissioner": 28, "Source": 50})
+    wb.properties.title = "US utility rate case database, electric and gas | Docket & Dollar"
+    wb.properties.creator = site; wb.properties.subject = "US electric and gas utility rate case decisions, pending cases and commissioners"
     wb.save(path)
