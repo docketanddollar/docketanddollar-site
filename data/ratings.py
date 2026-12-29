@@ -30,7 +30,7 @@ _AEE = _k("Ameren", "https://www.sec.gov/Archives/edgar/data/18654/0001002910260
 _ES = _k("Eversource", "https://www.sec.gov/Archives/edgar/data/13372/000162828026008461/es-20251231.htm", "Feb 17, 2026", "; Fitch outlooks moved to stable on Aug 14, 2026 per its Sep 30, 2026 10-Q")
 _ED = _k("Con Edison", "https://www.sec.gov/Archives/edgar/data/23632/000104786226000031/ed-20251231.htm", "Feb 19, 2026")
 _UTL = dict(src="Unitil 10-Q, liquidity section", url="https://www.sec.gov/Archives/edgar/data/755001/000075500126000038/utl-20260930.htm", asof="Sep 30, 2026 (10-Q)", basis="long-term", fitch="", moodys="Baa1", sp="BBB+")
-_ETR = dict(src="Entergy Q2 2026 earnings presentation, credit ratings slide", url="https://s201.q4cdn.com/714390239/files/doc_financials/2026/q2/2Q26-Presentation.pdf", asof="Jul 2026 (Q2 presentation)", basis="senior secured", fitch="")
+_ETR = dict(src="Entergy Q2 2026 earnings presentation, credit ratings slide", url="https://s201.q4cdn.com/714390239/files/doc_financials/2026/q2/2Q26-Presentation.pdf", asof="Jun 2026", basis="senior secured", fitch="")
 RATINGS = {
  "entergy-arkansas": dict(_ETR, moodys="A2, stable", sp="A, stable"),
  "entergy-louisiana": dict(_ETR, moodys="A2, stable", sp="A, stable"),
