@@ -5,30 +5,30 @@ Each entry: (moodys, sp, fitch) as short strings incl. outlook; basis = which ra
 asof = date the company states (or when we read the page if it gives none); src/url = company source.
 Kept on the page only (not in the Excel/CSV downloads) until redistribution is checked."""
 _DUKE = dict(src="Duke Energy investor relations, credit ratings page", url="https://duke-energy.com/investor-relations/credit-ratings",
-             asof="page read Dec 21, 2026 (no date stated)", basis="senior secured")
+             asof="Dec 21, 2026 (page read; no date given)", basis="senior secured")
 _EXC = dict(basis="senior secured", asof="Jul 15, 2026", src="Exelon investor relations, fixed income page", url="https://investors.exeloncorp.com/fixed-income-investors")
-_AEP = dict(basis="senior unsecured", asof="AEP fixed-income sheet, Mar 2026", src="AEP investor relations, credit ratings sheet", url="https://docs.aep.com/docs/investors/fixedincome/CreditRatingsMarch26.pdf")
-_XEL = dict(basis="senior secured (no outlook stated)", asof="Xcel investor fact book, Jul 2026", src="Xcel Energy investor fact book", url="https://s202.q4cdn.com/586283047/files/doc_downloads/2026/07/Xcel-Energy-Investor-Fact-Book-2025-July-Version.pdf")
-_ATO = dict(basis="senior unsecured (Atmos Energy Corp.; its divisions share it)", asof="Aug 5, 2026",
+_AEP = dict(basis="senior unsecured", asof="Mar 2026", src="AEP investor relations, credit ratings sheet", url="https://docs.aep.com/docs/investors/fixedincome/CreditRatingsMarch26.pdf")
+_XEL = dict(basis="senior secured", asof="Jul 2026", src="Xcel Energy investor fact book", url="https://s202.q4cdn.com/586283047/files/doc_downloads/2026/07/Xcel-Energy-Investor-Fact-Book-2025-July-Version.pdf")
+_ATO = dict(basis="senior unsecured", asof="Aug 5, 2026",
             src="Atmos Energy analyst update, Sep 2026, page 31", url="https://s201.q4cdn.com/158157484/files/doc_presentations/2026/Sep/11/Sep26-Analyst-Update.pdf")
-_WEC = dict(asof="WEC earnings package, Jul 29, 2026 (no outlook stated)", src="WEC Energy Group Q2 2026 earnings package, credit ratings page",
+_WEC = dict(asof="Jul 29, 2026", src="WEC Energy Group Q2 2026 earnings package, credit ratings page",
             url="https://s22.q4cdn.com/994559668/files/doc_earnings/2026/q2/generic/2026-Q2-WEC-Earnings-Package-Final.pdf")
 _FE = dict(asof="Oct 27, 2026", src="FirstEnergy investor relations, current credit ratings sheet",
            url="https://s27.q4cdn.com/655807321/files/content_files/Current-Credit-Ratings-10-27-2026.pdf")
 def _q(co, url, asof): return dict(src=f"{co} 10-Q, liquidity section", url=url, asof=asof)
 _CNP = _q("CenterPoint Energy", "https://www.sec.gov/Archives/edgar/data/48732/000113031026000048/cnp-20260930.htm", "Oct 21, 2026")
-_CERC = dict(_CNP, basis="senior unsecured (CenterPoint Energy Resources Corp.; its divisions share it)", moodys="A2, stable", sp="BBB+, stable", fitch="A-, stable")
+_CERC = dict(_CNP, basis="senior unsecured", moodys="A2, stable", sp="BBB+, stable", fitch="A-, stable")
 _OGS = dict(_q("ONE Gas", "https://www.sec.gov/Archives/edgar/data/1587732/000158773226000052/ogs-20260930.htm", "Sep 30, 2026"),
-            basis="long-term (ONE Gas Inc.; its divisions share it)", moodys="A3, stable", sp="A-, stable", fitch="")
-_SR = dict(src="Spire 10-K for the year to Sep 30, 2026, liquidity section", url="https://www.sec.gov/Archives/edgar/data/3146/000119312526465248/sr-20260930.htm", asof="10-K filed Nov 17, 2026")
-_SRMO = dict(_SR, basis="senior secured (Spire Missouri Inc.)", moodys="A1, stable", sp="A, stable", fitch="")
-_TX = _q("TXNM Energy", "https://www.sec.gov/Archives/edgar/data/22767/000110842626000070/pnm-20260930.htm", "Oct 23, 2026 (no outlook stated)")
-def _k(co, url, filed, extra=""): return dict(src=f"{co} 10-K for 2025, liquidity section{extra}", url=url, asof=f"10-K filed {filed}")
-_PPL = _k("PPL", "https://www.sec.gov/Archives/edgar/data/55387/000092222426000008/ppl-20251231.htm", "Feb 20, 2026 (no outlook stated)")
+            basis="long-term", moodys="A3, stable", sp="A-, stable", fitch="")
+_SR = dict(src="Spire 10-K for the year to Sep 30, 2026, liquidity section", url="https://www.sec.gov/Archives/edgar/data/3146/000119312526465248/sr-20260930.htm", asof="Nov 17, 2026 (10-K)")
+_SRMO = dict(_SR, basis="senior secured", moodys="A1, stable", sp="A, stable", fitch="")
+_TX = _q("TXNM Energy", "https://www.sec.gov/Archives/edgar/data/22767/000110842626000070/pnm-20260930.htm", "Oct 23, 2026")
+def _k(co, url, filed, extra=""): return dict(src=f"{co} 10-K for 2025, liquidity section{extra}", url=url, asof=f"{filed} (10-K)")
+_PPL = _k("PPL", "https://www.sec.gov/Archives/edgar/data/55387/000092222426000008/ppl-20251231.htm", "Feb 20, 2026")
 _LNT = _k("Alliant Energy", "https://www.sec.gov/Archives/edgar/data/52485/000035254126000007/lnt-20251231.htm", "Feb 20, 2026")
-_AEE = _k("Ameren", "https://www.sec.gov/Archives/edgar/data/18654/000100291026000009/aee-20251231.htm", "Feb 18, 2026 (no outlook stated)")
+_AEE = _k("Ameren", "https://www.sec.gov/Archives/edgar/data/18654/000100291026000009/aee-20251231.htm", "Feb 18, 2026")
 _ES = _k("Eversource", "https://www.sec.gov/Archives/edgar/data/13372/000162828026008461/es-20251231.htm", "Feb 17, 2026", "; Fitch outlooks moved to stable on Aug 14, 2026 per its Sep 30, 2026 10-Q")
-_ED = _k("Con Edison", "https://www.sec.gov/Archives/edgar/data/23632/000104786226000031/ed-20251231.htm", "Feb 19, 2026 (no outlook stated)")
+_ED = _k("Con Edison", "https://www.sec.gov/Archives/edgar/data/23632/000104786226000031/ed-20251231.htm", "Feb 19, 2026")
 RATINGS = {
  "ppl-electric-utilities": dict(_PPL, basis="senior secured", moodys="A1", sp="A+", fitch=""),
  "louisville-gas-and-electric": dict(_PPL, basis="senior secured", moodys="A1", sp="A", fitch=""),
@@ -43,20 +43,20 @@ RATINGS = {
  "nstar-electric": dict(_ES, basis="senior unsecured", moodys="A2, negative", sp="A-, stable", fitch="A, stable"),
  "consolidated-edison": dict(_ED, basis="senior unsecured", moodys="A3", sp="A-", fitch="A-"),
  "orange-and-rockland-utilities": dict(_ED, basis="senior unsecured", moodys="Baa1", sp="A-", fitch="A-"),
- "florida-power-light": dict(_k("NextEra Energy", "https://www.sec.gov/Archives/edgar/data/37634/000075330826000015/nee-20251231.htm", "Feb 13, 2026 (ratings as of that day; no outlook stated)"), basis="first mortgage bonds", moodys="Aa2", sp="A+", fitch="AA-"),
- "avista-utilities": dict(_k("Avista", "https://www.sec.gov/Archives/edgar/data/104918/000119312526067872/ava-20251231.htm", "Feb 24, 2026 (no outlook stated)"), basis="senior secured", moodys="A3", sp="A-", fitch=""),
+ "florida-power-light": dict(_k("NextEra Energy", "https://www.sec.gov/Archives/edgar/data/37634/000075330826000015/nee-20251231.htm", "Feb 13, 2026"), basis="first mortgage bonds", moodys="Aa2", sp="A+", fitch="AA-"),
+ "avista-utilities": dict(_k("Avista", "https://www.sec.gov/Archives/edgar/data/104918/000119312526067872/ava-20251231.htm", "Feb 24, 2026"), basis="senior secured", moodys="A3", sp="A-", fitch=""),
  "arizona-public-service": dict(src="Pinnacle West 10-Q, liquidity section", url="https://www.sec.gov/Archives/edgar/data/7286/000076462226000050/pnw-20260930.htm", asof="Sep 30, 2026", basis="senior unsecured", moodys="Baa1, stable", sp="BBB+, stable", fitch="A-, stable"),
  "oklahoma-gas-and-electric": dict(_k("OGE Energy", "https://www.sec.gov/Archives/edgar/data/74145/000119312526055414/oge-20251231.htm", "Feb 17, 2026", "; Moody's outlook moved to stable on Apr 20, 2026 per its Sep 30, 2026 10-Q"), basis="senior notes", moodys="A3, stable", sp="A-, negative", fitch="A, stable"),
  "southwest-gas": dict(_k("Southwest Gas Holdings", "https://www.sec.gov/Archives/edgar/data/92416/000169211526000062/swx-20251231.htm", "Feb 25, 2026"), basis="senior unsecured", moodys="Baa1, stable", sp="BBB+, stable", fitch="A-, stable"),
  "centerpoint-energy-houston-electric": dict(_CNP, basis="senior secured", moodys="A2, stable", sp="A, stable", fitch="A, stable"),
  "centerpoint-energy-arkla": _CERC, "centerpoint-energy-entex": _CERC, "centerpoint-energy-minnesota-gas": _CERC, "centerpoint-energy-texas-gas": _CERC,
- "centerpoint-energy-indiana-south": dict(_CNP, basis="senior secured (SIGECO)", moodys="A1, stable", sp="A, stable", fitch=""),
- "centerpoint-energy-indiana-north": dict(_CNP, basis="senior unsecured (Indiana Gas)", moodys="", sp="BBB+, stable", fitch=""),
+ "centerpoint-energy-indiana-south": dict(_CNP, basis="senior secured", moodys="A1, stable", sp="A, stable", fitch=""),
+ "centerpoint-energy-indiana-north": dict(_CNP, basis="senior unsecured", moodys="", sp="BBB+, stable", fitch=""),
  "nipsco": dict(_q("NiSource", "https://www.sec.gov/Archives/edgar/data/1111711/000111171126000100/nix-20260930.htm", "Sep 30, 2026"), basis="long-term", moodys="Baa1, stable", sp="BBB+, stable", fitch="BBB, stable"),
  "southern-california-edison": dict(_q("Edison International", "https://www.sec.gov/Archives/edgar/data/92103/000082705226000073/eix-20260930.htm", "Oct 22, 2026"), basis="issuer", moodys="Baa1, stable", sp="BBB-, negative", fitch="BBB, negative"),
  "idaho-power": dict(_q("IDACORP", "https://www.sec.gov/Archives/edgar/data/49648/000105787726000137/ida-20260930.htm", "Oct 2026"), basis="senior secured", moodys="A3, stable", sp="A-, stable", fitch=""),
  "portland-general-electric": dict(_q("Portland General Electric", "https://www.sec.gov/Archives/edgar/data/784977/000119312526436451/por-20260930.htm", "Sep 30, 2026"), basis="senior secured", moodys="A1, stable", sp="A, stable", fitch=""),
- "black-hills-power": dict(_q("Black Hills Corp.", "https://www.sec.gov/Archives/edgar/data/1130464/000119312526449130/bkh-20260930.htm", "Nov 2026 (no outlook stated)"), basis="senior secured (South Dakota Electric)", moodys="", sp="A", fitch=""),
+ "black-hills-power": dict(_q("Black Hills Corp.", "https://www.sec.gov/Archives/edgar/data/1130464/000119312526449130/bkh-20260930.htm", "Nov 2026"), basis="senior secured", moodys="", sp="A", fitch=""),
  "oklahoma-natural-gas": _OGS, "kansas-gas-service": _OGS, "texas-gas-service": _OGS,
  "spire-missouri": dict(_SRMO, basis="senior secured"), "spire-missouri-east": _SRMO, "spire-missouri-west": _SRMO,
  "spire-alabama": dict(_SR, basis="senior unsecured", moodys="A2, stable", sp="BBB+, stable", fitch=""),
@@ -68,7 +68,7 @@ RATINGS = {
  "wisconsin-gas": dict(_WEC, basis="senior unsecured", moodys="A3", sp="A", fitch="A"),
  "peoples-gas-light-coke": dict(_WEC, basis="senior secured", moodys="Aa3", sp="", fitch="A+"),
  "pacific-gas-and-electric": dict(moodys="Baa1, positive", sp="BBB, positive", fitch="BBB+, stable", basis="senior secured",
-     asof="page read Dec 29, 2026 (no date stated)", src="PG&E investor relations, fixed income page", url="https://pge.q4web.com/-PGE-Investors-Fixed-Income/Fixed-Income"),
+     asof="Dec 29, 2026 (page read; no date given)", src="PG&E investor relations, fixed income page", url="https://pge.q4web.com/-PGE-Investors-Fixed-Income/Fixed-Income"),
  "jersey-central-power-light": dict(_FE, basis="issuer", moodys="A3, stable", sp="BBB+, stable", fitch="A-, stable"),
  "potomac-edison": dict(_FE, basis="senior secured", moodys="A3, stable", sp="A-, positive", fitch="A, stable"),
  "atmos-energy": dict(_ATO, basis="senior unsecured", moodys="A2, stable", sp="A-, stable", fitch=""),
@@ -78,10 +78,10 @@ RATINGS = {
  "duke-energy-florida":   dict(_DUKE, moodys="A1, stable", sp="A, stable", fitch=""),
  "duke-energy-indiana":   dict(_DUKE, moodys="Aa3, stable", sp="A, stable", fitch=""),
  "consumers-energy": dict(moodys="A1, negative", sp="A, stable", fitch="A+, stable", basis="senior secured",
-     asof="last agency reviews Dec 2025 (S&P) and Mar 2026 (Moody's, Fitch)", src="CMS Energy Q1 2026 results presentation",
+     asof="Mar 2026 (latest agency review)", src="CMS Energy Q1 2026 results presentation",
      url="https://s26.q4cdn.com/888045447/files/doc_financials/2026/q1/CMS-Energy-First-Quarter-2026-Results-Outlook.pdf"),
  "dominion-energy-virginia": dict(moodys="A3, stable", sp="BBB+, positive", fitch="A-, stable", basis="issuer",
-     asof="page read Dec 21, 2026 (no date stated)", src="Dominion Energy investor relations, Virginia Power credit rating summary",
+     asof="Dec 21, 2026 (page read; no date given)", src="Dominion Energy investor relations, Virginia Power credit rating summary",
      url="https://investors.dominionenergy.com/fixed-income/vepco/default.aspx"),
  "niagara-mohawk": dict(moodys="Baa1, stable", sp="BBB+, stable", fitch="not rated", basis="long-term",
      asof="Nov 5, 2026", src="National Grid investor relations, credit ratings page",
@@ -89,15 +89,15 @@ RATINGS = {
  "commonwealth-edison": dict(_EXC, moodys="A1, stable", sp="A, stable", fitch=""),
  "peco-energy": dict(_EXC, moodys="A1, stable", sp="A, stable", fitch=""),
  "potomac-electric-power": dict(_EXC, moodys="A2, stable", sp="A, stable", fitch=""),
- "public-service-electric-gas": dict(moodys="A1", sp="A", fitch="", basis="senior secured (no outlook stated)",
-     asof="company page information as of Nov 2, 2026", src="PSEG investor relations, fixed income page",
+ "public-service-electric-gas": dict(moodys="A1", sp="A", fitch="", basis="senior secured",
+     asof="Nov 2, 2026", src="PSEG investor relations, fixed income page",
      url="https://investor.pseg.com/financial-information/fixed-income/default.aspx"),
  "appalachian-power": dict(_AEP, moodys="Baa1, negative (N)", sp="BBB+, stable", fitch="A-, stable"),
  "ohio-power": dict(_AEP, moodys="Baa1, stable", sp="BBB+, stable", fitch="A-, stable"),
  "indiana-michigan-power": dict(_AEP, moodys="A2, stable", sp="BBB+, stable", fitch="A, stable"),
  "public-service-co-of-oklahoma": dict(_AEP, moodys="Baa1, stable", sp="BBB+, stable", fitch="A-, stable"),
  "southwestern-electric-power": dict(_AEP, moodys="Baa2, stable", sp="BBB+, stable", fitch="BBB+, stable"),
- "duke-energy-kentucky": dict(moodys="Baa1, negative", sp="BBB+, stable", fitch="", basis="senior unsecured", asof="company page, read Dec 2026", src="Duke Energy investor relations, credit ratings page", url="https://duke-energy.com/investor-relations/credit-ratings"),
+ "duke-energy-kentucky": dict(moodys="Baa1, negative", sp="BBB+, stable", fitch="", basis="senior unsecured", asof="Dec 2026 (page read; no date given)", src="Duke Energy investor relations, credit ratings page", url="https://duke-energy.com/investor-relations/credit-ratings"),
  "northern-states-power-minnesota": dict(_XEL, moodys="Aa3", sp="A", fitch="A+"),
  "public-service-co-of-colorado": dict(_XEL, moodys="A1", sp="A", fitch="A+"),
 }
