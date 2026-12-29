@@ -3165,4 +3165,37 @@ UPD += [
  _f(("VA", "Electric", "PUR-2024-00052", "2025-01-25"), "Kentucky Utilities (Old Dominion Power, Virginia)", dict(filed="2024-04-30")),
  _f(("VT", "Electric", "24-3432-TF", "2025-08-13"), "Vermont Electric Cooperative", dict(filed="2024-11-15")),
 ]
+# verify-30: decisions of 2023, and three Kentucky ones of 2021, compared with the commissions' own papers. Paste after verify-29.
+# No docket or date changes.
+_mi = "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/"
+_up = ("Michigan PSC order, Case No. U-21286, Mar 24, 2023", _mi + "26475")
+_mg = ("Michigan PSC order, Case No. U-21366, Aug 30, 2023", _mi + "26626")
+_ce = ("Michigan PSC order, Case No. U-20963, Dec 22, 2021", _mi + "26063")
+_ku = ("Kentucky PSC order on rehearing, Dec 6, 2021, Appendix A", "https://psc.ky.gov/PSCSCF/2020%20cases/2020-00349/20211206_PSC_ORDER.pdf")
+_lg = ("Kentucky PSC order on rehearing, Dec 6, 2021, Appendix A", "https://psc.ky.gov/PSCSCF/2020%20cases/2020-00350/20211206_PSC_ORDER.pdf")
+def _f(key, utility, vals, src=None):
+    "Fill blank fields; src only when the main link does not state them."
+    return dict(key=key, utility=utility, was={k: None for k in vals}, set=vals, fsrc={k: src for k in vals if k != "bill_note"} if src else {})
+UPD += [
+ # the order's own text says $91.08M; the settlement it approves says $91.98M, or about $98.07M with sales tax, and only $91.98M fits that
+ dict(key=("NJ", "Electric", "ER23020091", "2023-11-17"), utility="Atlantic City Electric",
+      was=dict(req_rev=91.08, note="Two phases: $36M, then up to $9M tied to smart meter activation; excludes sales tax. Overall return 6.68%."), set=dict(req_rev=91.98, note="Two phases: $36M, then up to $9M tied to smart meter activation; excludes sales tax. Overall return 6.68%. The ask is the company's updated one, as given in the approved settlement; the text of the order says $91.08M."), fsrc={}),
+ dict(key=("KY", "Electric", "2020-00349", "2021-06-30"), utility="Kentucky Utilities",
+      was=dict(appr_rev=None, note="Commission rejected the stipulation's 9.55% ROE and cut the $115.9M stipulated increase further; final dollar total is in the order's rate appendix. Residential bill +6.58% ($7.92/month)."), set=dict(appr_rev=106.32, note="The commission rejected the settlement's 9.55% ROE and cut its $115.9M increase further. A rehearing order of Dec 6, 2021, raised the increase to $110.63M."), fsrc=dict(appr_rev=_ku, note=_ku)),
+ dict(key=("KY", "Electric", "2020-00350", "2021-06-30"), utility="Louisville Gas and Electric",
+      was=dict(appr_rev=None, note="The settlement had an increase of $77.3M and a 9.55% ROE. The commission lowered both."), set=dict(appr_rev=72.72, note="The settlement had an increase of $77.3M and a 9.55% ROE. The commission lowered both. A rehearing order of Dec 6, 2021, raised the increase to $73.72M."), fsrc=dict(appr_rev=_lg)),
+ dict(key=("KY", "Gas", "2020-00350 (gas)", "2021-06-30"), utility="Louisville Gas and Electric (gas)",
+      was=dict(appr_rev=None, note="Same order as LG&E electric. The settlement had an increase of $24.2M and a 9.55% ROE. The commission lowered both."), set=dict(appr_rev=20.36, note="Same order as LG&E electric. The settlement had an increase of $24.2M and a 9.55% ROE. The commission lowered both. A rehearing order of Dec 6, 2021, raised the increase to $23.24M."), fsrc=dict(appr_rev=_lg)),
+ dict(key=("CT", "Electric", "22-08-08", "2023-08-25"), utility="United Illuminating",
+      was=dict(req_rev=None, note="The regulator cut the 9.1% ROE by 0.47 points for performance and management problems, to 8.63%. The company asked for $131M over three years."), set=dict(req_rev=91.055, note="The regulator cut the 9.1% ROE by 0.47 points for performance and management problems, to 8.63%. The ask shown is for the first year; the company asked for $131M over three years."), fsrc={}),
+ _f(("MI", "Electric", "U-21286", "2023-03-24"), "Upper Peninsula Power", dict(filed="2022-09-08", appr_rb=334.3), _up),
+ _f(("MI", "Gas", "U-21366", "2023-08-30"), "Michigan Gas Utilities", dict(filed="2023-03-03"), _mg),
+ _f(("MI", "Electric", "U-20963", "2021-12-22"), "Consumers Energy", dict(filed="2021-03-01"), _ce),
+ _f(("ID", "Electric", "AVU-E-23-01", "2023-08-31"), "Avista Utilities (Idaho)", dict(appr_rb=1017.325)),
+ _f(("ID", "Gas", "AVU-G-23-01", "2023-08-31"), "Avista Utilities (Idaho gas)", dict(appr_rb=203.584)),
+ _f(("ID", "Gas", "INT-G-22-07", "2023-06-30"), "Intermountain Gas", dict(bill=0.70, bill_note="residential customer, +1.21%")),
+ _f(("MT", "Electric", "2022.11.099", "2023-08-08"), "Montana-Dakota Utilities (Montana)", dict(bill=8.0, bill_note="792 kWh a month")),
+ _f(("TN", "Gas", "23-00029", "2023-10-06"), "Chattanooga Gas", dict(req_rev=11.937, filed="2023-04-20", bill=4.19, bill_note="typical home, +6.22%, under the yearly cap")),
+ _f(("AZ", "Gas", "G-01551A-21-0368", "2023-02-01"), "Southwest Gas (Arizona)", dict(bill=2.94, bill_note="24 therms a month, +6.64%")),
+]
 # ---- new updates go above this line ----
