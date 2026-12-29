@@ -4147,5 +4147,14 @@ _k("Oklahoma Natural Gas","ONE Gas","Gas","PUD 201700079","2017-08-09","Aug 9, 2
 _k(_sc,"Summit Utilities","Gas","PUD 201600094","2016-07-19","Jul 19, 2016","654461",8127762,0.22527,0.0,"Settled",_y+"The settlement left rates unchanged and treats the return earned as inside the allowed range.",filed="2016-03-15")
 LABELS = {"Formula rates and annual adjusters": ["PUD 201800028","PUD 201800029","PUD 201700078","PUD 201700079","PUD 201600094"]}
 
+# Columbia Gas of Kentucky, decided Dec 29, 2026 (remove 2026-00099 from pending)
+_ky99 = ("Floyd County Chronicle on the PSC order", "https://www.floydct.com/news/kentucky-psc-grants-columbia-gas-of-kentucky-lower-than-requested-rate-increase/article_07699afc-a56d-4125-8f63-8ef4bc1ec3bc.html")
+pr("KY", "Columbia Gas of Kentucky", "NiSource", "Gas", "2026-00099", "2026-12-29", 35.968302, 24.58257, 10.95, None, 52.64, None, "Fully litigated",
+   "The increase is 11.71% of base-rate revenue, against 17.14% asked; the company lowered its ask to $34.7M during the case. The allowed ROE will be added once we have read the last part of the order.",
+   "Kentucky PSC order, Case 2026-00099, Dec 29, 2026", "https://psc.ky.gov/order_vault/Orders_2026/202600099_12292026.pdf", t="order")
+D[-1].update(filed="2026-05-20", appr_rb=587.076924, req_ror=8.15, req_cod=5.04, bill=10.49, bill_note="average home using 5.4 Mcf a month, +19.4%",
+             fsrc={"appr_rev": _ky99, "bill": _ky99, "bill_note": ("The Lane Report, Dec 29, 2026", "https://lanereport.com/191078/2026/12/columbia-gas-kentucky-rate-increase-2026/")})
+LABELS = {"Future test year": ["2026-00099"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

@@ -18,7 +18,6 @@ PENDING_TOPICS = {
     ('WA', 'Cascade Natural Gas', 'Gas'): ['Multi-year rate plan'],
     ('AZ', 'Southwest Gas (Arizona)', 'Gas'): ['Formula rates and annual adjusters'],
     ('AR', 'Entergy Arkansas', 'Electric'): ['Formula rates and annual adjusters', 'Low-income customers'],
-    ('KY', 'Columbia Gas of Kentucky', 'Gas'): ['Riders and surcharges'],
     ('MO', 'Spire Missouri', 'Gas'): ['Riders and surcharges'],
     ('TX', 'Southwestern Electric Power (Texas)', 'Electric'): ['Riders and surcharges'],
     ('CT', 'Connecticut Light & Power (Eversource)', 'Electric'): ['Storm and wildfire costs'],

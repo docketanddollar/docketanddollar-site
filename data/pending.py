@@ -166,10 +166,6 @@ CAL += [
       due_basis="no date published", due=None, due_note="No decision date published; interim rates since Oct 12, 2026, refundable",
       notes="Two steps: $64.3M from October 2026 and $14.6M a year later. The average home bill would go from $97.28 to $111.12. The first step is already being charged and would be refunded with interest if the commission approves less.",
       src="Cardinal News, Jun 30, 2026", url="https://cardinalnews.org/2026/06/30/cardinal-commerce-notes-share-your-thoughts-on-columbia-gas-rate-increase-request/"),
- dict(state="KY", utility="Columbia Gas of Kentucky", holding="NiSource", service="Gas", docket="2026-00099", filed="2026-05-20", req_rev=35.97, req_roe=None, cur_note="last decision not yet in our database",
-      due_basis="end of rate suspension", due="2026-12-29", due_note="Suspension of the new rates ends Dec 29, 2026; the case was submitted for decision on Dec 5",
-      notes="A 17.1% rise in base-rate revenue, though part of it moves existing pipe-replacement charges into base rates. Average home (5.4 Mcf) would pay $12.31 more a month. The Attorney General and large industrial users are taking part and have filed briefs.",
-      src="Kentucky PSC case file 2026-00099", url="https://psc.ky.gov/Case/ViewCaseFilings/2026-00099"),
  dict(state="CT", utility="Connecticut Light & Power (Eversource)", holding="Eversource Energy", service="Electric", docket="26-05-10", filed="2026-07-14", req_rev=727.0, req_roe=None, cur_note="last reviewed in 2018, before our database starts",
       due_basis="commission timetable, from report", due="2027-06-30", due_note="Final decision expected by the end of June 2027",
       notes="First full review since 2018. The Attorney General puts the request at $727M a year; later reports say $757M including storm costs. The average home would pay about $33 more a month (18% on delivery). New rates are proposed for Jul 1, 2027.",
@@ -214,7 +210,6 @@ _pse_n = ("PSE customer notice", "https://www.pse.com/-/media/Project/PSE/Portal
 _cng = ("Washington UTC case page", "https://www.utc.wa.gov/cascade-natural-gas-grc-ug-260127")
 _swg = ("Southwest Gas public notice", "https://www.swgas.com/1409225713950/NOT-26-0018-SWG-Public-Notice.pdf")
 _del = ("Delaware PSC Order 11037", "https://depsc.delaware.gov/wp-content/uploads/sites/54/2026/08/Regular-Item-1a-Docket-25-1555-Order-11037-08-05-2026-2.pdf")
-_ky = ("Kentucky PSC case file", "https://psc.ky.gov/Case/ViewCaseFilings/2026-00099")
 _ct = ("NBC Connecticut", "https://www.nbcconnecticut.com/news/local/eversource-rate-hike-heres-how-connecticut-customers-can-weigh-in-on-the-proposed-increase/3803810/")
 _nh = ("NH PUC Order No. 28,244", "https://new-hampshire.libertyutilities.com/uploads/26-037-2026-08-17-nhpuc-order-28244.pdf")
 _psev = [_e("2026-09-29", "comment", "Public comment hearing, Lacey", *_pse), _e("2026-10-07", "comment", "Public comment hearing, virtual", *_pse),
@@ -242,8 +237,6 @@ _S.update({
      sched_note="No hearing dates found yet."),
  "PUR-2026-00014": dict(events=[_e("2026-10-12", "interim", "First step charged as interim rates", "Cardinal News, Sep 25, 2026", "https://cardinalnews.org/2026/09/25/as-temperatures-dip-columbia-gas-rates-set-to-rise/"),
      _e("2026-12-15", "hearings", "Public hearing, Richmond", "Cardinal News, Sep 25, 2026", "https://cardinalnews.org/2026/09/25/as-temperatures-dip-columbia-gas-rates-set-to-rise/")], sched_note="The commission has not published a decision date."),
- "2026-00099": dict(events=[_e("2026-11-02", "hearings", "Evidentiary hearing", *_ky), _e("2026-12-29", "order", "Rate suspension ends", *_ky, est=True)],
-     sched_note="Final briefs were filed on Dec 4, 2026 and the case stood submitted for decision from Dec 5."),
  "26-05-10": dict(events=[_e("2026-12-09", "comment", "Final public hearing, online", *_ct), _e("2027-01-27", "comment", "Written comments close", *_ct),
      _e("2027-06-30", "order", "Final decision expected by this date", *_ct, est=True), _e("2027-07-01", "rates", "New rates proposed to start", *_ct, est=True)], sched_note="Dates are from a news report of the regulator's timetable."),
  "25-00082-UT": dict(events=[_e("2026-12-09", "hearings", "Evidentiary hearing (Dec 9–22), online", "New Mexico PRC case page", "https://www.prc.nm.gov/?p=33054")], sched_note="The commission has not published a decision date."),
@@ -535,8 +528,6 @@ PUPD = [
  dict(key=("WA", "Puget Sound Energy", "Electric"), set=dict(req_roe=10.8, notes_sub=(" Requested ROE is not in the documents we could read.", "")),
       fsrc=dict(req_roe=("PSE testimony (Bulkley, AEB-17T)", _ut % (4749, 260005)))),
  dict(key=("WA", "Puget Sound Energy", "Gas"), set=dict(req_roe=10.8), fsrc=dict(req_roe=("PSE testimony (Bulkley, AEB-17T)", _ut % (4749, 260005)))),
- dict(key=("KY", "Columbia Gas of Kentucky", "Gas"), set=dict(req_roe=10.95),
-      fsrc=dict(req_roe=("Columbia Gas of Kentucky testimony (Rea)", "https://psc.ky.gov/pscecf/2026-00099/heather@hloky.com/05202026041825/Tab_22_-_Direct_Testimony_-_Vincent_V._Rea.pdf"))),
  dict(key=("CT", "Connecticut Light & Power (Eversource)", "Electric"),
       set=dict(req_roe=10.25, due="2027-06-28", due_note="Final decision expected around Jun 28, 2027"),
       fsrc=dict(req_roe=("Acadia Center case guide", "https://acadiacenter.org/eversources-2026-rate-case-whats-at-stake-and-how-to-weigh-in"), due=("Acadia Center case guide", "https://acadiacenter.org/eversources-2026-rate-case-whats-at-stake-and-how-to-weigh-in")),
