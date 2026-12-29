@@ -4130,5 +4130,22 @@ _k(_ao,"PUD 201600494","2017-03-28","Mar 28, 2017","662210",8215821,0.880917,0.8
 _k(_ao,"PUD 201500425","2016-03-30","Mar 30, 2016","651288",7952829,0.445813,0.445813,"Not stated",_y+_r,filed="2015-11-13")
 LABELS = {"Formula rates and annual adjusters": ["PUD 2026-000021","PUD 2025-000029","PUD 2024-000023","PUD 2024-000022","PUD 2023-000028","PUD 2022-000042","PUD 202100054","PUD 202000051","PUD 202000028","PUD 201900028","PUD 201600494","PUD 201500425"]}
 
+# Batch 81: eight more Oklahoma decisions read in the commission's own public records (order numbers in the source names).
+_od="https://public.occ.ok.gov/WebLink/DocView.aspx?id=%d&dbid=0&repo=OCC"
+_co="Member-owned cooperative"; _sc="Summit Utilities Oklahoma (formerly CenterPoint Energy Oklahoma)"
+_y="Yearly review of the company's earnings, not a full rate case. "
+def _k(u,h,s,docket,date,day,no,i,ask,got,out,note,**kw):
+    pr("OK",u,h,s,docket,date,ask,got,None,kw.pop("roe",None),None,None,out,note.strip(),"Oklahoma Corporation Commission Order No. %s, %s"%(no,day),_od%i,"order")
+    D[-1].update(**kw)
+_k("Northeast Oklahoma Electric Cooperative",_co,"Electric","PUD 2024-000049","2025-04-01","Apr 1, 2025","748340",17655059,4.5,5.45348,"Settled","The amount asked is the first request; after an update of the figures the shortfall grew to more than $6.8 million. The settlement uses an 8.86% return on the members' equity.",filed="2024-08-26",appr_ror=5.81)
+_k("Arkansas Valley Electric Cooperative (Oklahoma)",_co,"Electric","PUD 2024-000016","2025-01-22","Jan 22, 2025","746754",17424704,0.574378,0.43741,"Settled","Covers the cooperative's Oklahoma customers. The settlement uses a 12.75% return on the members' equity, together with a 7.0% growth rate for that equity.",filed="2024-06-17")
+_k("Fort Cobb Fuel Authority","Fort Cobb Fuel Authority","Gas","PUD 2023-000030","2024-05-14","May 14, 2024","741753",16590838,1.319225,0.799214,"Settled","Phased in: about $727,000 a year from February 2024 bills and the full amount from Jan 1, 2025. The parties agreed no rate base.",filed="2023-06-20",appr_cod=7.13,roe=11.4)
+_k("Oklahoma Natural Gas","ONE Gas","Gas","PUD 201800028","2019-01-08","Jan 8, 2019","689337",8930533,None,None,"Not stated",_y+"The commission went further than the settlement: it ordered base rates cut for the 2017 federal tax law and earnings above 9.5% from the tax savings refunded in full. The order gives no dollar total for the cut.",filed="2018-03-15")
+_k(_sc,"Summit Utilities","Gas","PUD 201800029","2018-10-04","Oct 4, 2018","684379",8973665,5.552191,5.362466,"Fully litigated",_y+"The amount granted is from the judge's report, which the commission adopted with changes. No new ROE was set.",filed="2018-03-15")
+_k(_sc,"Summit Utilities","Gas","PUD 201700078","2017-10-19","Oct 19, 2017","669205",8208285,2.201633,2.152881,"Fully litigated",_y+"The amount granted is from the judge's report, which the commission adopted with corrections to some rates. No new ROE was set.",filed="2017-03-15",appr_rb=54.060576,appr_ror=8.56)
+_k("Oklahoma Natural Gas","ONE Gas","Gas","PUD 201700079","2017-08-09","Aug 9, 2017","666781",8273858,None,0.0,"Settled",_y+"Base rates did not change, because the return earned was inside the allowed range.",filed="2017-03-15")
+_k(_sc,"Summit Utilities","Gas","PUD 201600094","2016-07-19","Jul 19, 2016","654461",8127762,0.22527,0.0,"Settled",_y+"The settlement left rates unchanged and treats the return earned as inside the allowed range.",filed="2016-03-15")
+LABELS = {"Formula rates and annual adjusters": ["PUD 201800028","PUD 201800029","PUD 201700078","PUD 201700079","PUD 201600094"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
