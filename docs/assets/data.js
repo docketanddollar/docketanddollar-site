@@ -202,34 +202,90 @@ for(const ev of ['pointerover','focusin'])rc.addEventListener(ev,e=>{const t=e.t
 // calendar
 const mY=d=>new Date(...d.split('-').map((v,i)=>i==1?v-1:+v)).toLocaleDateString('en-US',{month:'short',year:'numeric'});
 const TODAY=new Date().toISOString().slice(0,10);
-const schedHtml=c=>{const up=(c.events||[]).filter(e=>e.d>=TODAY).sort((a,b)=>a.d<b.d?-1:1).slice(0,3);
- const li=up.map(e=>`<li><b>${fmtD(e.d)}</b> ${esc(e.what)} <a href="${esc(e.url)}" title="${esc(e.src)}">source</a></li>`).join('');
- return `<h4 class="nx">Coming up</h4>${li?`<ul class="nx">${li}</ul>`:''}${c.sched_note&&(!li||/company|not published|not yet/i.test(c.sched_note))?`<p class="nxn">${esc(c.sched_note)}</p>`:(!li?'<p class="nxn">No upcoming dates published yet.</p>':'')}<small class="nxc">Schedule last checked ${c.sched_checked?fmtD(c.sched_checked):'not yet'}. Hearings often move; check the docket before relying on a date.</small><br>`};
+const addD=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const MONTH=d=>new Date(d.slice(0,7)+'-15T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+// an estimate that falls on the last day of a month, or says its day is not set, stands for the month as a whole
+const monthOnly=(d,est,t)=>d.length<10||(est&&(addD(d,1).slice(8)==='01'||/not set/i.test(t||'')));
+const dueEst=c=>/Estimate|expect|approximate|requested|asked/i.test(c.due_note||'');
+const dueHtml=c=>!c.due?'Not set':dueEst(c)?`${monthOnly(c.due,1,c.due_note)?mY(c.due):fmtD(c.due)} <small class="i">est.</small>`:'by '+fmtD(c.due);
+const evDate=e=>monthOnly(e.d,e.est,e.what)?mY(e.d):fmtD(e.d);
+CAL.forEach((c,i)=>{c.i=i;c.evs=(c.events||[]).slice().sort((a,b)=>a.d<b.d?-1:1);c.up=c.evs.filter(e=>e.d>=TODAY)});
+// every date a reader can add: the decision first, then the other upcoming steps
+const datesOf=c=>[...(c.due&&c.due>=TODAY?[{d:c.due,est:dueEst(c),dec:1,what:c.due_note,src:c.src,url:c.url}]:[]),...c.up.filter(e=>!(e.stage==='order'&&e.d===c.due))];
+const CICO='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v10.5H2zM2 6.5h12M5 1.5v3M11 1.5v3M8 8.3v4M6 10.3h4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+const addBtn=(ids,k,t)=>`<button type="button" class="cbt" data-add="${ids}" data-k="${k}" aria-haspopup="true" aria-expanded="false" aria-label="Add to my calendar: ${esc(t)}">${CICO}<span>Add<i> to calendar</i></span></button>`;
+const schedHtml=c=>{const D=datesOf(c),li=D.map((e,k)=>e.dec?'':`<li><b>${evDate(e)}${e.est?' (estimate)':''}</b> ${esc(e.what)} <a href="${esc(e.url)}" title="${esc(e.src)}">source</a>${addBtn(c.i,k,c.utility+', '+e.what)}</li>`).join('');
+ return `<h4 class="nx">Coming up</h4>${c.due_note?`<p class="nxn">Decision: ${esc(c.due_note)}.</p>`.replace('..</p>','.</p>'):''}${li?`<ul class="nx">${li}</ul>`:''}${c.sched_note&&(!li||/company|not published|not yet/i.test(c.sched_note))?`<p class="nxn">${esc(c.sched_note)}</p>`:(!li?'<p class="nxn">No other upcoming dates published yet.</p>':'')}<small class="nxc">Schedule last checked ${c.sched_checked?fmtD(c.sched_checked):'not yet'}. Hearings often move; check the docket before relying on a date.</small><br>`};
 const STG=[['filed','Filed'],['comment','Public input'],['hearings','Hearings'],['rec',"Judge's recommendation"],['order','Order'],['rates','New rates']];
-const stageOf=c=>{const ev=c.events||[],o={};
- o.filed={d:c.filed,est:false};
- for(const k of ['comment','hearings','rec','order','rates']){const es=ev.filter(e=>e.stage===k).sort((a,b)=>a.d<b.d?-1:1);if(es.length){const up=es.find(e=>e.d>=TODAY)||es[es.length-1];o[k]={d:up.d,est:!!up.est,what:up.what}}}
- if(!o.order&&c.due)o.order={d:c.due,est:/Estimate|expected|approximate/i.test(c.due_note||'')};
+const stageOf=c=>{const o={filed:{d:c.filed,est:false}};
+ for(const k of ['comment','hearings','rec','order','rates']){const es=c.evs.filter(e=>e.stage===k);if(es.length){const up=es.find(e=>e.d>=TODAY)||es[es.length-1];o[k]={d:up.d,est:!!up.est,what:up.what}}}
+ if(!o.order&&c.due)o.order={d:c.due,est:dueEst(c)};
  return o};
-const NOW_LBL={filed:'Filed',comment:'Public input',hearings:'Hearings held',rec:"Judge's recommendation out",order:'Decided',rates:'New rates in effect'};
-const NXT_LBL={filed:'filing',comment:'public input',hearings:'hearings',rec:"judge's recommendation",order:'decision',rates:'new rates'};
+// a pending case is never "decided" just because its expected date has arrived
+const isPast=(k,x)=>x.d.slice(0,10)<TODAY&&!((k==='order'||k==='rates')&&x.est)||(x.d===TODAY&&k!=='order'&&k!=='rates');
+const NOW_LBL={filed:'Filed',comment:'Public input stage',hearings:'Hearings held',rec:"Judge's recommendation out",order:'Order stage',rates:'New rates in effect'};
 const fmtX=x=>x.d.length>7&&!x.est?fmtD(x.d):mY(x.d);
-const tlHtml=c=>{const o=stageOf(c);let cur='filed',n=0,nxt=null;
- STG.forEach(([k],i)=>{const x=o[k];if(!x)return;if(x.d.slice(0,10)<=TODAY){cur=k;n=i+1}else if(!nxt||x.d<nxt.x.d)nxt={k,x}});
- const intr=(c.events||[]).filter(e=>e.stage==='interim'&&e.d<=TODAY).pop();
- const pct=Math.round(100*n/STG.length);
- return `<b class="ws">${NOW_LBL[cur]}</b><div class="pbar" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${STG.length}" aria-label="Step ${n} of ${STG.length}"><span style="width:${pct}%"></span></div><small>${nxt?`Next: ${nxt.k==='comment'&&/testimony/i.test(nxt.x.what||'')?'testimony due':NXT_LBL[nxt.k]}, ${fmtX(nxt.x)}${nxt.x.est?' (est.)':''}`:cur==='order'||cur==='rates'?'Waiting for the final figures':'Next date not published'}${intr?`<br>Interim rates since ${mY(intr.d)}`:''}</small>`};
+const nowOf=c=>{const o=stageOf(c);let cur='filed';STG.forEach(([k])=>{if(o[k]&&isPast(k,o[k]))cur=k});const it=c.evs.filter(e=>e.stage==='interim'&&e.d<=TODAY).pop();return NOW_LBL[cur]+(it?`, interim rates since ${mY(it.d)}`:'')};
+const nextHtml=c=>{const o=c.up.filter(e=>!(e.stage==='order'&&e.d===c.due)),e=o[0];
+ return e?`<b>${evDate(e)}</b>${e.est?' <small class="i">est.</small>':''} ${esc(e.what.replace(/ \((January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\)$/,''))}<small>${o.length>1?`+${plural(o.length-1,'more date')} · `:''}${nowOf(c)}</small>`:`<span class="st">${nowOf(c)}</span>${c.due?'':'<small>Next date not published</small>'}`};
 const stepsHtml=c=>{const o=stageOf(c);
- return `<h4 class="nx">Steps</h4><ol class="steps">${STG.map(([k,l])=>{const x=o[k];const past=x&&x.d.slice(0,10)<=TODAY;
-  return `<li class="${past?'done':''}"><b>${l}</b> ${x?`${fmtX(x)}${x.est?' (estimate)':''} <span>${past?'Done':'Upcoming'}</span>`:'<span>No date published</span>'}</li>`}).join('')}</ol>`};
+ return `<h4 class="nx">Steps</h4><ol class="steps">${STG.map(([k,l])=>{const x=o[k];const past=x&&isPast(k,x);
+  return `<li class="${past?'done':''}"><b>${l}</b> ${x?`${fmtX(x)}${x.est?' (estimate)':''} <span>${past?'Done':x.d.slice(0,10)<=TODAY?'Due now':'Upcoming'}</span>`:'<span>No date published</span>'}</li>`}).join('')}</ol>`};
 const calSel=$('#cst');[...new Set(CAL.map(c=>c.state))].sort().forEach(s=>calSel.insertAdjacentHTML('beforeend',`<option>${s}</option>`));
 for(const g of TAGS){const n=CAL.filter(c=>(c.tags||[]).includes(g)).length;if(n)$('#ctp').insertAdjacentHTML('beforeend',`<option value="${esc(g)}">${esc(g)} (${n})</option>`)}
-const renderCal=()=>{const st=calSel.value,so=$('#csort').value,tp=$('#ctp').value,sv=$('#csv2').value;
- const rows=CAL.filter(c=>(!st||c.state===st)&&(!sv||c.service.includes(sv))&&(!tp||(c.tags||[]).includes(tp))).slice().sort((a,b)=>so==='utility'?a.utility.localeCompare(b.utility):so==='state'?(a.state+a.utility).localeCompare(b.state+b.utility):so==='filed'?(b.filed>a.filed?1:-1):((a.due||'9999')<(b.due||'9999')?-1:1));
- $('#ccount').textContent=`${rows.length} of ${CAL.length} pending cases`;
- $('#cal').innerHTML=rows.map(c=>`<tr><td><b>${esc(c.utility)}</b>${(c.tags||[]).length?`<span class="tg">${c.tags.map(g=>`<button type="button" class="tag topic" data-t="${esc(g)}">${esc(g)}</button>`).join(' ')}</span>`:''}${c.notes?`${(c.tags||[]).length?'':'<br>'}<button class="more" type="button" data-c="${c.docket+c.filed}" aria-expanded="false">Notes</button>`:''}</td><td class="due" title="${esc(c.due_note)}"><b>${!c.due?'Not set':/Estimate|expected|approximate/i.test(c.due_note)?mY(c.due)+' <small>est.</small>':'by '+fmtD(c.due)}</b><br><small>${esc(c.due_basis||'')}</small></td><td class="tlc">${tlHtml(c)}</td><td><a href="#s-${c.state}">${esc(c.state)}</a></td><td>${esc(c.service)}</td><td>${mY(c.filed)}</td><td class="n">${c.req_rev!=null?num(c.req_rev):'–'}</td><td class="n">${c.cur_roe!=null?`<a href="${esc(c.cur_url)}" title="Allowed in ${esc(c.cur_docket)}, ${fmtD(c.cur_date)}">${pct(c.cur_roe)}</a><br><small style="color:var(--mute)">${c.cur_date.slice(0,4)} order</small>`:`–${c.cur_note?`<br><small style="color:var(--mute);white-space:normal;display:inline-block;max-width:11em;text-align:right">${esc(c.cur_note)}</small>`:''}`}</td><td class="n">${c.req_roe!=null?pct(c.req_roe):'–'}</td><td class="n pr" title="${esc(c.pred_basis||'')}">${c.pred!=null?`<b>${pct(c.pred)}</b> <small>${num(c.pred_lo,2)}–${num(c.pred_hi,2)}</small>`:'–'}</td><td><a href="${esc(c.url)}" title="${esc(c.src)}">${esc(c.docket)}</a></td></tr>${c.notes?`<tr class="dx" data-cn="${esc(c.docket+c.filed)}" hidden><td colspan="11"><div class="cn"><h4>Case notes</h4><p>${esc(c.notes)}</p>${c.holding&&c.holding!==c.utility?`<p class="par">Parent company: ${esc(c.holding)}</p>`:''}${schedHtml(c)}${stepsHtml(c)}<small>Written by Docket &amp; Dollar from the <a href="${esc(c.url)}">cited source</a>: ${esc(c.src)}.</small></div></td></tr>`:''}`).join('');};
-calSel.addEventListener('change',renderCal);$('#csort').addEventListener('change',renderCal);$('#ctp').addEventListener('change',renderCal);$('#csv2').addEventListener('change',renderCal);renderCal();
-document.getElementById('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const r=[...document.querySelectorAll('#cal tr[data-cn]')].find(t=>t.dataset.cn===b.dataset.c);if(!r)return;r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden))});
+const sdt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const render30=rows=>{const END=addD(TODAY,30),dec=new Map(),oth=new Map();
+ const put=(m,key,c,k,e)=>{const x=m.get(key);if(!x)m.set(key,{d:e.d,e,k,cs:[c],es:[e]});else{if(!x.cs.includes(c))x.cs.push(c);else x.es.push(e)}};
+ rows.forEach(c=>datesOf(c).forEach((e,k)=>{if(e.d>END)return;const u=c.state+c.utility;
+  if(e.dec)put(dec,u+e.d,c,k,e);
+  else if(e.stage==='comment'&&/public hearing/i.test(e.what))put(oth,c.i+'ph',c,k,e);   // a run of public hearings in one case is one line
+  else put(oth,u+e.d+e.what,c,k,e)}));
+ const line=x=>{const c=x.cs[0],e=x.e,sv=[...new Set(x.cs.map(q=>q.service))].join(' and ').replace(' and G',' and g'),many=x.es.length>1;
+  const ask=x.cs.map(q=>q.req_rev!=null?'$'+num(q.req_rev)+'M':'').filter(Boolean).join(' and '),pr=[...new Set(x.cs.map(q=>q.pred!=null?pct(q.pred):''))].filter(Boolean).join(' and ');
+  const days=x.es.map((q,i)=>i&&q.d.slice(0,7)===x.es[i-1].d.slice(0,7)?+q.d.slice(8):sdt(q.d));
+  const tx=e.dec?[ask&&'Asks '+ask,pr&&'predicted ROE '+pr].filter(Boolean).join(' · ')||c.due_basis||'':many?`${x.es.length} days of local public hearings: ${days.join(', ')}`:esc(e.what);
+  return `<li><b>${monthOnly(e.d,e.est,e.what)?mY(e.d).replace(/ \d+/,''):sdt(e.d)}${e.est?'<small>est.</small>':''}</b><div><b>${esc(c.utility)}</b> <span>${esc(c.state)} · ${esc(sv)}</span><small>${tx}</small></div>${addBtn(x.cs.map(q=>q.i).join(','),many?'ph':x.k,c.utility)}</li>`};
+ const L=m=>[...m.values()].sort((a,b)=>a.d<b.d?-1:1),D=L(dec),O=L(oth);
+ $('#n30').innerHTML=`<h3>Next 30 days <small>${sdt(TODAY)} to ${sdt(END)}</small></h3><div class="two"><div><h4>Decisions expected</h4>${D.length?`<ol>${D.map(line).join('')}</ol>`:'<p>None for this choice.</p>'}</div><div><h4>Hearings and other dates</h4>${O.length?`<ol>${O.map(line).join('')}</ol>`:'<p>None for this choice.</p>'}</div></div>`};
+const renderCal=()=>{closeCalm();const st=calSel.value,so=$('#csort').value,tp=$('#ctp').value,sv=$('#csv2').value;
+ const nx=c=>c.up[0]?.d||'9999';
+ const rows=CAL.filter(c=>(!st||c.state===st)&&(!sv||c.service.includes(sv))&&(!tp||(c.tags||[]).includes(tp))).slice().sort((a,b)=>so==='utility'?a.utility.localeCompare(b.utility):so==='state'?(SN[a.state]+a.utility).localeCompare(SN[b.state]+b.utility):so==='filed'?(b.filed||'').localeCompare(a.filed||''):(a.due||'9999').localeCompare(b.due||'9999')||nx(a).localeCompare(nx(b)));
+ const grp=c=>so==='utility'?'':so==='state'?SN[c.state]:so==='filed'?'Filed '+MONTH(c.filed):!c.due?'No decision date published':c.due<TODAY?'Expected date passed, no decision found yet':MONTH(c.due);
+ $('#ccount').textContent=`${rows.length} of ${CAL.length} pending cases`;render30(rows);
+ const G=[];rows.forEach(c=>{const g=grp(c);if(!G.length||G[G.length-1][0]!==g)G.push([g,[]]);G[G.length-1][1].push(c)});
+ const short=g=>g.startsWith('No dec')?'No date':g.startsWith('Expected')?'Date passed':g.replace(/^(\w{3})\w* (\d{4})$/,'$1 $2');
+ $('#cjump').innerHTML=so==='due'&&G.length>1?G.map(([g,r],i)=>`<button type="button" data-g="${i}">${short(g)}<small>${r.length}</small></button>`).join(''):'';
+ // on phones the long list of cases without a date starts folded
+ const fold=(g,r)=>g.startsWith('No decision')&&r.length>8&&G.length>1;$('#cal').classList.remove('open');
+ const row=c=>`<tr class="cr"><td class="due"><b>${dueHtml(c)}</b><small>${esc(c.due||!/^no date/.test(c.due_basis||'')?c.due_basis||'':'')}</small></td><td class="ut"><b>${esc(c.utility)}</b><small><a href="#s-${c.state}">${esc(c.state)}</a> · ${esc(c.service)} · filed ${mY(c.filed)}</small></td><td class="nd${c.up.some(e=>!(e.stage==='order'&&e.d===c.due))?' has':''}">${nextHtml(c)}</td><td class="n" data-l="Asked $M">${c.req_rev!=null?num(c.req_rev):'–'}</td><td class="n" data-l="Current ROE">${c.cur_roe!=null?`<a href="${esc(c.cur_url)}" title="Allowed in ${esc(c.cur_docket)}, ${fmtD(c.cur_date)}">${pct(c.cur_roe)}</a><small>${c.cur_date.slice(0,4)} order</small>`:`<span title="${esc(c.cur_note||'')}">–</span>`}</td><td class="n" data-l="ROE asked">${c.req_roe!=null?pct(c.req_roe):'–'}</td><td class="n pr" data-l="Predicted ROE" title="${esc(c.pred_basis||'')}">${c.pred!=null?`<b>${pct(c.pred)}</b><small>${num(c.pred_lo,2)}–${num(c.pred_hi,2)}</small>`:'–'}</td><td class="dk${c.docket.length>16?' long':''}"><a href="${esc(c.url)}" title="${esc(c.src)}">${esc(c.docket)}</a></td><td class="ac">${datesOf(c).length?addBtn(c.i,0,c.utility):''}<button class="cbt" type="button" data-c="${c.i}" aria-expanded="false" aria-label="Details: ${esc(c.utility)}">Details</button></td></tr><tr class="dx" data-cn="${c.i}" hidden><td colspan="9"><div class="cn">${(c.tags||[]).length?`<p>${c.tags.map(g=>`<button type="button" class="tag topic" data-t="${esc(g)}">${esc(g)}</button>`).join(' ')}</p>`:''}${c.notes?`<h4>Case notes</h4><p>${esc(c.notes)}</p>`:''}<p class="par">Docket: <a href="${esc(c.url)}">${esc(c.docket)}</a>${c.holding&&c.holding!==c.utility?` · Parent company: ${esc(c.holding)}`:''}${c.cur_roe==null&&c.cur_note?` · Current ROE: ${esc(c.cur_note)}`:''}</p>${schedHtml(c)}${stepsHtml(c)}<small>Written by Docket &amp; Dollar from the <a href="${esc(c.url)}">cited source</a>: ${esc(c.src)}.</small></div></td></tr>`;
+ $('#cal').innerHTML=G.map(([g,r],i)=>(g?`<tr class="mh"><th colspan="9" scope="colgroup" data-m="${i}">${esc(g)}<small>${plural(r.length,'case')}</small></th></tr>`:'')+(fold(g,r)?`<tr class="mo"><td colspan="9"><button type="button" class="cbt" data-open="1">Show these ${r.length} cases</button></td></tr>`+r.map(row).join('').replace(/<tr class="/g,'<tr class="fo '):r.map(row).join(''))).join('')};
+// add to my calendar: Google and Outlook links, or an .ics file for any other calendar
+const calLink='https://docketanddollar.com/calendar/';
+const evOf=(cs,e)=>{const c=cs[0],dk=cs.map(q=>q.docket).filter(d=>d&&d!=='n/s').join(', '),m=monthOnly(e.d,e.est,e.what);
+ return {d:e.d,t:`${c.utility} (${c.state}): ${e.dec?'rate case decision '+(e.est?'expected':'due'):e.what}${e.est?' (est.)':''}`,
+  b:[e.dec?e.what:'',m?`Expected during ${MONTH(e.d)}; no exact day is published.`:'',dk?'Docket '+dk:'','Source: '+e.url,'Dates often move. Latest: '+calLink].filter(Boolean).join('\n')}};
+const icsE=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+const fold=l=>{const E=new TextEncoder();let o='',n=0;for(const ch of l){const b=E.encode(ch).length;if(n+b>73){o+='\r\n ';n=1}o+=ch;n+=b}return o};
+const icsOf=(evs,id)=>{const cp=d=>d.replace(/-/g,''),now=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Docket & Dollar//Rate case calendar//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',...evs.flatMap(v=>['BEGIN:VEVENT',`UID:${id}-${cp(v.d)}-${[...v.t].reduce((h,x)=>(h*31+x.charCodeAt(0))>>>0,7)}@docketanddollar.com`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${cp(v.d)}`,`DTEND;VALUE=DATE:${cp(addD(v.d,1))}`,'SUMMARY:'+icsE(v.t),'DESCRIPTION:'+icsE(v.b),'URL:'+calLink,'TRANSP:TRANSPARENT','END:VEVENT']),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'};
+const saveIcs=(evs,c)=>{const id=(c.state+'-'+c.utility).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),u=URL.createObjectURL(new Blob([icsOf(evs,id)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=id+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+let calm=null,calmB=null;
+function closeCalm(back){if(!calm)return;calm.remove();calm=null;calmB.setAttribute('aria-expanded','false');if(back)calmB.focus()}
+function openCalm(b){const same=calmB===b&&calm;closeCalm();if(same)return;
+ const cs=b.dataset.add.split(',').map(i=>CAL[i]),c=cs[0],D=datesOf(c),ph=b.dataset.k==='ph',pick=ph?D.filter(e=>/public hearing/i.test(e.what)&&e.d<=addD(TODAY,30)):[D[+b.dataset.k]];
+ const evs=pick.map(e=>evOf(cs,e)),v=evs[0],cp=d=>d.replace(/-/g,''),q=encodeURIComponent;
+ calmB=b;calm=document.createElement('div');calm.className='calm';calm.setAttribute('role','dialog');calm.setAttribute('aria-label','Add to my calendar');
+ calm.innerHTML=`<p>${ph?esc(c.utility)+': '+evs.length+' public hearing days':esc(v.t)+', '+evDate(pick[0])}</p>${ph?'':`<a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${q(v.t)}&dates=${cp(v.d)}/${cp(addD(v.d,1))}&details=${q(v.b)}">Google Calendar</a><a target="_blank" rel="noopener" href="https://outlook.office.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&allday=true&subject=${q(v.t)}&startdt=${v.d}&enddt=${addD(v.d,1)}&body=${q(v.b)}">Outlook on the web</a>`}<button type="button" data-x="1">Outlook app, Apple or other (file)</button>${!ph&&D.length>1?`<button type="button" class="all" data-x="all">All ${D.length} dates for this case (file)</button>`:''}`;
+ document.body.append(calm);b.setAttribute('aria-expanded','true');
+ const r=b.getBoundingClientRect(),w=calm.offsetWidth,h=calm.offsetHeight;calm.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+scrollX+'px';calm.style.top=(r.bottom+h+8>innerHeight&&r.top-h>70?r.top-h-4:r.bottom+4)+scrollY+'px';
+ calm.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x)saveIcs(x.dataset.x==='all'?[...new Map(cs.flatMap(datesOf).map(y=>[y.d+(y.dec?'':y.what),evOf(cs,y)])).values()]:evs,c);if(x||e.target.closest('a'))setTimeout(()=>closeCalm(1),0)});
+ calm.querySelector('a,button').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-add]');if(b){openCalm(b);return}if(calm&&!calm.contains(e.target))closeCalm()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalm(1)});
+for(const id of ['#cst','#csort','#ctp','#csv2'])$(id).addEventListener('change',renderCal);renderCal();
+$('#cjump').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(+b.dataset.g===$('#cjump').children.length-1)$('#cal').classList.add('open');document.querySelector(`#cal [data-m="${b.dataset.g}"]`).scrollIntoView()}});
+$('#cal').addEventListener('click',e=>{if(e.target.closest('[data-open]')){$('#cal').classList.add('open');return}const b=e.target.closest('button[data-c]');if(!b)return;const r=document.querySelector(`#cal tr[data-cn="${b.dataset.c}"]`);r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden))});
 
 // scorecards
 const shTxt=(x,d)=>x.shn===1?(x.share<0?`in its ${x.sy} decision, the only one with both amounts`:`of the request granted in its ${x.sy} decision, the only one with both amounts`):x.share!=null&&x.share<0?'typical result where both amounts are stated':d;

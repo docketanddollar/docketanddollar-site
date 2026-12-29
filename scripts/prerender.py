@@ -89,13 +89,19 @@ def decisions(out, dec):
     return _set(out, "dcount", f"{N_DEC} of {len(dec)} decisions") if 'id="dcount"' in out else out
 
 def calendar(out, cal):
+    """Same columns and month groups as the page script, which replaces these rows on load."""
     def p(v): return "–" if v is None else f"{v:.2f}%"
-    rows = []
+    rows, last = [], None
     for c in sorted(cal, key=lambda c: c.get("due") or "9999"):
-        rows.append(f'<tr><td><b>{E(c["utility"])}</b></td><td class="due"><b>{_fd(c.get("due"))}</b></td><td class="tlc">{E(c.get("due_note") or "")}</td>'
-                    f'<td>{E(c["state"])}</td><td>{E(c["service"])}</td><td>{_fd(c.get("filed"))}</td><td class="n">{"–" if c.get("req_rev") is None else _fx(c["req_rev"])}</td>'
-                    f'<td class="n">{p(c.get("cur_roe"))}</td><td class="n">{p(c.get("req_roe"))}</td><td class="n pr">{p(c.get("pred"))}</td>'
-                    f'<td><a href="{E(c.get("url") or "")}">{E(c.get("docket") or "–")}</a></td></tr>')
+        g = f"{datetime.date.fromisoformat(c['due'][:7] + '-01'):%B %Y}" if c.get("due") else "No decision date published"
+        if g != last:
+            rows.append(f'<tr class="mh"><th colspan="9" scope="colgroup">{g}</th></tr>'); last = g
+        up = sorted((e for e in c.get("events", []) if e["d"] >= datetime.date.today().isoformat()), key=lambda e: e["d"])
+        nx = f'<b>{_fd(up[0]["d"])}</b> {E(up[0]["what"])}' if up else "–"
+        rows.append(f'<tr class="cr"><td class="due"><b>{_fd(c.get("due"))}</b><small>{E(c.get("due_note") or "")}</small></td>'
+                    f'<td class="ut"><b>{E(c["utility"])}</b><small>{E(c["state"])} · {E(c["service"])} · filed {_fd(c.get("filed"))}</small></td><td class="nd">{nx}</td>'
+                    f'<td class="n">{"–" if c.get("req_rev") is None else _fx(c["req_rev"])}</td><td class="n">{p(c.get("cur_roe"))}</td><td class="n">{p(c.get("req_roe"))}</td><td class="n pr">{p(c.get("pred"))}</td>'
+                    f'<td class="dk"><a href="{E(c.get("url") or "")}">{E(c.get("docket") or "–")}</a></td><td></td></tr>')
     out = _set(out, "cal", "".join(rows))
     return _set(out, "ccount", f"{len(cal)} of {len(cal)} pending cases") if 'id="ccount"' in out else out
 
