@@ -7,6 +7,7 @@ PUBLISHED = "2026-12-27"   # day the pages first went live
 QS = [("share-of-rate-increase-granted", "How much of a rate increase do utilities get?"),
       ("how-long-does-a-rate-case-take", "How long does a rate case take?"),
       ("rate-increase-monthly-bill", "How much does a rate increase add to a monthly bill?")]
+NEW = "2026-12-29"   # day the pages in questions2.py go live
 
 med = statistics.median
 def _half(xs):
@@ -118,22 +119,26 @@ CSS = (".seo .qt{width:100%;border-collapse:collapse;margin:0 0 18px}.seo .qt th
        ".seo .qx{min-width:0!important;width:100%}.seo .qx td,.seo .qx th{white-space:normal}"
        "@media(max-width:640px){.seo .qt{table-layout:fixed}.seo .qt th,.seo .qt td{font-size:14px;padding-right:8px;white-space:normal}.seo .qt thead th{font-size:12px;overflow-wrap:normal}.seo .qt tbody th{width:auto}.seo .qt th:first-child{width:33%}.seo .qt .qv{width:19%;padding-right:10px}.seo .qt .qb{width:30%}.seo .qt .qn{width:18%;padding-right:0}.seo .qx td,.seo .qx th{padding:9px 8px 9px 0;font-size:14px}}")
 
-def build(html, docs, dec, coms, make_nav, site, signup_url, ix, updated):
+def build(html, docs, dec, cal, coms, make_nav, site, signup_url, ix, updated):
     sn = {c["code"]: c["state"] for c in coms}; dec = [{**r, "_sn": sn.get(r["state"], r["state"])} for r in dec]
     org = {"@type": "Organization", "name": "Docket & Dollar", "url": site, "logo": site + "assets/icon-192.png"}
     root = "../../"; urls = []; out_l = []
+    import questions2 as Q2
     done = {s: fn(dec, root, ix, updated) for (s, _), fn in zip(QS, (q_share, q_time, q_bill))}
+    done |= {s: fn(dec, root, ix, updated, cal, coms) for s, _, fn in Q2.QS}
+    q2 = [(s, q) for s, q, _ in Q2.QS]; QA = q2[:1] + QS + q2[1:]
     d = datetime.date.fromisoformat(updated)
-    for slug, q in QS:
+    for slug, q in QA:
+        first_day = PUBLISHED if (slug, q) in QS else NEW
         x = done[slug]; url = f"{site}publications/{slug}/"
-        others = "".join(f'<li><a href="{root}publications/{s}/{ix}">{E(t)}</a></li>' for s, t in QS if s != slug) + f'<li><a href="{root}allowed-roe/{ix}">What is the average allowed ROE?</a></li>'
+        others = "".join(f'<li><a href="{root}publications/{s}/{ix}">{E(t)}</a></li>' for s, t in QA if s != slug) + f'<li><a href="{root}allowed-roe/{ix}">What is the average allowed ROE?</a></li>'
         rel = "".join(f'<li><a href="{root}{p}{ix}{a}">{E(t)}</a></li>' for p, a, t in x["rel"])
         body = (f'<p class="crumb"><a href="{root}publications/{ix}">Publications</a></p><h1>{E(q)}</h1><p class="sub">US electric and gas utilities. Last updated {d:%B} {d.day}, {d.year}.</p>'
                 f'<div class="pwrap"><article class="pbody">{x["body"]}<h2>How we worked this out</h2><p class="qhow">{x["how"]} <a href="{root}methodology/{ix}">How the data is built</a> · <a href="{root}downloads/us-rate-case-decisions.csv">Download every decision (CSV)</a></p>'
                 f'<h2>Related</h2><ul class="prel">{rel}{others}</ul></article>'
                 f'<aside class="paside"><h2>Get new decisions by email</h2><p>A short weekly note on rate case decisions, filings and allowed ROEs. Free.</p><p><a class="pbtn" href="{E(signup_url)}" rel="noopener">Sign up free</a></p></aside></div>')
         ld = seo_meta._ld(seo_meta._trail(site, ("Publications", site + "publications/"), (q, url)),
-                          {"@type": "Article", "headline": q, "description": x["desc"], "url": url, "mainEntityOfPage": url, "datePublished": PUBLISHED, "dateModified": max(updated, PUBLISHED),
+                          {"@type": "Article", "headline": q, "description": x["desc"], "url": url, "mainEntityOfPage": url, "datePublished": first_day, "dateModified": max(updated, first_day),
                            "author": org, "publisher": org, "isAccessibleForFree": True, "inLanguage": "en-US", "image": site + "assets/og-image.png"})
         t = S._shell(html, x["seo"] + " | Docket & Dollar", x["desc"], url, make_nav(root, "publications"), root + ix, body, signup_url, root, ix, ld=ld)
         t = t.replace("</style>\n</head>", P.CSS + CSS + "</style>\n</head>", 1).replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
@@ -142,11 +147,11 @@ def build(html, docs, dec, coms, make_nav, site, signup_url, ix, updated):
     # the section on /publications/
     f_ = os.path.join(docs, "publications", "index.html"); t = open(f_, encoding="utf-8").read()
     y = updated[:4]; ro = [r["appr_roe"] for r in dec if r.get("appr_roe") is not None and _yr(r) == y and r["service"] in ("Electric", "Gas")]
-    li = "".join(f'<li><h3><a href="{s}/{ix}">{E(q)}</a></h3><p>{E(done[s]["blurb"])}</p></li>' for s, q in QS)
+    li = "".join(f'<li><h3><a href="{s}/{ix}">{E(q)}</a></h3><p>{E(done[s]["blurb"])}</p></li>' for s, q in QA)
     li += f'<li><h3><a href="../allowed-roe/{ix}">What is the average allowed ROE?</a></h3><p>{f"{sum(ro)/len(ro):.2f}% in {y} so far, from {len(ro)} decisions. " if ro else ""}Electric and gas, year by year.</p></li>'
     mark = "</ul><p>New publications go out"
     if t.count(mark) != 1: raise SystemExit("questions.py: the Publications page changed; check where the Common questions section goes")
     t = t.replace(mark, f'</ul><h2 id="questions">Common questions</h2><p class="sub">Short answers from our own data, updated as decisions come in.</p><ul class="plist qlist">{li}</ul><p>New publications go out', 1)
     t = t.replace("</style>\n</head>", ".seo .qlist h3{margin:0 0 6px;font-size:19px}.seo .qlist li{padding:16px 0}.seo .qlist p{margin:0}</style>\n</head>", 1)
     open(f_, "w", encoding="utf-8").write(t)
-    return urls, [(q, f"{site}publications/{s}/", done[s]["desc"]) for s, q in QS]
+    return urls, [(q, f"{site}publications/{s}/", done[s]["desc"]) for s, q in QA]

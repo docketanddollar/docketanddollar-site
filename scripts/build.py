@@ -310,7 +310,7 @@ import publications
 sys.path.insert(0, os.path.join(ROOT, "data")); from publication_list import PUBS
 pages_out += publications.build(html, docs, os.path.join(ROOT, "data"), PUBS, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, None)
 import questions
-_qu, _QS = questions.build(html, docs, dec, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
+_qu, _QS = questions.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
 pages_out += _qu
 # Custom domain for GitHub Pages, plus robots and sitemap.
 from urllib.parse import urlparse
