@@ -34,7 +34,18 @@ _ETR = dict(src="Entergy Q2 2026 earnings presentation, credit ratings slide", u
 _EVRG = dict(src="Evergy 10-K for 2025, liquidity section", url="https://www.sec.gov/Archives/edgar/data/54476/000171126926000017/evrg-20251231.htm", asof="Feb 18, 2026 (10-K)", basis="senior secured", fitch="")
 _SRE = dict(src="Sempra 10-K for 2025, credit ratings section", url="https://www.sec.gov/Archives/edgar/data/86521/000103220826000010/sre-20251231.htm", asof="Dec 31, 2025 (10-K)", basis="issuer")
 _NG = dict(basis="long-term", asof="Nov 5, 2026", src="National Grid investor relations, credit ratings page", url="https://www.nationalgrid.com/investors/debt-investors/credit-ratings")
+def _fwp(co, url, day, basis): return dict(src=f"{co} bond term sheet filed with the SEC (expected ratings)", url=url, asof=day, basis=basis)
+_PAC = dict(_fwp("PacifiCorp", "https://www.sec.gov/Archives/edgar/data/75594/000110465926033405/tm268502d3_fwp.htm", "Mar 23, 2026", "first mortgage bonds"), moodys="A3, negative", sp="BBB+, negative", fitch="")
 RATINGS = {
+ "hawaiian-electric": dict(src="Hawaiian Electric, key performance metrics: financial", url="https://www.hawaiianelectric.com/about-us/key-performance-metrics/financial", asof="Jul 22, 2026 (latest action listed)", basis="issuer", moodys="Ba1, stable", sp="BB-, stable", fitch="BB-, positive"),
+ "midamerican-energy": dict(_fwp("MidAmerican Energy", "https://www.sec.gov/Archives/edgar/data/928576/000119312525262760/d33959dfwp.htm", "Nov 3, 2025", "first mortgage bonds"), moodys="Aa2, stable", sp="A, stable", fitch=""),
+ "georgia-power": dict(_fwp("Georgia Power", "https://www.sec.gov/Archives/edgar/data/41091/000004109126000012/gpc2026bfixedratefwp.htm", "May 19, 2026", "senior unsecured"), moodys="A3, stable", sp="A, stable", fitch="A, stable"),
+ "alabama-power": dict(_fwp("Alabama Power", "https://www.sec.gov/Archives/edgar/data/3153/000000315325000022/apc2025csnfwp.htm", "Sep 2, 2025", "senior unsecured"), moodys="A1, stable", sp="A, stable", fitch="A+, stable"),
+ "mississippi-power": dict(_fwp("Mississippi Power", "https://www.sec.gov/Archives/edgar/data/66904/000006690426000004/mpc2026aqrpnotesfwp.htm", "Feb 27, 2026", "senior unsecured"), moodys="A3, stable", sp="A-, stable", fitch="A, stable"),
+ "dte-electric": dict(_fwp("DTE Electric", "https://www.sec.gov/Archives/edgar/data/28385/000119312526463669/d175221dfwp.htm", "Nov 16, 2026", "mortgage bonds"), moodys="Aa3, negative", sp="A, stable", fitch="A+, stable"),
+ "pacific-power": _PAC, "rocky-mountain-power": _PAC,
+ "nevada-power": dict(_fwp("Nevada Power", "https://www.sec.gov/Archives/edgar/data/71180/000110465926129136/tm2629719d3_fwp.htm", "Nov 17, 2026", "mortgage bonds"), moodys="A2, stable", sp="A, stable", fitch=""),
+ "sierra-pacific-power": dict(_fwp("Sierra Pacific Power", "https://www.sec.gov/Archives/edgar/data/90144/000110465926133373/tm2630582d4_fwp.htm", "Dec 1, 2026", "mortgage bonds"), moodys="A3, stable", sp="A, stable", fitch=""),
  "tampa-electric": dict(src="Tampa Electric 10-K for 2025, risk factors", url="https://www.sec.gov/Archives/edgar/data/96271/000119312526062314/ck0000096271-20251231.htm", asof="Feb 23, 2026 (10-K)", basis="senior unsecured", moodys="A3", sp="BBB+", fitch="A"),
  "aep-texas": dict(_AEP, moodys="Baa3, stable", sp="BBB+, stable", fitch="BBB+, stable"),
  "baltimore-gas-and-electric": dict(_EXC, basis="senior unsecured", moodys="A3, stable", sp="A-, stable", fitch=""),
@@ -42,8 +53,8 @@ RATINGS = {
  "atlantic-city-electric": dict(_EXC, moodys="A2, stable", sp="A, stable", fitch=""),
  "massachusetts-electric": dict(_NG, moodys="Baa1, stable", sp="BBB+, stable", fitch="not rated"),
  "boston-gas": dict(_NG, moodys="Baa1, stable", sp="BBB+, stable", fitch="not rated"),
- "brooklyn-union-gas": dict(_NG, moodys="Baa2, positive", sp="BBB+, stable", fitch="BBB+"),
- "keyspan-gas-east": dict(_NG, moodys="Baa1, stable", sp="BBB+, stable", fitch="A-"),
+ "brooklyn-union-gas": dict(_NG, moodys="Baa2, positive", sp="BBB+, stable", fitch="BBB+, stable"),
+ "keyspan-gas-east": dict(_NG, moodys="Baa1, stable", sp="BBB+, stable", fitch="A-, stable"),
  "kentucky-power": dict(_AEP, moodys="Baa3, stable", sp="BBB, stable", fitch="BBB+, stable"),
  "duke-energy-ohio": dict(_DUKE, asof="Dec 29, 2026 (page read; no date given)", moodys="A2, stable", sp="A, stable", fitch=""),
  "piedmont-natural-gas": dict(_DUKE, asof="Dec 29, 2026 (page read; no date given)", basis="senior unsecured", moodys="A3, stable", sp="BBB+, stable", fitch=""),
