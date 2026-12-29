@@ -13,6 +13,7 @@
 - [Methodology](https://docketanddollar.com/methodology/): sources, definitions and how rows are checked
 
 ## Downloads
+- [Free utility rate case data](https://docketanddollar.com/rate-case-data/): what each file holds, how complete it is and the terms of use
 - [Decisions, CSV](https://docketanddollar.com/downloads/us-rate-case-decisions.csv)
 - [Pending cases, CSV](https://docketanddollar.com/downloads/us-pending-rate-cases.csv)
 - [Full database, Excel](https://docketanddollar.com/downloads/docket-and-dollar-database.xlsx)

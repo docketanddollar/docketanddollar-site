@@ -21,8 +21,8 @@ def page(html, slug, title, desc, canon, site):
     org = {"@type": "Organization", "name": "Docket & Dollar", "url": site, "logo": site + "assets/icon-192.png"}
     if slug == "home":
         ld = _ld({"@type": "WebSite", "name": "Docket & Dollar", "alternateName": ["Docket and Dollar", "docketanddollar.com"], "url": site, "publisher": org}, org,
-                 {"@type": "Dataset", "name": "Docket & Dollar US rate case database", "description": "US electric and gas utility rate case decisions and pending cases: revenue asked and granted, ROE asked and allowed, equity ratios and outcomes, each linked to its source.",
-                  "url": site, "isAccessibleForFree": True, "license": site + "#data-terms", "creator": org, "publisher": org, "dateModified": _upd(), "spatialCoverage": "United States",
+                 {"@type": "Dataset", "@id": site + "rate-case-data/#dataset", "name": "Docket & Dollar US rate case database", "description": "US electric and gas utility rate case decisions and pending cases: revenue asked and granted, ROE asked and allowed, equity ratios and outcomes, each linked to its source.",
+                  "url": site + "rate-case-data/", "isAccessibleForFree": True, "license": site + "#data-terms", "creator": org, "publisher": org, "dateModified": _upd(), "spatialCoverage": "United States",
                   "keywords": ["rate case", "allowed ROE", "return on equity", "utility regulation", "public utility commission"],
                   "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": site + "downloads/us-rate-case-decisions.csv"},
                                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": site + "downloads/us-pending-rate-cases.csv"},

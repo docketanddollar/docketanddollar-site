@@ -209,7 +209,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
  <div class="calctl"><label>State <select id="cst"><option value="">All states</option></select></label><label>Service <select id="csv2"><option value="">Electric and gas</option><option>Electric</option><option>Gas</option></select></label><label>Sort by <select id="csort"><option value="due">Expected decision</option><option value="utility">Utility</option><option value="state">State</option><option value="filed">Filed, newest first</option></select></label><label>Topic <select id="ctp"><option value="">All topics</option></select></label><span id="ccount"></span></div>
  <div class="scroll"><table id="calt"><thead><tr><th>Utility</th><th>Expected decision</th><th>Status</th><th>State</th><th>Service</th><th>Filed</th><th class="n">Asked $M</th><th class="n">Current ROE</th><th class="n">ROE asked</th><th class="n">Predicted ROE</th><th>Docket</th></tr></thead><tbody id="cal"></tbody></table></div>
  <p class="note">Current ROE is the ROE allowed in the utility's last rate decision; where none is stated, the cell says why. Predicted ROE is our estimate, not advice; the small figures are its range. It blends the state's recent allowed ROEs, the utility's ask less the typical cut, and staff and intervenor recommendations once filed. The range is where most past decisions in that group fell. We keep each first estimate and will score them against the final orders. <a href="#method">How we estimate</a></p>
- <p class="dl"><a class="xl" href="__ROOT__downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="__ROOT__downloads/us-pending-rate-cases.csv">or pending cases as CSV</a></p>
+ <p class="dl"><a class="xl" href="__ROOT__downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="__ROOT__downloads/us-pending-rate-cases.csv">or pending cases as CSV</a> · <a href="__ROOT__rate-case-data/__IX__">What each file holds</a></p>
 </div></section>
 
 <section class="hero" data-pg="none">
@@ -237,7 +237,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 <section class="band" id="next" data-pg="home"><div class="wrap">
  <div class="hcols hc2">
   <div><h2>Decisions coming up</h2><p class="lede">The next pending cases due a ruling.</p><ol class="hlist" id="hnext"></ol><p><a class="more" href="__ROOT__calendar/__IX__">Full rate case calendar &rarr;</a></p></div>
-  <div><h2>Asked vs got</h2><p class="lede">The latest decisions: what each utility asked for and what the commission granted.</p><div class="avg" id="avg"></div><p class="avgk"><i class="ka"></i>Asked <i class="kg"></i>Granted</p><p><a class="more" href="__ROOT__decisions/__IX__">All decisions &rarr;</a> <a class="more" href="__ROOT__allowed-roe/__IX__">Average allowed ROE by year &rarr;</a></p></div>
+  <div><h2>Asked vs got</h2><p class="lede">The latest decisions: what each utility asked for and what the commission granted.</p><div class="avg" id="avg"></div><p class="avgk"><i class="ka"></i>Asked <i class="kg"></i>Granted</p><p><a class="more" href="__ROOT__decisions/__IX__">All decisions &rarr;</a> <a class="more" href="__ROOT__allowed-roe/__IX__">Average allowed ROE by year &rarr;</a> <a class="more" href="__ROOT__rate-case-data/__IX__">Download free rate case data &rarr;</a></p></div>
  </div>
 </div></section>
 <section class="band hsign" id="hsign" data-pg="home"><div class="wrap"><div><h2>Get the weekly rate case email</h2><p>New decisions, new filings and the week's ROE numbers, every Monday. Free, and you can leave any time.</p></div><button type="button" class="ebtn big" data-email>Sign up free</button></div></section>
@@ -267,7 +267,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
  </div>
  <div class="scroll"><table class="stack" id="dt"><thead><tr><th>Date</th><th>Utility</th><th>State</th><th>Service</th><th class="n">Asked $M</th><th class="n">Granted $M</th><th class="n">ROE asked / allowed</th><th class="n">Equity</th><th class="n">Home bill</th><th>Outcome</th><th>Source</th></tr></thead><tbody></tbody></table></div>
  <p class="count" id="dcount"></p>
- <p class="dl"><a class="xl" href="__ROOT__downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="__ROOT__downloads/us-rate-case-decisions.csv">or decisions as CSV</a></p>
+ <p class="dl"><a class="xl" href="__ROOT__downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="__ROOT__downloads/us-rate-case-decisions.csv">or decisions as CSV</a> · <a href="__ROOT__rate-case-data/__IX__">What each file holds</a></p>
 </div></section>
 
 <section class="band" id="calc" data-pg="tools"><div class="wrap">
@@ -445,7 +445,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 <main id="detail" class="view"><section class="band"><div class="wrap" id="dbody"></div></section></main>
 
 <footer><div class="wrap">
- <div id="data-terms"><h3>Docket &amp; Dollar</h3><p>© __YEAR__ Docket &amp; Dollar. Free to use and quote with credit and a link to Docket &amp; Dollar. Please ask us before republishing the database, or a large part of it, or using it in a paid product.</p><p>Last updated __UPDATED_LONG__. <a href="__ROOT__methodology/__IX__">How we build the data</a> · <a href="__ROOT__allowed-roe/__IX__">Average allowed ROE by year</a> · <a href="__ROOT__publications/__IX__">Publications</a>.</p></div>
+ <div id="data-terms"><h3>Docket &amp; Dollar</h3><p>© __YEAR__ Docket &amp; Dollar. Free to use and quote with credit and a link to Docket &amp; Dollar. Please ask us before republishing the database, or a large part of it, or using it in a paid product.</p><p>Last updated __UPDATED_LONG__. <a href="__ROOT__methodology/__IX__">How we build the data</a> · <a href="__ROOT__allowed-roe/__IX__">Average allowed ROE by year</a> · <a href="__ROOT__rate-case-data/__IX__">Download the data</a> · <a href="__ROOT__publications/__IX__">Publications</a>.</p></div>
  <div id="contact"><h3>Contact</h3><p>Questions, corrections, data requests or sponsorship: __CONTACT__</p><p>Spotted an error in a figure? Tell us the docket number and we will check it against the order.</p></div>
  <div><h3>Disclaimer</h3><p>This site is for information only and is not investment, legal or regulatory advice. Figures are compiled from public commission documents and may contain errors or omissions; rows whose label names another source, such as a company filing or news report, are not yet confirmed against the final order. Always rely on the official order before making any decision. We are not affiliated with any commission or utility.</p></div>
 </div><a href="#" class="totop" id="totop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

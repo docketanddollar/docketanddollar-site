@@ -44,7 +44,7 @@ def methodology(html, docs, dec, cal, coms, make_nav, site, signup_url, ix, upda
 <h2>Corrections and updates</h2>
 <p>We add decisions as commissions issue them, and the date of the last update is at the foot of every page. If you spot an error, write to us with the docket number and we will check it against the order. Corrections go into the next update.</p>
 <h2>Using the data</h2>
-<p>The full database is free to download as a <a href="{root}downloads/us-rate-case-decisions.csv">CSV of decisions</a>, a <a href="{root}downloads/us-pending-rate-cases.csv">CSV of pending cases</a> and an <a href="{root}downloads/docket-and-dollar-database.xlsx">Excel workbook</a>. It is free to use and quote with credit and a link to Docket &amp; Dollar. Please ask us before republishing the database, or a large part of it, or using it in a paid product.</p>
+<p>The full database is free to download as a <a href="{root}downloads/us-rate-case-decisions.csv">CSV of decisions</a>, a <a href="{root}downloads/us-pending-rate-cases.csv">CSV of pending cases</a> and an <a href="{root}downloads/docket-and-dollar-database.xlsx">Excel workbook</a>. It is free to use and quote with credit and a link to Docket &amp; Dollar. Please ask us before republishing the database, or a large part of it, or using it in a paid product. <a href="{root}rate-case-data/{ix}">What each file holds and how complete it is</a></p>
 <p>This site is for information only and is not investment, legal or regulatory advice. Always rely on the official order before making a decision.</p>"""
     title = "Methodology: how Docket & Dollar is built | Docket & Dollar"
     desc = "How Docket & Dollar compiles US utility rate case data: sources, what each figure means, how rows are checked against commission orders, and how to report an error."
@@ -74,6 +74,7 @@ def llms(docs, site, dec, cal, updated, parents=(), pubs=(), qs=()):
 - [Methodology]({site}methodology/): sources, definitions and how rows are checked
 
 ## Downloads
+- [Free utility rate case data]({site}rate-case-data/): what each file holds, how complete it is and the terms of use
 - [Decisions, CSV]({site}downloads/us-rate-case-decisions.csv)
 - [Pending cases, CSV]({site}downloads/us-pending-rate-cases.csv)
 - [Full database, Excel]({site}downloads/docket-and-dollar-database.xlsx)
