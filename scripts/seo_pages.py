@@ -24,7 +24,7 @@ def _shell(html, title, desc, canon, nav, home, body, signup_url, root, ix, ld=N
                 .replace("__PAGECSS__", "main#none").replace("__LD__", ld if ld is not None else seo_meta.crumbs(title, canon)).replace("__ROOT__", root).replace("__IX__", ix))
     head += "<style>.seo h1{margin:6px 0 4px}.seo .sub{color:var(--mute);margin:0 0 18px}.seo h2{margin-top:40px}.seo td small{display:block;color:var(--mute)}.seo .crumb{font-size:14px;margin:0 0 6px}.seo .crumb a{color:var(--mute)}.seo ul.cols{columns:3 220px;padding-left:18px}</style>\n</head>\n"
     hdr = html[html.index('<header class="top">'):html.index("</header>") + 9].replace("__NAV__", nav).replace("__HOME__", home)
-    ebar = ('<div class="ebar" id="ebar"><div class="wrap"><p><b>Free weekly rate case email</b><span>: new decisions, filings and ROEs every Monday</span></p>'
+    ebar = ('<div class="ebar" id="ebar"><div class="wrap"><p><b>Free rate case alert</b><span>: every new US rate case and decision, in a one-minute email each Monday</span></p>'
             f'<a class="ebtn" href="{E(signup_url)}" rel="noopener">Sign up free</a></div></div>')
     foot = html[html.index("<footer>"):html.index("</footer>") + 9]
     i = html.index("<script>document.querySelectorAll('.dd')"); dd = html[i:html.index("</script>", i) + 9]

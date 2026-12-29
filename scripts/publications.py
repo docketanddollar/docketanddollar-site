@@ -100,7 +100,7 @@ def build(html, docs, data_root, pubs, make_nav, site, signup_url, ix, sn_by_cod
                 f'<div class="pmeta"><span>Docket &amp; Dollar · {E(p["kind"])} · Published {_d(p["date"])}</span>'
                 f'<a class="pbtn" href="{pdf}" download>Download the PDF ({p["pages"]} pages)</a></div>'
                 f'<div class="pwrap"><article class="pbody">{md(body_md, folder)}{rel}</article>'
-                f'<aside class="paside"><h2>Get the next one by email</h2><p>New publications and a short weekly note on rate case decisions, filings and allowed ROEs. Free.</p>'
+                f'<aside class="paside"><h2>Free rate case alert</h2><p>Every new US rate case and decision, in a one-minute email each Monday. You can unsubscribe at any time.</p>'
                 f'<p><a class="pbtn" href="{E(signup_url)}" rel="noopener">Sign up free</a></p><p><a class="pbtn alt" href="{pdf}" download>Download the PDF</a></p></aside></div>')
         ld = seo_meta._ld(seo_meta._trail(site, ("Publications", site + "publications/"), (p["title"], url)),
                           {"@type": "Article", "headline": p["seo_title"], "description": p["desc"], "url": url, "mainEntityOfPage": url,
@@ -128,7 +128,7 @@ def build(html, docs, data_root, pubs, make_nav, site, signup_url, ix, sn_by_cod
     li = "".join(f'<li><small>{E(p["kind"])} · {_d(p["date"])}</small><h2><a href="{p["slug"]}/{ix}">{E(p["title"])}</a></h2><p class="sub" style="margin:0 0 8px">{E(p["sub"])}</p>'
                  f'<p>{E(p["blurb"])}</p><p><a href="{p["slug"]}/{ix}">Read online</a> · <a href="{p["slug"]}/{p["slug"]}.pdf" download>PDF, {p["pages"]} pages</a></p></li>' for p in pubs)
     body = (f'<h1>Publications</h1><p class="sub">Primers and reports on US utility rate cases from Docket &amp; Dollar, free to read and download.</p>'
-            f'<ul class="plist">{li}</ul><p>New publications go out in our <a href="{E(signup_url)}" rel="noopener">free weekly email</a>.</p>')
+            f'<ul class="plist">{li}</ul><p><a href="{E(signup_url)}" rel="noopener">Free rate case alert</a>: every new US rate case and decision, in a one-minute email each Monday. You can unsubscribe at any time.</p>')
     ld = seo_meta._ld(seo_meta._trail(site, ("Publications", url)),
                       {"@type": "CollectionPage", "name": "Publications", "url": url, "publisher": org,
                        "hasPart": [{"@type": "Article", "headline": p["seo_title"], "url": f"{url}{p['slug']}/", "datePublished": p["date"]} for p in pubs]})

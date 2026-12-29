@@ -205,9 +205,9 @@ d = datetime.date.fromisoformat(UPDATED)
 html = open(os.path.join(ROOT, "templates", "page.html"), encoding="utf-8").read()
 if SIGNUP_FORM_ID:
     signup = (f'<div class="bh-embed"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{H.escape(SIGNUP_FORM_ID)}"></script></div>'
-              f'<p class="bh-alt">Form not showing? <a href="{H.escape(SIGNUP_PAGE_URL)}" rel="noopener">Sign up on our newsletter page</a>.</p>')
+              f'<p class="bh-alt">Form not showing? <a href="{H.escape(SIGNUP_PAGE_URL)}" rel="noopener">Sign up on our email page</a>.</p>')
 elif SIGNUP_EMBED_URL:
-    signup = f'<iframe src="{H.escape(SIGNUP_EMBED_URL)}" title="Subscribe to the weekly rate case email" loading="lazy"></iframe>'
+    signup = f'<iframe src="{H.escape(SIGNUP_EMBED_URL)}" title="Sign up for the free rate case alert" loading="lazy"></iframe>'
 else:
     signup = ""
 contact = (f'<a href="mailto:{H.escape(CONTACT_EMAIL)}">{H.escape(CONTACT_EMAIL)}</a>' if CONTACT_EMAIL else "Contact address coming soon.")

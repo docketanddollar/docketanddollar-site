@@ -136,7 +136,7 @@ def build(html, docs, dec, cal, coms, make_nav, site, signup_url, ix, updated):
         body = (f'<p class="crumb"><a href="{root}publications/{ix}">Publications</a></p><h1>{E(q)}</h1><p class="sub">US electric and gas utilities. Last updated {d:%B} {d.day}, {d.year}.</p>'
                 f'<div class="pwrap"><article class="pbody">{x["body"]}<h2>How we worked this out</h2><p class="qhow">{x["how"]} <a href="{root}methodology/{ix}">How the data is built</a> · <a href="{root}downloads/us-rate-case-decisions.csv">Download every decision (CSV)</a></p>'
                 f'<h2>Related</h2><ul class="prel">{rel}{others}</ul></article>'
-                f'<aside class="paside"><h2>Get new decisions by email</h2><p>A short weekly note on rate case decisions, filings and allowed ROEs. Free.</p><p><a class="pbtn" href="{E(signup_url)}" rel="noopener">Sign up free</a></p></aside></div>')
+                f'<aside class="paside"><h2>Free rate case alert</h2><p>Every new US rate case and decision, in a one-minute email each Monday. You can unsubscribe at any time.</p><p><a class="pbtn" href="{E(signup_url)}" rel="noopener">Sign up free</a></p></aside></div>')
         ld = seo_meta._ld(seo_meta._trail(site, ("Publications", site + "publications/"), (q, url)),
                           {"@type": "Article", "headline": q, "description": x["desc"], "url": url, "mainEntityOfPage": url, "datePublished": first_day, "dateModified": max(updated, first_day),
                            "author": org, "publisher": org, "isAccessibleForFree": True, "inLanguage": "en-US", "image": site + "assets/og-image.png"})
@@ -149,9 +149,9 @@ def build(html, docs, dec, cal, coms, make_nav, site, signup_url, ix, updated):
     y = updated[:4]; ro = [r["appr_roe"] for r in dec if r.get("appr_roe") is not None and _yr(r) == y and r["service"] in ("Electric", "Gas")]
     li = "".join(f'<li><h3><a href="{s}/{ix}">{E(q)}</a></h3><p>{E(done[s]["blurb"])}</p></li>' for s, q in QA)
     li += f'<li><h3><a href="../allowed-roe/{ix}">What is the average allowed ROE?</a></h3><p>{f"{sum(ro)/len(ro):.2f}% in {y} so far, from {len(ro)} decisions. " if ro else ""}Electric and gas, year by year.</p></li>'
-    mark = "</ul><p>New publications go out"
+    mark = f'</ul><p><a href="{E(signup_url)}"'
     if t.count(mark) != 1: raise SystemExit("questions.py: the Publications page changed; check where the Common questions section goes")
-    t = t.replace(mark, f'</ul><h2 id="questions">Common questions</h2><p class="sub">Short answers from our own data, updated as decisions come in.</p><ul class="plist qlist">{li}</ul><p>New publications go out', 1)
+    t = t.replace(mark, f'</ul><h2 id="questions">Common questions</h2><p class="sub">Short answers from our own data, updated as decisions come in.</p><ul class="plist qlist">{li}' + mark, 1)
     t = t.replace("</style>\n</head>", ".seo .qlist h3{margin:0 0 6px;font-size:19px}.seo .qlist li{padding:16px 0}.seo .qlist p{margin:0}</style>\n</head>", 1)
     open(f_, "w", encoding="utf-8").write(t)
     return urls, [(q, f"{site}publications/{s}/", done[s]["desc"]) for s, q in QA]
