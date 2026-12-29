@@ -79,7 +79,7 @@ R = {
  "KS": ["Andrew French*", "Dwight Keen", "Annie Kuether"],
  "KY": ["Angie Hatton*", "Mary Pat Regan", "Andrew Wood", "Barry Mayfield", "Vacant"],
  "LA": ["Eric Skrmetta (R)", "Jean-Paul Coussan (R)", "Davante Lewis (D)", "Mike Francis (R)", "Foster Campbell (D)"],
- "ME": ["Philip Bartlett*", "Carrie Gilbert", "Patrick Scully"],
+ "ME": ["Patrick Scully*", "Carrie Gilbert", "Vacant"],
  "MD": ["Kumar Barve*", "Fred Hoover", "Bonnie Suchman", "Odogwu Obi Linton", "Chuck McLean"],
  "MA": ["Jeremy McDiarmid*", "Liz Anderson", "Staci Rubin"],
  "MI": ["Daniel C. Scripps*", "Katherine Peretick", "Shaquila Myers"],

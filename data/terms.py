@@ -242,4 +242,18 @@ T = {
  ("NV", "Tammy Cordova"): ("2024", "", "https://puc.nv.gov/layouts/Page_Style_1.aspx?id=309359", "reappointed 2024; first appointed 2020; end not published"),
  ("NC", "Buck Newton"): ("2026-12-17", "2031-06-30", "https://www.nctreasurer.gov/news/press-releases/2026/12/16/treasurer-briner-appoints-former-senator-buck-newton-nc-utilities-commission", "fills the rest of Donald van der Vaart's term"),
  ("AL", "Cynthia Almond"): ("2025-06", "", "https://governor.alabama.gov/newsroom/2026/06/governor-ivey-announces-public-service-commission-appointments/", "president since June 2025; under House Bill 475 four governor-appointed commissioners (Ron Burgess, Fred Johnson, Demarcus Joiner, Quinton T. Ross Jr.) join on Jan 18, 2027"),
+ # Commissioner changes, Dec 29, 2026: official sources only.
+ ("ME", "Patrick Scully"): ("2021-06", "2027-03", "https://www1.maine.gov/mpuc/about/commissioners", "acting chair since Oct 2026, after Philip Bartlett stepped down"),
+ ("IN", "Joby Jerrells"): ("2026-08-17", "2028-01-31", "https://www.in.gov/iurc/about-us/commission-chairman-and-commissioners/commissioner-joby-jerrells", "named chair Dec 10, 2026"),
+ ("ND", "Sheri Haugen-Hoffart"): ("2022-02", "", "https://www.psc.nd.gov/commission", "appointed Feb 2022; elected Nov 2022 and again in 2026"),
+ ("ND", "Jill Kringstad"): ("2025-01-06", "", "https://www.psc.nd.gov/commission", "appointed Jan 2025; elected in 2026"),
+ ("MT", "Ann Bukacek"): ("2023-01", "2027-01", "https://electionresults.mt.gov/resultsSW.aspx?type=PSC&map=CTY", "elected Nov 2022; re-elected Nov 3, 2026"),
+ ("NE", "Christian Mirch"): ("2023-01", "2027-01", "https://sos.nebraska.gov/sites/default/files/doc/elections/2026/2026_General_Canvass_Book.pdf", "appointed; Wendy DeBoer (D) won the District 2 seat on Nov 3, 2026"),
+ # seats decided Nov 3, 2026: Secretary of State results.
+ ('GA', 'Stan Wise'): ('2026-09', '2026-12-31', 'https://results.sos.ga.gov/results/public/Georgia/11032026GeneralAndSpecialElection', "appointed for the rest of Tricia Pridemore's term; Shelia Edwards (D) won the District 5 seat on Nov 3, 2026"),
+ ('GA', 'Peter Hubbard'): ('2026-01-01', '2026-12-31', 'https://results.sos.ga.gov/results/public/Georgia/11032026GeneralAndSpecialElection', 're-elected Nov 3, 2026'),
+ ('AL', 'Jeremy Oden'): ('2012-12', '', 'https://www.sos.alabama.gov/alabama-votes/voter/election-data', 'elected 2014, 2018 and 2022; Matt Gentry (R) won the Place 1 seat on Nov 3, 2026'),
+ ('AL', 'Chris Beeker III'): ('2024-09-23', '2027-01', 'https://www.sos.alabama.gov/alabama-votes/voter/election-data', "appointed to finish his father's unexpired Place 2 term; Jim Zeigler (R) won the seat on Nov 3, 2026", 'https://psc.alabama.gov/wp-content/uploads/2026/01/2025-APSC-Annual-Report-FINAL-a.pdf'),
+ ('LA', 'Eric Skrmetta'): ('2009-01-01', '2026-12-31', 'https://voterportal.sos.la.gov/static/2026-11-03/resultsRace/Multiparish', 'Stephanie Hilferty (R) won the District 1 seat on Nov 3, 2026'),
+ ('LA', 'Foster Campbell'): ('2003-01-01', '2026-12-31', 'https://voterportal.sos.la.gov/static/2026-11-03/resultsRace/Multiparish', 'John Atkins (R) won the District 5 seat on Nov 3, 2026'),
 }
