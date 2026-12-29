@@ -143,6 +143,8 @@ log_path = os.path.join(ROOT, "data", "predictions_log.json")
 log = json.load(open(log_path)) if os.path.exists(log_path) else {}
 for c in CAL:
     if c.get("pred") is not None and c["docket"] != "n/s":
+        _k, _old = f"{c['state']}|{c['utility']}|{c['docket']}", f"{c['state']}|{c['utility']}|filed {c['filed']}"
+        if _k not in log and _old in log: log[_k] = log.pop(_old)  # docket found later: keep the first estimate under the docket
         log.setdefault(f"{c['state']}|{c['utility']}|{c['docket']}", dict(made=UPDATED, pred=c["pred"], lo=c["pred_lo"], hi=c["pred_hi"], basis=c["pred_basis"]))
     elif c.get("pred") is not None:
         log.setdefault(f"{c['state']}|{c['utility']}|filed {c['filed']}", dict(made=UPDATED, pred=c["pred"], lo=c["pred_lo"], hi=c["pred_hi"], basis=c["pred_basis"]))
