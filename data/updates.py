@@ -3469,4 +3469,77 @@ UPD += [
       was=dict(filed=None, outcome="Not stated"), set=dict(filed="2021-09-22", outcome="Settled"), fsrc=dict(filed=_m2, outcome=_m2)),
  _f(("NH", "Electric", "DE 21-030", "2022-05-03"), "Unitil Energy Systems", dict(filed="2021-04")),
 ]
+# verify-33: Maine decisions read in the commission's own public case search (the links open the filing page; the order opens from there), plus one Colorado docket number. Paste after verify-32.
+# Allowed ROE change: Central Maine Power 2018-00194 9.25 -> 8.25 (ordering paragraph 2: 9.25% base less 100 basis points for management inefficiency).
+# Date changes: 2015-00360 2016-12-21 -> 2016-12-19; 2020-00316 2021-11-01 -> 2021-10-18; 2022-00255 2023-05-31 -> 2023-06-05 (written orders).
+# Docket change: "n/s (PSCo 2021 electric case)" -> "21AL-0317E". No label or summary keys use the old strings.
+def _me(name, seq, case): return (name, "https://mpuc-cms.maine.gov/CQM.Public.WebUI/MatterManagement/MatterFilingItem.aspx?FilingSeq=%d&CaseNumber=%s" % (seq, case))
+_c22 = _me("Maine PUC order, Jun 6, 2023", 119401, "2022-00152")
+_c18 = _me("Maine PUC order, Feb 19, 2020", 105431, "2018-00194")
+_sum = _me("Maine PUC order and stipulation, Jun 15, 2023", 119523, "2022-00025")
+_nor = _me("Maine PUC order, Sep 20, 2023", 120657, "2023-00051")
+_em1 = _me("Maine PUC order, Part I, Dec 19, 2016", 92563, "2015-00360")
+_em2 = _me("Maine PUC order, Part II, Dec 22, 2016", 92613, "2015-00360")
+_v23 = _me("Maine PUC order, Mar 13, 2025", 128298, "2023-00336")
+_v22 = _me("Maine PUC order, Jun 5, 2023", 119379, "2022-00255")
+_v21 = _me("Maine PUC order, Part I, Oct 18, 2021", 112424, "2020-00316")
+_v20 = _me("Maine PUC order, Part II, Oct 28, 2021", 112568, "2020-00316")
+_opa23 = "https://www.maine.gov/meopa/sites/maine.gov.meopa/files/inline-files/OPA Annual Report_2022-2023_0.pdf"
+_mp = ("Maine Public, Dec 15, 2016", "https://www.mainepublic.org/business-and-economy/2016-12-15/puc-slashes-emeras-proposed-electricity-rate-increase")
+_xr = ("Colorado PUC release, Jan 17, 2022", "https://dora.colorado.gov/press-release/puc-to-take-public-comment-on-public-service-company-of-colorados-proposed-base-rate")
+_xs = ("Settlement agreement in 21AL-0317E, Dec 2021", "https://static1.squarespace.com/static/5df3e662390b7c71eb5a5789/t/61e5bde32383a6347d693979/1642446307863/21al-0317e+HE+141_Settlement_Agreement_FINAL+%28Dec+2021%29.pdf")
+UPD += [
+ dict(key=("ME", "Electric", "2022-00152", "2023-06-06"), utility="Central Maine Power",
+      was=dict(src_type="press", src="Maine Office of the Public Advocate Annual Report 2022-23", url=_opa23, req_roe=None, req_eq=None, appr_ror=None),
+      set=dict(src_type="order", src=_c22[0], url=_c22[1], req_roe=10.2, req_eq=50.0, appr_ror=6.71),
+      fsrc=dict(appr_roe=_c22, appr_eq=_c22, filed=_c22)),
+ dict(key=("ME", "Electric", "2018-00194", "2020-02-19"), utility="Central Maine Power",
+      was=dict(req_rev=49.5, appr_rev=17.4, appr_roe=9.25, outcome="Not stated", src_type="press", src="Maine Office of the Public Advocate, annual report 2019-20", url="https://lldc.mainelegislature.org/Open/Rpts/hd2767_m24m22_2019_20.pdf",
+               note="The first ask was $22.9M, raised to $49.5M in July 2019 (shown). The commission also cut the allowed ROE, by at least $10M in all, as a penalty for billing system and customer service failures.",
+               roe_why=None, req_roe=None, req_eq=None, appr_cod=None, appr_ror=None),
+      set=dict(req_rev=44.737, appr_rev=17.42, appr_roe=8.25, outcome="Fully litigated", src_type="order", src=_c18[0], url=_c18[1],
+               note="The ask shown is the company's final one. Its first ask was $22.9M, and at one point it asked for $49.55M.",
+               roe_why="Set a base ROE of 9.25% and took off one percentage point for management inefficiency, for at least 18 months.",
+               req_roe=10.0, req_eq=55.0, appr_cod=4.39, appr_ror=6.3),
+      fsrc=dict(appr_roe=_c18, appr_eq=_c18, date=_c18)),
+ # stays a consumer advocate row: the order states no dollars
+ dict(key=("ME", "Gas", "2022-00025", "2023-06-15"), utility="Summit Natural Gas of Maine",
+      was=dict(note="Seven-year plan asked, three-year plan approved: +12%, +9% and +9%. Figures are plan totals and approximate.", req_roe=None, req_eq=None, req_cod=None),
+      set=dict(note="Seven-year plan asked, three-year plan approved: +12%, +9% and +9%. The commission's order gives these steps but no dollar amount. The dollar figures are approximate plan totals from the state's Public Advocate.", req_roe=11.1, req_eq=50.0, req_cod=5.2),
+      fsrc=dict(date=_sum, outcome=_sum, note=_sum, req_roe=_sum, req_eq=_sum, req_cod=_sum)),
+ dict(key=("ME", "Gas", "2023-00051", "2023-09-20"), utility="Northern Utilities (Maine)",
+      was=dict(appr_rev=7.6, src_type="press", src="Unitil 10-K, regulatory note", url="https://app.edgar.tools/companies/UTL/disclosures/commitments-contingencies", req_roe=None, req_eq=None, req_ror=None, req_cod=None, appr_cod=None),
+      set=dict(appr_rev=7.625, src_type="order", src=_nor[0], url=_nor[1], req_roe=10.35, req_eq=52.01, req_ror=7.74, req_cod=4.93, appr_cod=4.93),
+      fsrc=dict(req_rev=_nor, filed=_nor)),
+ dict(key=("ME", "Electric", "2015-00360", "2016-12-21"), utility="Versant Power (formerly Emera Maine)",
+      was=dict(date="2016-12-21", req_rev=7.0, appr_rev=3.0, src_type="press", src=_mp[0], url=_mp[1], req_eq=None, appr_cod=None,
+               roe_why="The commission set a lower ROE partly because of management shortcomings.",
+               note="Dollar figures are rounded in the source. The date is when new rates began. The state's Public Advocate reports the ROE as 9.5%; its next yearly report says the commission had lowered the company's returns as a penalty, removed in the 2018 case."),
+      set=dict(date="2016-12-19", req_rev=6.642898, appr_rev=3.001801, src_type="order", src=_em1[0], url=_em1[1], req_eq=49.0, appr_cod=5.47,
+               roe_why="Took half a percentage point off a base ROE of 9.5%, because of inefficient management that led to poor service and a growth assumption that widened the top of the range.",
+               note="The order came in two parts, on December 19 and 22, 2016. New rates began December 20."),
+      fsrc=dict(date=_em1, docket=_em1, filed=_em1, note=_em1, bill=_mp, bill_note=_mp, appr_roe=_em2, appr_eq=_em2, req_roe=_em2, req_eq=_em2, appr_cod=_em2, roe_why=_em2)),
+ dict(key=("ME", "Electric", "2023-00336", "2025-03-13"), utility="Versant Power",
+      was=dict(req_rev=35.5, appr_rev=32.0, outcome="Not stated", src_type="release", src="Maine Public Advocate annual report, 2024-25", url="https://lldc.mainelegislature.org/Open/Rpts/hd2767_m24m22_2024_25.pdf",
+               note="About 23%, from Apr 1, 2025. The company added $2M to its request in August 2024. The report gives no ROE.",
+               req_roe=None, appr_roe=None, req_eq=None, appr_eq=None, appr_ror=None, bill=None, bill_note=None),
+      set=dict(req_rev=34.147335, appr_rev=31.9, outcome="Fully litigated", src_type="order", src=_v23[0], url=_v23[1],
+               note="About 23.2%, from April 1, 2025, before two small adjustments still to be worked out. The ask was later raised to $36.05M. The commission may adjust the ROE after a management audit.",
+               req_roe=9.35, appr_roe=9.35, req_eq=50.0, appr_eq=50.0, appr_ror=6.84, bill=11.15, bill_note="typical home using 500 kWh"),
+      fsrc=dict(filed=("Maine Public Advocate annual report, 2024-25", "https://lldc.mainelegislature.org/Open/Rpts/hd2767_m24m22_2024_25.pdf"))),
+ # dollars and ROE stay with the present sources; the order gives only percentages and the total
+ dict(key=("ME", "Electric", "2022-00255", "2023-05-31"), utility="Versant Power",
+      was=dict(date="2023-05-31"), set=dict(date="2023-06-05"), fsrc=dict(date=_v22)),
+ dict(key=("ME", "Electric", "2020-00316", "2021-11-01"), utility="Versant Power",
+      was=dict(date="2021-11-01", appr_rev=15.7, outcome="Not stated", src_type="release", src="Maine Public Advocate annual report, 2021-22", url="https://lldc.mainelegislature.org/Open/Rpts/hd2767_m24m22_2021_22.pdf",
+               note="About 17.8%, against 25.4% asked. The commission's final order came in October 2021; the date shown is the day new rates began. The report gives no ROE.",
+               req_roe=None, appr_roe=None, req_eq=None, appr_eq=None, appr_cod=None),
+      set=dict(date="2021-10-18", appr_rev=15.4, outcome="Fully litigated", src_type="order", src=_v20[0], url=_v20[1],
+               note="About 17.5%, from November 1, 2021. The order came in two parts, on October 18 and 28, 2021. The ask was later lowered to about $19.6M.",
+               req_roe=9.35, appr_roe=9.35, req_eq=49.0, appr_eq=49.0, appr_cod=4.08),
+      fsrc=dict(date=_v21)),
+ dict(key=("CO", "Electric", "n/s (PSCo 2021 electric case)", "2022-03-16"), utility="Public Service Co. of Colorado",
+      was=dict(docket="n/s (PSCo 2021 electric case)", filed="2021-07", req_ror=None),
+      set=dict(docket="21AL-0317E", filed="2021-07-02", req_ror=7.17), fsrc=dict(docket=_xr, filed=_xs, req_ror=_xs)),
+]
 # ---- new updates go above this line ----
