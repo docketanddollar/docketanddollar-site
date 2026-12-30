@@ -3429,4 +3429,44 @@ UPD += [
     dict(key=("NY", "Gas", "24-G-0061", "2025-03-20"), utility="Orange and Rockland Utilities (gas)",
          was={"req_rev": None}, set={"req_rev": 14.4}, fsrc={"req_rev": _oru}),
 ]
+UPD += [
+    dict(key=("FL", "Electric", "20240025-EI", "2024-08-21"), utility="Duke Energy Florida",
+         was={"req_eq": None, "req_ror": None, "appr_ror": None}, set={"req_eq": 53.0, "req_ror": 7.01, "appr_ror": 6.61}, fsrc={}),
+    dict(key=("TX", "Gas", "GUD 10488", "2016-05-03"), utility="Texas Gas Service (Gulf Coast)",
+         was={"appr_ror": None, "appr_cod": None}, set={"appr_ror": 7.291, "appr_cod": 3.95}, fsrc={}),
+]
+# verify-32: 2022 decisions reread in the commissions' own orders. Paste after verify-31.
+# Date changes, new rates -> order: Ameren Missouri electric and gas 2022-02-28 -> 2021-12-22 (they move from 2022 to 2021); Southwest Gas California (two rows) 2021-04-01 -> 2021-03-25. No label or summary keys use the old dates.
+_me = ("Missouri PSC order, Dec 22, 2021", "https://efis.psc.mo.gov/Document/Display/102959")
+_mg = ("Missouri PSC order, Dec 22, 2021", "https://efis.psc.mo.gov/Document/Display/134770")
+_m1 = ("Michigan PSC order, Dec 21, 2022", "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/26411")
+_m2 = ("Michigan PSC order, Mar 17, 2022", "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/26155")
+_opa = ("Maine Public Advocate yearly report, 2017-18", "https://lldc.mainelegislature.org/Open/Rpts/hd2767_m24m22_2017_18.pdf")
+_op1 = ("Maine Public Advocate yearly report, 2016-17", "https://lldc.mainelegislature.org/Open/Rpts/hd2767_m24m22_2016_17.pdf")
+_north = "Two areas together: $1.5M asked and no increase granted in Northern California; $4.5M asked and $3.4M granted in South Lake Tahoe. "
+def _f(key, utility, vals, src=None):
+    "Fill blank fields; src only when the main link does not state them."
+    return dict(key=key, utility=utility, was={k: None for k in vals}, set=vals, fsrc={k: src for k in vals} if src else {})
+UPD += [
+ dict(key=("MO", "Electric", "ER-2021-0240", "2022-02-28"), utility="Ameren Missouri",
+      was=dict(date="2022-02-28", note="Unanimous agreements; date shown is when new rates took effect (release date not shown). First general electric increase since Mar 2017."),
+      set=dict(date="2021-12-22", note="Unanimous agreements. New rates began February 28, 2022. First general electric increase since Mar 2017."), fsrc=dict(date=_me)),
+ dict(key=("MO", "Gas", "GR-2021-0241", "2022-02-28"), utility="Ameren Missouri (gas)",
+      was=dict(date="2022-02-28", note="Unanimous agreement; date shown is when new rates took effect. First general gas increase since Jan 2011."),
+      set=dict(date="2021-12-22", note="Unanimous agreement. New rates began February 28, 2022. First general gas increase since Jan 2011."), fsrc=dict(date=_mg)),
+ dict(key=("CA", "Gas", "A.19-08-015", "2021-04-01"), utility="Southwest Gas (Southern California)",
+      was=dict(date="2021-04-01", note="Date shown is when new rates took effect; the decision was on Mar 25, 2021. Revenue then rises 2.75% a year."),
+      set=dict(date="2021-03-25", note="New rates began April 1, 2021. Revenue then rises 2.75% a year."), fsrc={}),
+ dict(key=("CA", "Gas", "A.19-08-015 (north)", "2021-04-01"), utility="Southwest Gas (Northern California and South Lake Tahoe)",
+      was=dict(date="2021-04-01", note=_north + "Date shown is when new rates took effect; the decision was on Mar 25, 2021."),
+      set=dict(date="2021-03-25", note=_north + "New rates began April 1, 2021."), fsrc={}),
+ # stays a news report row: the order itself was not found
+ dict(key=("ME", "Electric", "2015-00360", "2016-12-21"), utility="Versant Power (formerly Emera Maine)",
+      was=dict(req_roe=None, note="Dollar figures are rounded in the source. The date is when new rates began."),
+      set=dict(req_roe=10.25, note="Dollar figures are rounded in the source. The date is when new rates began. The state's Public Advocate reports the ROE as 9.5%; its next yearly report says the commission had lowered the company's returns as a penalty, removed in the 2018 case."), fsrc=dict(req_roe=_op1, note=_opa)),
+ _f(("MI", "Gas", "U-21226", "2022-12-21"), "Northern States Power-Wisconsin (MI gas)", dict(filed="2022-07-12", req_roe=10.5), _m1),
+ dict(key=("MI", "Electric", "U-21097", "2022-03-17"), utility="Northern States Power-Wisconsin (Michigan)",
+      was=dict(filed=None, outcome="Not stated"), set=dict(filed="2021-09-22", outcome="Settled"), fsrc=dict(filed=_m2, outcome=_m2)),
+ _f(("NH", "Electric", "DE 21-030", "2022-05-03"), "Unitil Energy Systems", dict(filed="2021-04")),
+]
 # ---- new updates go above this line ----
