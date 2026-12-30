@@ -9,7 +9,7 @@ ISSUES = {
   "Cut plans to bury power lines, saying the company relied on it too heavily; insulated wire gets a larger share.",
   "Refused a new generation of smart meters and a hydrogen pilot at a power plant."],
  "20240025-EI": [
-  "Approved a settlement that cut the 2025 increase from $503M to $203M, with $59M more in 2026.",
+  "Approved a settlement that cut the 2025 increase from $593M first asked to $203M, with $59M more in 2026.",
   "Allows up to 900 megawatts of new solar, added to rates only once each plant is running and shown to save customers money.",
   "Uses $50M of battery tax credits to avoid a base rate increase in 2027. Homes get a slightly smaller increase than businesses."],
  "U-21981": [
