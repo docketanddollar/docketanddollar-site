@@ -3754,4 +3754,34 @@ UPD += [{'key': ('ME', 'Electric', '2018-00194', '2020-02-19'),
   'set': {'note': "Three-year plan: another $45.640M and $36.007M follow in years 2 and 3. The commission cut the later increases that the parties had agreed. The request is the company's updated "
                   'one; its first filing left out energy efficiency costs that moved into base rates.'},
   'fsrc': {}}]
+# verify-35: quality check of 2021 decisions (and New Jersey asks) against the commissions' own orders. Paste after verify-34. No label, date or docket changes.
+# Amount asked now shows the first request as filed: NJNG 2021, Atlantic City Electric 2020 and 2016 cases, JCP&L 2020.
+# Michigan Gas Utilities 2021 moves from an attorney general release to the commission's own order.
+_mgu = ("Michigan PSC order, Sep 9, 2021", "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/25971")
+UPD += [
+ dict(key=("NJ", "Gas", "GR21030679", "2021-11-17"), utility="New Jersey Natural Gas",
+      was=dict(req_rev=162.462, note="Settlement adopted: $79.0M base plus $0.269M SAFE II/NJ RISE, excluding sales tax. Overall return 6.84%."),
+      set=dict(req_rev=165.67, note="Settlement adopted: $79.0M base plus $0.269M SAFE II/NJ RISE, excluding sales tax. The company later lowered its ask to $162.5M. Overall return 6.84%.")),
+ dict(key=("NJ", "Electric", "ER20120746", "2021-07-14"), utility="Atlantic City Electric",
+      was=dict(req_rev=71.3, note="Stipulation adopted at the Jul 14, 2021 agenda; granted excludes sales tax ($43.7M with it); new rates from Jan 1, 2022. Asked includes sales tax. Overall return 6.99%."),
+      set=dict(req_rev=67.344954, note="Stipulation adopted at the Jul 14, 2021 agenda; new rates from Jan 1, 2022. Both amounts exclude sales tax (granted is $43.7M with it). The company later lowered its ask to $66.8M. Overall return 6.99%.")),
+ dict(key=("NJ", "Electric", "ER16030252", "2016-08-24"), utility="Atlantic City Electric",
+      was=dict(req_rev=79.395, note="The ask is the May 2016 update, before sales tax."),
+      set=dict(req_rev=78.909516, note="Both amounts exclude sales tax. The company raised its ask to $79.4M in May 2016.")),
+ dict(key=("NJ", "Electric", "ER20020146", "2020-10-28"), utility="Jersey Central Power & Light",
+      was=dict(req_rev=185.34, note="Stipulation adopted. Bill change takes effect Nov 1, 2021."),
+      set=dict(req_rev=186.9, note="Stipulation adopted. Bill change takes effect Nov 1, 2021. The company later lowered its ask to $185.3M.")),
+ dict(key=("PA", "Gas", "R-2021-3024296", "2021-12-16"), utility="Columbia Gas of Pennsylvania",
+      was=dict(outcome="Not stated", filed=None), set=dict(outcome="Settled", filed="2021-03-30")),
+ dict(key=("KY", "Electric", "2020-00174", "2021-01-13"), utility="Kentucky Power",
+      was=dict(filed=None), set=dict(filed="2020-07-15")),
+ dict(key=("KY", "Gas", "2020-00102", "2021-02-12"), utility="Sentra Corporation",
+      was=dict(filed="2020-04"), set=dict(filed="2020-04-03")),
+ dict(key=("WA", "Gas", "UG-200568", "2021-05-18"), utility="Cascade Natural Gas",
+      was=dict(req_ror=None, appr_cod=None), set=dict(req_ror=7.22, appr_cod=4.589)),
+ dict(key=("MI", "Gas", "U-20718", "2021-09-09"), utility="Michigan Gas Utilities",
+      was=dict(req_rev=15.1, appr_roe=None, appr_eq=None, filed="2021-03", src_type="release", src="Michigan Attorney General, Sep 13, 2021", url="https://www.michigan.gov/en/ag/News/press-releases/2021/09/13/AG-Nessel-Secures-Rate-Increase-Reduction-New-Consumer-Programs", note="The settlement adds help for low-income customers."),
+      set=dict(req_rev=15.127536, appr_roe=9.85, appr_eq=51.5, filed="2021-03-22", src_type="order", src=_mgu[0], url=_mgu[1], note="The settlement adds help for low-income customers. New rates from Jan 1, 2022."),
+      fsrc=dict(date=_mgu)),
+]
 # ---- new updates go above this line ----
