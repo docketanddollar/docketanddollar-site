@@ -74,6 +74,7 @@ All rate case decisions of each parent company's utilities, with average allowed
 - [Xcel Energy](https://docketanddollar.com/parents/xcel-energy/)
 
 ## Publications
+- [2027 US Rate Case Outlook: Cases to Watch and ROE Predictions](https://docketanddollar.com/publications/2027-us-rate-case-outlook/): The largest US electric and gas rate cases due in 2027, with ROE estimates, data center decisions to watch, and what 135 decisions in 2026 tell us. [PDF](https://docketanddollar.com/publications/2027-us-rate-case-outlook/2027-us-rate-case-outlook.pdf)
 - [Data Center Primer: How Data Centers Get Power and Who Pays](https://docketanddollar.com/publications/data-center-primer/): How data centers get their electricity, what a utility builds for them, and how rate cases decide who pays. With charts, a glossary and contract terms. [PDF](https://docketanddollar.com/publications/data-center-primer/data-center-primer.pdf)
 
 ## Common questions

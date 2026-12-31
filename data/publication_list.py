@@ -1,6 +1,14 @@
 """Publications shown on /publications/. Newest first. Each body is a Markdown file in data/publications/<slug>/ with its figures beside it;
 the PDF sits in docs/publications/<slug>/<slug>.pdf and is kept as delivered (the build does not make it)."""
 PUBS = [
+    dict(slug="2027-us-rate-case-outlook", title="2027 US Rate Case Outlook", sub="What 2026's decisions tell us, and the cases to watch",
+         date="2026-12-31", kind="Report", pages=12,
+         seo_title="2027 US Rate Case Outlook: Cases to Watch and ROE Predictions",
+         desc="The largest US electric and gas rate cases due in 2027, with ROE estimates, data center decisions to watch, and what 135 decisions in 2026 tell us.",
+         blurb="The 16 largest cases that could be decided in 2027, four predictions we will score in December, the data center decisions to watch, and how 2026 turned out: a smaller share granted and more cuts to allowed returns.",
+         topic="Data centers and large loads",
+         related_states=["Michigan", "New York", "Connecticut", "Missouri", "California", "Indiana", "Ohio", "New Mexico", "Oklahoma", "Washington", "Kentucky", "New Jersey"],
+         related_utils=["puget-sound-energy", "dte-electric", "consumers-energy", "oklahoma-gas-and-electric", "jersey-central-power-light", "ameren-missouri", "pacific-gas-and-electric", "new-york-state-electric-gas", "rochester-gas-and-electric", "connecticut-light-power", "ohio-edison-cleveland-electric-illuminating-toledo-edison", "kentucky-utilities", "duke-energy-indiana", "public-service-co-of-new-mexico", "spire-missouri"]),
     dict(slug="data-center-primer", title="Data Center Primer", sub="How data centers get their power, and who pays for it",
          date="2026-12-26", kind="Primer", pages=7,
          seo_title="Data Center Primer: How Data Centers Get Power and Who Pays",

@@ -228,7 +228,11 @@
 "2026-12-30"
 ],
 "https://docketanddollar.com/publications/": [
-"134e8839769cc200",
+"7c4cbad33fc01415",
+"2026-12-31"
+],
+"https://docketanddollar.com/publications/2027-us-rate-case-outlook/": [
+"fd5e2666209574c4",
 "2026-12-31"
 ],
 "https://docketanddollar.com/publications/data-center-primer/": [
@@ -288,16 +292,16 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/states/california/": [
-"aae1db45d116e8bc",
-"2026-12-30"
+"5d4829a8191c2ed3",
+"2026-12-31"
 ],
 "https://docketanddollar.com/states/colorado/": [
 "52abaeeecf0a1e6a",
 "2026-12-30"
 ],
 "https://docketanddollar.com/states/connecticut/": [
-"a826d36bbcdee8a1",
-"2026-12-29"
+"8fe0383011a40747",
+"2026-12-31"
 ],
 "https://docketanddollar.com/states/delaware/": [
 "dbb5accfb8245af8",
@@ -328,8 +332,8 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/indiana/": [
-"9452a754b89fed13",
-"2026-12-29"
+"7336430a30a08ae7",
+"2026-12-31"
 ],
 "https://docketanddollar.com/states/iowa/": [
 "ed3c4cf74372a13a",
@@ -340,7 +344,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/states/kentucky/": [
-"abd59e1957f3e390",
+"6fd5f5a914f8b54d",
 "2026-12-31"
 ],
 "https://docketanddollar.com/states/louisiana/": [
@@ -360,7 +364,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/states/michigan/": [
-"5efce25b33d17507",
+"a0822255d9ec9403",
 "2026-12-31"
 ],
 "https://docketanddollar.com/states/minnesota/": [
@@ -372,8 +376,8 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/missouri/": [
-"da80aaef11f62bb0",
-"2026-12-30"
+"5d09790fe72fc8a2",
+"2026-12-31"
 ],
 "https://docketanddollar.com/states/montana/": [
 "49829d6287bae316",
@@ -392,16 +396,16 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/new-jersey/": [
-"14db077735caffc5",
+"63c158440d91b519",
 "2026-12-31"
 ],
 "https://docketanddollar.com/states/new-mexico/": [
-"0db6f482db39b901",
-"2026-12-29"
+"607e12a578e48ec9",
+"2026-12-31"
 ],
 "https://docketanddollar.com/states/new-york/": [
-"b772c80543326d82",
-"2026-12-30"
+"83a119583b3c9ba7",
+"2026-12-31"
 ],
 "https://docketanddollar.com/states/north-carolina/": [
 "90dd74bd49bd6b98",
@@ -412,12 +416,12 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/states/ohio/": [
-"34723c72a9896102",
-"2026-12-29"
+"6a107d345da1d3fb",
+"2026-12-31"
 ],
 "https://docketanddollar.com/states/oklahoma/": [
-"56520b994139d30f",
-"2026-12-29"
+"80ce29a83c54696e",
+"2026-12-31"
 ],
 "https://docketanddollar.com/states/oregon/": [
 "a69285b0066099cb",
@@ -460,8 +464,8 @@
 "2026-12-26"
 ],
 "https://docketanddollar.com/states/washington/": [
-"c71befb8eee884c1",
-"2026-12-29"
+"96a0e1d5fee20acd",
+"2026-12-31"
 ],
 "https://docketanddollar.com/states/west-virginia/": [
 "11d1804242738f57",
@@ -516,7 +520,7 @@
 "2026-12-30"
 ],
 "https://docketanddollar.com/utilities/ameren-missouri/": [
-"c55e974de1367bc6",
+"94dc8678494daf9b",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/anderson-municipal-light-power/": [
@@ -780,8 +784,8 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/connecticut-light-power/": [
-"2c5586c4e2c83a3d",
-"2026-12-30"
+"26fdc856129096cc",
+"2026-12-31"
 ],
 "https://docketanddollar.com/utilities/connecticut-natural-gas/": [
 "6b66d3cef33d6acb",
@@ -792,7 +796,7 @@
 "2026-12-30"
 ],
 "https://docketanddollar.com/utilities/consumers-energy/": [
-"15dc661f2d32c31a",
+"2cadddd244af15be",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/corning-natural-gas/": [
@@ -860,8 +864,8 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/dte-electric/": [
-"6a7fccec012490f7",
-"2026-12-30"
+"17f49a00f6adf5cf",
+"2026-12-31"
 ],
 "https://docketanddollar.com/utilities/dte-gas/": [
 "06b2272497ac60fc",
@@ -876,7 +880,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/duke-energy-indiana/": [
-"7ee6db757facbfad",
+"fefcf1f7df298925",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/duke-energy-kentucky/": [
@@ -1160,7 +1164,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/jersey-central-power-light/": [
-"4c5cbcd16ff113dc",
+"de0dd1ff2eac9a01",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/johnson-county-gas/": [
@@ -1192,7 +1196,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/kentucky-utilities/": [
-"81ea5855f65b8bdd",
+"91333060eed97a6b",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/kerrville-public-utility-board/": [
@@ -1356,7 +1360,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/new-york-state-electric-gas/": [
-"24a65fd71c20007b",
+"79ad7edb33c691c4",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/niagara-mohawk/": [
@@ -1424,7 +1428,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/ohio-edison-cleveland-electric-illuminating-toledo-edison/": [
-"ace5b1c5032ea48d",
+"33cb906026d7c6b2",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/ohio-power/": [
@@ -1436,7 +1440,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/oklahoma-gas-and-electric/": [
-"68207311fcd6f0c7",
+"2ec82ed63687889f",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/oklahoma-natural-gas/": [
@@ -1460,7 +1464,7 @@
 "2026-12-30"
 ],
 "https://docketanddollar.com/utilities/pacific-gas-and-electric/": [
-"fb1ec5694b31d958",
+"7a55906db262f8b7",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/pacific-power/": [
@@ -1556,7 +1560,7 @@
 "2026-12-30"
 ],
 "https://docketanddollar.com/utilities/public-service-co-of-new-mexico/": [
-"93c1de9b927e053d",
+"e6a0d24bdfb4e257",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/public-service-co-of-north-carolina/": [
@@ -1572,7 +1576,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/puget-sound-energy/": [
-"39c13cbfdd69fca5",
+"af2f2e820c46d240",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/rappahannock-electric-cooperative/": [
@@ -1600,7 +1604,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/rochester-gas-and-electric/": [
-"ccf2f06fb5e3bfd3",
+"cef0f5ef30223775",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/rockland-electric/": [
@@ -1744,7 +1748,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/spire-missouri/": [
-"74650ef0ba0c4160",
+"bdfac17e167c0714",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/st-joe-natural-gas/": [
