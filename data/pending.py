@@ -683,3 +683,29 @@ for _c in _P17:
     assert not [c for c in CAL if (c["state"], c["utility"], c["service"]) == (_c["state"], _c["utility"], _c["service"])], _c["utility"]
     _c["sched_checked"] = "2026-12-29"
 CAL += _P17
+
+# Pending 18: LG&E and KU (Kentucky), filed Dec 30, 2026, read Dec 31, 2026.
+# Paste at the VERY END of data/pending.py, after the pending-17 block.
+# LABELS for pending_topics.py: 'Future test year' and 'Riders and surcharges' on all three.
+_lkb = "https://psc.ky.gov/pscecf/2026-00337/rick.lovekamp%40lge-ku.com/12302026010118/"
+_lka = ("LG&E and KU application to the Kentucky PSC, Dec 30, 2026", _lkb + "07-LGE_KU_Application.pdf")
+_lkn = ("LG&E and KU statutory notice to the Kentucky PSC, Dec 30, 2026", _lkb + "05-LGE_KU_Statutory_Notice.pdf")
+_lkr = ("LG&E and KU rate of return testimony, Dec 30, 2026", _lkb + "45-Nowak_Direct_Testimony.pdf")
+_lkf = ("Kentucky PSC case page", "https://psc.ky.gov/Case/ViewCaseFilings/2026-00337")
+_lkq = lambda utility, service, rev, bill: dict(
+    state="KY", utility=utility, holding="PPL Corp.", service=service, docket="2026-00337", filed="2026-12-30", req_rev=rev, req_roe=10.5,
+    due_basis="company request", due="2027-08-01",
+    due_note="Estimate: the companies expect a six-month suspension and ask for new rates from Aug 1, 2027",
+    notes=bill + " Asks for a 53% equity share and rates based on forecast costs for the 12 months ending July 31, 2028. One joint case covers LG&E electric, LG&E gas and KU electric.",
+    src=_lka[0], url=_lka[1], fsrc=dict(filed=_lkf, due=_lkn, notes=_lkr),
+    events=[_ev("2027-08-01", "rates", "New rates proposed to start", *_lkn)],
+    sched_note="The commission has not published a schedule yet.")
+_P18 = [
+    _lkq("Kentucky Utilities", "Electric", 210.38, "A 9.42% rise in revenue. A typical home using 1,096 kWh would pay about $14.62 more a month."),
+    _lkq("Louisville Gas and Electric", "Electric", 107.44, "A 7.18% rise in revenue. A typical home using 871 kWh would pay about $8.85 more a month."),
+    _lkq("Louisville Gas and Electric (gas)", "Gas", 39.96, "An 8.24% rise in revenue. A typical home using 51 Ccf would pay about $7.18 more a month."),
+]
+for _c in _P18:
+    assert not [c for c in CAL if (c["state"], c["utility"], c["service"]) == (_c["state"], _c["utility"], _c["service"])], _c["utility"]
+    _c["sched_checked"] = "2026-12-31"
+CAL += _P18

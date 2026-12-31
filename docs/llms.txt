@@ -2,7 +2,7 @@
 
 > Free database of US electric and gas utility rate case decisions: revenue asked and granted, return on equity (ROE) asked and allowed, equity ratios and outcomes, each figure linked to the commission order or other document it comes from. Also pending cases, state commission scorecards and commissioners.
 
-1,408 decisions and 73 pending cases as of 2026-12-31. Published by Docket & Dollar. Free to use and quote with credit and a link to https://docketanddollar.com/; please ask before republishing the database or a large part of it.
+1,408 decisions and 76 pending cases as of 2026-12-31. Published by Docket & Dollar. Free to use and quote with credit and a link to https://docketanddollar.com/; please ask before republishing the database or a large part of it.
 
 ## Main pages
 - [Decisions](https://docketanddollar.com/decisions/): every decision in one table, with ROE charts
@@ -81,6 +81,6 @@ All rate case decisions of each parent company's utilities, with average allowed
 - [How much of a rate increase do utilities get?](https://docketanddollar.com/publications/share-of-rate-increase-granted/): US utilities are typically granted about 61% of the rate increase they ask for, based on 1,032 electric and gas decisions. See the share by year, size and state.
 - [How long does a rate case take?](https://docketanddollar.com/publications/how-long-does-a-rate-case-take/): A US utility rate case typically takes about 9 months from filing to decision, based on 950 electric and gas cases. See how long cases take in each state.
 - [How much does a rate increase add to a monthly bill?](https://docketanddollar.com/publications/rate-increase-monthly-bill/): In 2026, a typical US rate case decision added about $11.35 a month to a home electric bill and $5.52 to a gas bill. See medians by year and recent examples.
-- [Which utilities are asking for rate increases now?](https://docketanddollar.com/publications/pending-utility-rate-increases/): 73 pending US electric and gas rate cases by state: how much each utility is asking for and when a decision is expected. Requests total $10.9 billion a year.
+- [Which utilities are asking for rate increases now?](https://docketanddollar.com/publications/pending-utility-rate-increases/): 76 pending US electric and gas rate cases by state: how much each utility is asking for and when a decision is expected. Requests total $11.3 billion a year.
 - [Which states allow utilities the highest ROE?](https://docketanddollar.com/publications/highest-allowed-roe-by-state/): Average allowed return on equity by state since 2022, electric and gas. Florida is highest at 10.33% and Connecticut lowest at 9.22%, against a US average of 9.67%.
 - [How often do utility rate cases settle?](https://docketanddollar.com/publications/how-often-do-rate-cases-settle/): About 71% of US electric and gas rate cases settle in whole or in part, based on 1,147 decisions. See the share by year and state, and what utilities get.

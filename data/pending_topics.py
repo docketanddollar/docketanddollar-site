@@ -37,4 +37,7 @@ PENDING_TOPICS = {
     ('NY', 'Niagara Mohawk (National Grid)', 'Gas'): ['Low-income customers'],
     ('NY', 'Brooklyn Union Gas (KEDNY, National Grid)', 'Gas'): ['Low-income customers'],
     ('NY', 'KeySpan Gas East (KEDLI, National Grid)', 'Gas'): ['Low-income customers'],
+    ('KY', 'Kentucky Utilities', 'Electric'): ['Future test year', 'Riders and surcharges'],
+    ('KY', 'Louisville Gas and Electric', 'Electric'): ['Future test year', 'Riders and surcharges'],
+    ('KY', 'Louisville Gas and Electric (gas)', 'Gas'): ['Future test year', 'Riders and surcharges'],
 }
