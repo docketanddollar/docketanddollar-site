@@ -72,7 +72,7 @@ CSS = (".seo .pwrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:4
        ".seo .paside h2{margin:0 0 8px;font-size:20px}.seo .paside p{margin:0 0 14px}.seo .pbtn{display:inline-block;background:var(--red);color:var(--redInk);padding:10px 16px;text-decoration:none;font-weight:600}"
        ".seo .pbtn.alt{background:none;color:var(--ink);border:1px solid var(--ink)}.seo .pmeta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 24px}"
        ".seo .plist{list-style:none;padding:0;max-width:860px}.seo .plist li{border-top:1px solid var(--line);padding:22px 0}.seo .plist h2{margin:4px 0 6px;border:0;padding:0}.seo .plist small{color:var(--mute)}"
-       ".seo .prel{columns:2 220px;padding-left:18px}"
+       ".seo .prel{columns:2 220px;padding-left:18px}.seo #questions{scroll-margin-top:124px}"
        ".seo .pbody .scroll{margin-bottom:18px}.seo .pfig .pn{display:none}@media(max-width:640px){.seo .pfig .pw{display:none}.seo .pfig .pn{display:block}}"
        "@media(max-width:900px){.seo .pwrap{grid-template-columns:1fr;gap:24px}.seo .paside{position:static}}"
        "@media print{header.top,.ebar,footer,.paside,.pmeta{display:none!important}}")

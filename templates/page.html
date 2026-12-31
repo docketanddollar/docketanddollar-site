@@ -988,7 +988,7 @@ $('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#semail'
 })();
 </script>
 <script>document.querySelectorAll('.dd').forEach(dd=>{const b=dd.querySelector('.ddb'),m=dd.querySelector('.ddm'),its=[...m.querySelectorAll('a')];let t;document.body.appendChild(m);const inside=n=>dd.contains(n)||m.contains(n);
-const place=()=>{const r=b.getBoundingClientRect(),w=Math.min(340,innerWidth-24);m.style.width=w+'px';m.style.top=(r.bottom+2)+'px';m.style.left=Math.max(12,Math.min(r.left-12,innerWidth-w-12))+'px'};
+const place=()=>{const r=b.getBoundingClientRect(),w=Math.min(+m.dataset.w||340,innerWidth-24);m.style.width=w+'px';m.style.top=(r.bottom+2)+'px';m.style.left=Math.max(12,Math.min(r.left-12,innerWidth-w-12))+'px'};
 const open=f=>{clearTimeout(t);if(m.hidden){place();m.hidden=false;b.setAttribute('aria-expanded','true')}if(f)its[0].focus()};
 const close=r=>{m.hidden=true;b.setAttribute('aria-expanded','false');if(r)b.focus()};
 b.addEventListener('click',e=>{e.preventDefault();m.hidden?open(e.detail===0):close()});

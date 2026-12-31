@@ -279,6 +279,16 @@ def tools_menu(root, on):
     cls = ' on" aria-current="page' if on else ''
     return (f'<span class="dd"><a class="ddb{cls}" href="{base}" aria-haspopup="true" aria-expanded="false" aria-controls="ddm-tools">Tools<i aria-hidden="true"></i></a>'
             f'<span class="ddm" id="ddm-tools" role="menu" aria-label="Tools" hidden>{items}</span></span>')
+sys.path.insert(0, os.path.join(ROOT, "data")); from publication_list import PUBS
+def pubs_menu(root, on):
+    """Publications menu: the four newest papers from data/publication_list.py, the common questions and the full list."""
+    base = f"{root}publications/{IX}"
+    items = "".join(f'<a role="menuitem" href="{root}publications/{p["slug"]}/{IX}"><b>{_h.escape(p["title"])}</b><span>{_h.escape(p["sub"])}</span></a>' for p in PUBS[:4])
+    items += f'<a role="menuitem" href="{base}#questions"><b>Common questions</b><span>Short answers from our own data</span></a>'
+    items += f'<a role="menuitem" class="all" href="{base}"><b>All publications</b></a>'
+    cls = ' on" aria-current="page' if on else ''
+    return (f'<span class="dd"><a class="ddb{cls}" href="{base}" aria-haspopup="true" aria-expanded="false" aria-controls="ddm-pubs">Publications<i aria-hidden="true"></i></a>'
+            f'<span class="ddm" id="ddm-pubs" data-w="390" role="menu" aria-label="Publications" hidden>{items}</span></span>')
 _sl = lambda x: re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")
 _uu = sorted({(re.sub(r"\s*\(.*?\)", "", r["utility"]).strip(), r["ukey"]) for r in dec}, key=lambda t: t[0].lower())
 html = html.replace("__SEO_UL__", "".join(f'<li><a href="__ROOT__utilities/{k}/{IX}">{_h.escape(n)}</a></li>' for n, k in _uu))
@@ -291,13 +301,13 @@ import seo_meta
 def make_nav(root, slug):
     on = ' class="on" aria-current="page"'
     n = "".join(tools_menu(root, s2 == slug) if s2 == "tools" else states_menu(root, s2 == slug) if s2 == "states" else '<a href="' + root + s2 + '/' + IX + '"' + (on if s2 == slug else "") + '>' + l2 + '</a>' for s2, l2, *_ in PAGES if s2 != "home")
-    n += '<a href="' + root + 'publications/' + IX + '"' + (on if slug == "publications" else "") + '>Publications</a>'
+    n += pubs_menu(root, slug == "publications")
     return n + '<a href="#contact">Contact</a>'
 for slug, label, title, desc in PAGES:
     root = "" if slug == "home" else "../"
     home = (root + IX) if (root or IX) else "./"
     nav = "".join(tools_menu(root, s2 == slug) if s2 == "tools" else states_menu(root, s2 == slug) if s2 == "states" else f'<a href="{root}{s2}/{IX}"{" class=\"on\" aria-current=\"page\"" if s2 == slug else ""}>{l2}</a>' for s2, l2, *_ in PAGES if s2 != "home")
-    nav += f'<a href="{root}publications/{IX}">Publications</a><a href="#contact">Contact</a>'
+    nav += pubs_menu(root, False) + '<a href="#contact">Contact</a>'
     links = "".join(f'<a href="{root}{s2}/{IX}"><b>{l2}</b><span>{BLURB[s2]}</span></a>' for s2, l2, *_ in PAGES if s2 != "home")
     sel = ",".join(f'main#home>section[data-pg~="{x}"]' for x in (slug, "all"))
     canon = SITE_URL + ("" if slug == "home" else slug + "/")
@@ -328,7 +338,6 @@ seo_pages.PARENTS = parent_pages.parents(dec)
 pages_out += seo_pages.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX)
 pages_out += parent_pages.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
 import publications
-sys.path.insert(0, os.path.join(ROOT, "data")); from publication_list import PUBS
 pages_out += publications.build(html, docs, os.path.join(ROOT, "data"), PUBS, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, None)
 import questions
 _qu, _QS = questions.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
