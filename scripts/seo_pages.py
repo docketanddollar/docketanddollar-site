@@ -19,6 +19,7 @@ E = H.escape
 PARENTS = set()  # parent companies with their own page
 
 def _shell(html, title, desc, canon, nav, home, body, signup_url, root, ix, ld=None):
+    if len(title) > 70: title = title.removesuffix(" | Docket & Dollar")  # search titles stay within 70 characters where possible; search engines show the site name anyway
     head = html[:html.index("</head>")]
     head = (head.replace("__TITLE__", E(title)).replace("__DESC__", E(desc)).replace("__CANON__", canon)
                 .replace("__PAGECSS__", "main#none").replace("__LD__", ld if ld is not None else seo_meta.crumbs(title, canon)).replace("__ROOT__", root).replace("__IX__", ix))
@@ -187,7 +188,7 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
                  + (f', allowed ROE {_p(last["appr_roe"])}' if last["appr_roe"] is not None else "")
                  + ("" if last["appr_rev"] is None else ", no change in revenue" if last["appr_rev"] == 0 else f', {_bm(last["appr_rev"])} granted')
                  + (f' of {_bm(last["req_rev"])} asked' if last["appr_rev"] and last["req_rev"] is not None else "") + ".")
-        title = f"{name} rate cases: allowed ROE and decisions | Docket & Dollar"
+        title = f"{name} rate cases and allowed ROE | Docket & Dollar"
         desc = (f"{name} rate case history: {len(rows)} decision{'s' if len(rows) > 1 else ''} since {first}"
                 + (f", average allowed ROE {_p(roe)}" if roe is not None else "") + f". {lastt} Free, with links to each source.")
         pc = [c for c in cal if _slug(re.sub(r"\s*\(.*?\)", "", c["utility"])) == k]
@@ -204,7 +205,7 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
         code, st = c["code"], c["state"]; rows = [r for r in dec if r["state"] == code]; s = _slug(st)
         figs, roe = _figs(rows) if rows else ("", None)
         ut = sorted({(re.sub(r"\s*\(.*?\)", "", r["utility"]).strip(), r["ukey"]) for r in rows})
-        title = f"{st} utility rate cases, allowed ROE and commissioners | Docket & Dollar"
+        title = f"{st} utility rate cases and allowed ROE | Docket & Dollar"
         desc = (f"{st} electric and gas rate cases: {len(rows)} decisions tracked"
                 + (f", average allowed ROE {_p(roe)}" if roe is not None else "") + f", pending cases and the commissioners of the {c['name']}. Free, with links to each source.")
         ppl = "".join(f'<tr><td>{E(p["name"])}{" (chair)" if p["chair"] else ""}</td><td>{E(_seat(p))}</td><td>{E(("Term ends " + _d(p["end"])) if p.get("end") and re.match(r"^\d{4}-\d{2}-\d{2}$", p["end"]) else (("Term ends " + _ym(p["end"]) + (" (est.)" if p.get("end_est") else "")) if p.get("end") else "–"))}</td></tr>' for p in c["people"])

@@ -240,11 +240,11 @@ PAGES = [
      "Pending electric and gas rate cases across the US: expected decision dates, what each utility is asking for, the next hearings and our estimate of the allowed ROE."),
     ("decisions", "Decisions", "US rate case decisions: allowed ROE and revenue granted | Docket & Dollar",
      "Every recent US electric and gas rate case decision in one free table: revenue asked and granted, ROE asked and allowed, equity ratio, home bill impact and the source behind each figure."),
-    ("states", "States", "State utility commissions, scorecards and commissioners | Docket & Dollar",
+    ("states", "States", "State utility commissions and commissioners | Docket & Dollar",
      "State by state: how each utility commission rules on rate cases, average allowed ROE, and who the commissioners are, how they were chosen and when their terms end."),
     ("utilities", "Utilities", "Utility rate case histories | Docket & Dollar",
      "Rate case history for each US electric and gas utility: allowed ROE, share of the request granted, credit ratings and every decision with its source."),
-    ("tools", "Tools", "Rate case planner, ROE impact calculator and exhibit builder | Docket & Dollar",
+    ("tools", "Tools", "Rate case planner, ROE impact calculator and exhibit builder",
      "Free tools for rate case work: estimate what a commission is likely to allow, see what an ROE change is worth in dollars, and build a comparable-decisions exhibit you can download as a spreadsheet."),
 ]
 PREVIEW = os.environ.get("PREVIEW") == "1"
