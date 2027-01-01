@@ -126,6 +126,7 @@ def roe_page(html, docs, dec, make_nav, site, signup_url, ix, updated):
         g = [r["appr_roe"] for r in rows if r["date"][:4] == y and r["service"] == "Gas"]
         trs.append(f'<tr><td>{y}{" (so far)" if y == cur else ""}</td>{cell(e)}{cell(g)}{cell(e + g)}</tr>')
         data.append((y, e, g))
+    while len(data) > 1 and len(data[0][1]) + len(data[0][2]) < 10: data.pop(0)  # a new year leads once it has 10 decisions
     y0, e0, g0 = data[0]
     d = datetime.date.fromisoformat(updated)
     lead = (f"In {y0}{' so far' if y0 == cur else ''}, US utility commissions allowed an average return on equity of "

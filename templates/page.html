@@ -627,7 +627,7 @@ $('#fst').innerHTML+=st.map(s=>`<option value="${s}">${esc(SN[s])}</option>`).jo
 function rowHTML(r){return `<tr><td class="dd8">${fmtD(r.date)}</td><td><a class="un" href="#u-${r.ukey}">${esc(r.utility)}</a>${r.note?`<small class="dn">${esc(r.note)}</small>`:''}${r.tags.length?`<span class="tg">${r.tags.map(g=>`<button type="button" class="tag topic" data-t="${esc(g)}">${esc(g)}</button>`).join(' ')}</span>`:''}<span class="mo"><button class="more" type="button" data-x="${r.id}" aria-expanded="false">Summary${r.recs.length?' and who recommended what':''}</button></span></td><td><a href="#s-${r.state}">${esc(r.state)}</a></td><td>${esc(r.service)}</td><td class="n">${num(r.req_rev)}</td><td class="n">${num(r.appr_rev)}${r.share!=null?`<br><small class="cut">${r.share<0?'Rate cut':Math.round(r.share)+'%'}</small>`:''}</td><td class="n">${r.req_roe==null&&r.appr_roe==null?'<span class="dash">–</span>':`${r.req_roe!=null?pct(r.req_roe):'–'} / <b>${r.appr_roe!=null?pct(r.appr_roe):'–'}</b>`}</td><td class="n">${r.appr_eq!=null?num(r.appr_eq,1)+'%':'<span class="dash">–</span>'}</td><td class="n bl">${r.bill!=null?`${r.bill<0?'-':'+'}$${num(Math.abs(r.bill),2)}/mo<br><small style="color:var(--mute)">${esc(r.bill_note)}</small>`:'<small style="color:var(--mute)">Not stated</small>'}</td><td>${esc(r.outcome)}</td><td class="src"><a href="${esc(r.url)}">${esc(r.docket)}</a>${r.src_type==='press'?` <span class="tag press" title="Not yet confirmed by the commission's own order. We are checking it.">Source: ${esc(r.src_kind)}</span>`:''}</td></tr><tr class="dx" id="dx-${r.id}" hidden><td colspan="11">${detailHTML(r)}</td></tr>`}
 // average allowed ROE by year and service, as in the national totals
 const YA={};for(const r of DEC)if(r.appr_roe!=null)(YA[r.date.slice(0,4)+r.service]??=[]).push(r.appr_roe);
-const LASTY=DEC.reduce((m,r)=>r.date>m?r.date:m,'').slice(0,4),BYID=new Map(DEC.map(r=>[r.id,r]));
+const BYID=new Map(DEC.map(r=>[r.id,r]));
 const yavg=r=>{const a=YA[r.date.slice(0,4)+r.service];return a&&a.length>=10?{v:+avg(a).toFixed(2),n:a.length}:null};
 const gapPts=(a,b)=>+(a-b).toFixed(2),pv=r=>r.pv!=null?BYID.get(r.pv):null;
 const vsAvg=r=>{const a=r.appr_roe!=null&&yavg(r);if(!a)return'–';const d=gapPts(r.appr_roe,a.v);return d?`${d>0?'+':'−'}${Math.abs(d).toFixed(2)} pts`:'Same'};
@@ -635,7 +635,7 @@ const vsLast=r=>{const p=pv(r);if(!p)return'';const d=gapPts(r.appr_roe,p.appr_r
 const mths=r=>r.months?(m=>m<1?'Under 1 month':m===1?'1 month':m+' months')(Math.round(r.months)):'–';
 function roeText(r){if(r.appr_roe==null)return'';const p=pv(r),a=yavg(r),y=r.date.slice(0,4),cmp=(d,u,o)=>d?`${Math.abs(d).toFixed(2)} percentage points ${d>0?u:o}`:'the same as',t=[];
  if(p){const d=gapPts(r.appr_roe,p.appr_roe);t.push(`${cmp(d,'above','below')} the ${pct(p.appr_roe)} in its last decision (${fmtD(p.date)})`)}
- if(a)t.push(`${cmp(gapPts(r.appr_roe,a.v),'above','below')} the ${y} US average for ${r.service.toLowerCase()} decisions${y===LASTY?' so far':''} (${a.v.toFixed(2)}%, ${a.n} decisions)`);
+ if(a)t.push(`${cmp(gapPts(r.appr_roe,a.v),'above','below')} the ${y} US average for ${r.service.toLowerCase()} decisions${y==='__YEAR__'?' so far':''} (${a.v.toFixed(2)}%, ${a.n} decisions)`);
  return t.length?`${pct(r.appr_roe)} is ${t.join(', and ')}.`:''}
 function topHTML(r){const L=[],eq=v=>num(v,1)+'%',x=roeText(r);
  if(x)L.push(['ROE allowed',x]);
@@ -1187,7 +1187,7 @@ if($('cmpt')){
   $('cmpt').querySelectorAll('th button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k===key)dir=-dir;else{key=k;dir=k==='state'?1:-1}draw()})};
  $('cpy').onchange=draw;$('cps').onchange=draw;draw();if(location.hash==='#compare')addEventListener('load',()=>setTimeout(()=>$('compare').scrollIntoView(),300))}
 // --- National totals
-if($('tot')){const yr=DEC.reduce((m,r)=>r.date>m?r.date:m,'').slice(0,4);
+if($('tot')){const yn={};for(const r of DEC)yn[r.date.slice(0,4)]=(yn[r.date.slice(0,4)]||0)+1;const yr=Object.keys(yn).filter(y=>yn[y]>=10).sort().pop();
  const pend=CAL.filter(c=>c.req_rev!=null),pa=pend.reduce((s,c)=>s+c.req_rev,0);
  const yd=DEC.filter(r=>r.date.startsWith(yr)),both=yd.filter(r=>r.req_rev>0&&r.appr_rev!=null),ask=both.reduce((s,r)=>s+r.req_rev,0),got=both.reduce((s,r)=>s+r.appr_rev,0);
  const er=avg(yd.filter(r=>r.service==='Electric').map(r=>r.appr_roe)),gr=avg(yd.filter(r=>r.service==='Gas').map(r=>r.appr_roe));

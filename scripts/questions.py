@@ -146,9 +146,9 @@ def build(html, docs, dec, cal, coms, make_nav, site, signup_url, ix, updated):
         open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(t); urls.append(url)
     # the section on /publications/
     f_ = os.path.join(docs, "publications", "index.html"); t = open(f_, encoding="utf-8").read()
-    y = updated[:4]; ro = [r["appr_roe"] for r in dec if r.get("appr_roe") is not None and _yr(r) == y and r["service"] in ("Electric", "Gas")]
+    import prerender; y, _a, _c = prerender.latest_roe(dec); ro = [r["appr_roe"] for r in dec if r.get("appr_roe") is not None and _yr(r) == y and r["service"] in ("Electric", "Gas")]
     li = "".join(f'<li><h3><a href="{s}/{ix}">{E(q)}</a></h3><p>{E(done[s]["blurb"])}</p></li>' for s, q in QA)
-    li += f'<li><h3><a href="../allowed-roe/{ix}">What is the average allowed ROE?</a></h3><p>{f"{sum(ro)/len(ro):.2f}% in {y} so far, from {len(ro)} decisions. " if ro else ""}Electric and gas, year by year.</p></li>'
+    li += f'<li><h3><a href="../allowed-roe/{ix}">What is the average allowed ROE?</a></h3><p>{f"{sum(ro)/len(ro):.2f}% in {y}{" so far" if _c else ""}, from {len(ro)} decisions. " if ro else ""}Electric and gas, year by year.</p></li>'
     mark = f'</ul><p><a href="{E(signup_url)}"'
     if t.count(mark) != 1: raise SystemExit("questions.py: the Publications page changed; check where the Common questions section goes")
     t = t.replace(mark, f'</ul><h2 id="questions">Common questions</h2><p class="sub">Short answers from our own data, updated as decisions come in.</p><ul class="plist qlist">{li}' + mark, 1)

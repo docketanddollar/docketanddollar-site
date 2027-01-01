@@ -74,7 +74,8 @@ def q_pending(dec, root, ix, updated, cal, coms):
                 blurb=f"{len(cal)} pending cases by state, asking for ${tot / 1000:,.1f} billion a year in all.", rel=[("calendar/", "", "Rate case calendar, with hearings and sources"), ("tools/", "#billcalc", "Bill impact calculator")])
 
 def q_roe(dec, root, ix, updated, cal, coms):
-    y0 = str(int(updated[:4]) - 4); R = [r for r in dec if r.get("appr_roe") is not None and _yr(r) >= y0]
+    import prerender; y0 = str(int(prerender.latest_roe(dec)[0]) - 4)  # five years up to the newest one with at least 10 decisions
+    R = [r for r in dec if r.get("appr_roe") is not None and _yr(r) >= y0]
     us = _mean([r["appr_roe"] for r in R]); g = _by(R, lambda r: r["_sn"])
     st = sorted(((k, x) for k, x in g.items() if len(x) >= 5), key=lambda t: (-round(_mean([r["appr_roe"] for r in t[1]]), 2), t[0]))
     m = lambda x: _mean([r["appr_roe"] for r in x]); (a, ax), (b, bx), (z, zx) = st[0], st[1], st[-1]
