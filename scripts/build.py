@@ -284,6 +284,7 @@ def pubs_menu(root, on):
     """Publications menu: the four newest papers from data/publication_list.py, the common questions and the full list."""
     base = f"{root}publications/{IX}"
     items = "".join(f'<a role="menuitem" href="{root}publications/{p["slug"]}/{IX}"><b>{_h.escape(p["title"])}</b><span>{_h.escape(p["sub"])}</span></a>' for p in PUBS[:4])
+    items += f'<a role="menuitem" href="{root}allowed-roe/{IX}"><b>Average allowed ROE</b><span>Electric and gas utilities, year by year</span></a>'
     items += f'<a role="menuitem" href="{base}#questions"><b>Common questions</b><span>Short answers from our own data</span></a>'
     items += f'<a role="menuitem" class="all" href="{base}"><b>All publications</b></a>'
     cls = ' on" aria-current="page' if on else ''
@@ -350,7 +351,7 @@ import site_extras
 pages_out += site_extras.methodology(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
 import data_page
 pages_out += data_page.build(html, docs, dec, CAL, coms, COLS, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
-pages_out += site_extras.roe_page(html, docs, dec, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
+pages_out += __import__("roe_page").build(html, docs, dec, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
 site_extras.llms(docs, SITE_URL, dec, CAL, UPDATED, _PAR, PUBS, _QS)
 # First sitemap date for a page not seen before: the newest decision or filing it shows, but not before launch (Dec 23, 2026).
 def _seed(u):
