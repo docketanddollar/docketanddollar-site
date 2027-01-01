@@ -1,23 +1,23 @@
 {
 "https://docketanddollar.com/": [
-"a4aacba8e95806a7",
+"8c2d82fa920c2cc5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/allowed-roe/": [
-"5ec2f5585ace185a",
+"ac9d6d10fff15edc",
 "2027-01-01"
 ],
 "https://docketanddollar.com/calendar/": [
-"57293ce10fc72096",
-"2026-12-31"
+"c08b93aea4db649a",
+"2027-01-01"
 ],
 "https://docketanddollar.com/decisions/": [
-"309d19df79a7ac02",
-"2026-12-31"
+"d53ff0f0cb8e1177",
+"2027-01-01"
 ],
 "https://docketanddollar.com/methodology/": [
-"2bb317a0311e0658",
-"2026-12-31"
+"155eff3c0c065b44",
+"2027-01-01"
 ],
 "https://docketanddollar.com/parents/aes-corp/": [
 "4b5aa741130ae420",
@@ -64,7 +64,7 @@
 "2026-12-26"
 ],
 "https://docketanddollar.com/parents/berkshire-hathaway-energy/": [
-"18d36562bef56765",
+"ee655802f398746d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/parents/bright-horizon-energy/": [
@@ -228,7 +228,7 @@
 "2026-12-30"
 ],
 "https://docketanddollar.com/publications/": [
-"7f9dc42df6070834",
+"b70ee137b300b564",
 "2027-01-01"
 ],
 "https://docketanddollar.com/publications/2027-us-rate-case-outlook/": [
@@ -240,15 +240,15 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/publications/highest-allowed-roe-by-state/": [
-"3ebe335046d04b36",
+"ab01db356af88b70",
 "2027-01-01"
 ],
 "https://docketanddollar.com/publications/how-long-does-a-rate-case-take/": [
-"a81e80c12293b614",
+"17514e924170b40d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/publications/how-often-do-rate-cases-settle/": [
-"788e408f00e42294",
+"6705e1cbdb0debb7",
 "2027-01-01"
 ],
 "https://docketanddollar.com/publications/pending-utility-rate-increases/": [
@@ -256,19 +256,19 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/publications/rate-increase-monthly-bill/": [
-"7f7567e37e1f3ef8",
+"efc4673744ddf035",
 "2027-01-01"
 ],
 "https://docketanddollar.com/publications/share-of-rate-increase-granted/": [
-"83dc4c8c27b06574",
+"da6740cc812c8217",
 "2027-01-01"
 ],
 "https://docketanddollar.com/publications/what-is-a-rate-case/": [
-"7f831b52bed41312",
-"2026-12-31"
+"a2c18d59322b1a83",
+"2027-01-01"
 ],
 "https://docketanddollar.com/rate-case-data/": [
-"27042642fcf955ab",
+"e7b4b395dd322638",
 "2027-01-01"
 ],
 "https://docketanddollar.com/states/": [
@@ -388,8 +388,8 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/states/nevada/": [
-"a9175eb5940a6e6e",
-"2026-12-29"
+"7240d90a32e63c47",
+"2027-01-01"
 ],
 "https://docketanddollar.com/states/new-hampshire/": [
 "bbf8faba5251cfb1",
@@ -492,16 +492,16 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/aep-texas/": [
-"16808156b5575641",
+"01ee08a79c7e3716",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/aes-indiana/": [
-"7069e1fca1af63b0",
-"2026-12-30"
+"925505477177ee06",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/aes-ohio/": [
-"43fd3b38cfd0b9a1",
-"2026-12-30"
+"93b20b46e53ce85d",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/alabama-power/": [
 "3399fc1c3c9e83c4",
@@ -512,7 +512,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/alpena-power/": [
-"2067c5fb461155e0",
+"0ba0c89d8cf2beb7",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/ameren-illinois/": [
@@ -524,15 +524,15 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/anderson-municipal-light-power/": [
-"ce7cb1301138aa1d",
-"2026-12-30"
+"3fcff1e56dbbc2a9",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/appalachian-power-wheeling-power/": [
-"088000d961d695dc",
-"2026-12-30"
+"901b816381ae9134",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/appalachian-power/": [
-"a41bbf4efa3796cc",
+"ff62e0db6221178a",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/arizona-electric-power-cooperative/": [
@@ -540,19 +540,19 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/arizona-public-service/": [
-"acd1495898b4400c",
-"2026-12-30"
+"5ef355c9080f9e17",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/arkansas-electric-cooperative-corporation/": [
-"d426acd84a42db15",
+"072fac09fbd9a5c5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/arkansas-oklahoma-gas/": [
-"058b13797a01e988",
-"2026-12-31"
+"5fe59b16c250b4f1",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/arkansas-valley-electric-cooperative/": [
-"b6a0b5bd8d3de87c",
+"a7336da87df6a2be",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/ashley-chicot-electric-cooperative/": [
@@ -564,7 +564,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/atlantic-city-electric/": [
-"ae9ea5ad06c528ae",
+"829f83d46c98bd8c",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/atmos-energy/": [
@@ -576,7 +576,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/avista-utilities/": [
-"4469722b00d059bc",
+"3e6309dd094a9508",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/b-h-gas/": [
@@ -592,7 +592,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/bear-valley-electric-service/": [
-"006a7a5c9c47ea50",
+"4db4cec9ced42462",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/beauregard-electric-cooperative/": [
@@ -604,44 +604,44 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/big-sandy-rural-electric-cooperative/": [
-"d43c64e5a3ccd537",
+"f852422f51b6771c",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/black-hills-colorado-electric/": [
-"778d02157cd8e71f",
+"ab7b69a833ac65a2",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/black-hills-energy/": [
-"2ed73859db0d1b67",
-"2026-12-29"
+"59c58c292990c835",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/black-hills-power/": [
-"6b72269923f49b38",
-"2026-12-30"
+"9d741fa8367e2d42",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/block-island-utility-district/": [
 "079ce36432cddb93",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/blue-grass-energy-cooperative/": [
-"2297220736870065",
+"7a5c42fd8544198a",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/boonville-municipal-commission/": [
-"4488e9e67522e87e",
+"87f717590295fa09",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/boonville-natural-gas/": [
-"23e728b15273b672",
+"0a3f381f6de25ce5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/boston-gas/": [
-"b03f5cb66a50c136",
-"2026-12-29"
+"b9c9e6996b96e94c",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/brazos-electric-power-cooperative/": [
-"ec36cf5a4fa6c0f4",
-"2026-12-30"
+"fbce824b8cf88fdf",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/brooklyn-union-gas/": [
 "9d3861fcc2e1ee32",
@@ -656,8 +656,8 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/cascade-natural-gas/": [
-"92fefd4b8a101bc3",
-"2026-12-31"
+"9f74f6b61176f843",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/centerpoint-energy-arkla/": [
 "b505341890664553",
@@ -668,7 +668,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/centerpoint-energy-houston-electric/": [
-"b53ee2fa154d2000",
+"55b6850f01980209",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/centerpoint-energy-indiana-north/": [
@@ -676,7 +676,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/centerpoint-energy-indiana-south/": [
-"5b7dbcc2322a4758",
+"0bee950e93bc0e4d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/centerpoint-energy-minnesota-gas/": [
@@ -684,8 +684,8 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/centerpoint-energy-ohio/": [
-"04e19b66ddca96cb",
-"2026-12-31"
+"6d9be240fe0c3b8c",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/centerpoint-energy-texas-gas/": [
 "a78e124416aaf31f",
@@ -696,11 +696,11 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/central-hudson-gas-electric/": [
-"e7cc8ca8e6f9abfa",
+"ae7f9f7ca8fd57b7",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/central-maine-power/": [
-"39e7c9a643386590",
+"a063ca2cb217e7f9",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/central-virginia-electric-cooperative/": [
@@ -720,7 +720,7 @@
 "2026-12-30"
 ],
 "https://docketanddollar.com/utilities/chugach-electric-association/": [
-"00824d1f4557e4c4",
+"10ee9d00e807c770",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/citipower/": [
@@ -736,15 +736,15 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/clark-energy-cooperative/": [
-"b2e6e635153bef3f",
+"b435c74c279a2670",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/cleco-power/": [
-"ffa13b5a00a74fb6",
+"91e6f86ae7358c48",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/college-station-electric-utility/": [
-"1dc95028c6369091",
+"aa8143aa2948296b",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/colorado-natural-gas/": [
@@ -776,8 +776,8 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/community-natural-gas/": [
-"2e25417393ed8c16",
-"2026-12-31"
+"d4ce6cfc58945fc8",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/concordia-electric-cooperative/": [
 "f09e555762349103",
@@ -792,16 +792,16 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/consolidated-edison/": [
-"6b817bb588760db3",
-"2026-12-30"
+"d3e939c73bd313f2",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/consumers-energy/": [
-"2cadddd244af15be",
-"2026-12-31"
+"32652eade0551793",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/corning-natural-gas/": [
-"58d79a5d88707d7c",
-"2026-12-31"
+"528fe1b658b63712",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/craig-botetourt-electric-cooperative/": [
 "5ea12ca12edafac0",
@@ -812,11 +812,11 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/cross-texas-transmission/": [
-"b7db289bee2a83a3",
+"9b6df4f2e22fcfdb",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/cumberland-valley-electric/": [
-"427c7a7d95f2f75d",
+"dd087f70abfb8851",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/cut-bank-gas/": [
@@ -824,16 +824,16 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/dakota-electric-association/": [
-"7375d63aa9ceb4d1",
-"2026-12-30"
+"fc0ab880e7e488a5",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/delmarva-power-light/": [
-"805eb88ef99366db",
-"2026-12-31"
+"8d3d9a6978393653",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/delta-natural-gas/": [
-"2c472a78e017c2d7",
-"2026-12-31"
+"31ebce1241af201c",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/delta-north-louisiana-gas/": [
 "89be962eae337329",
@@ -844,7 +844,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/denton-municipal-electric/": [
-"45d28afd49455b16",
+"ac51699d0b922432",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/dixie-electric-membership-corporation/": [
@@ -856,35 +856,35 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/dominion-energy-south-carolina/": [
-"8f37605d19cfb1a8",
-"2026-12-30"
+"31c39b812faff647",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/dominion-energy-virginia/": [
-"36e22512314d8752",
+"669fb12ac08b8ec8",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/dte-electric/": [
-"17f49a00f6adf5cf",
-"2026-12-31"
+"2c925f066fbfe87d",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/dte-gas/": [
-"06b2272497ac60fc",
-"2026-12-31"
+"52385363dc347484",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/duke-energy-carolinas/": [
-"8a71ee27840ade56",
-"2026-12-30"
+"34604a36ff74d8b8",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/duke-energy-florida/": [
-"debdb5d574514c78",
+"0f02ef5de35ca8ae",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/duke-energy-indiana/": [
-"5daa065e2671ff00",
+"97aeb6cc41ee328e",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/duke-energy-kentucky/": [
-"d24054a35ece85c2",
+"15640fd4fb6179de",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/duke-energy-ohio/": [
@@ -892,39 +892,39 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/duke-energy-progress/": [
-"87df8754c913158d",
-"2026-12-30"
+"dab47909eb3c7e3e",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/duncan-valley-electric-cooperative/": [
 "69b0b1cf03a4adeb",
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/duquesne-light/": [
-"f22e595febe6f8de",
+"5590749094ab8eea",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/east-kentucky-power-cooperative/": [
-"b51b89a9b0fdc1e8",
-"2026-12-31"
+"91a4e8ae7262a353",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/east-texas-electric-cooperative/": [
 "4d8248db6d811b01",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/easton-utilities/": [
-"22e7af6e7c9ce48e",
+"390156488ee83d7b",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/el-paso-electric/": [
-"7f326e44a0ea7b8f",
-"2026-12-30"
+"788932a793fa005b",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/electric-transmission-texas/": [
-"b3b9cc295807bd9f",
+"a9929918f8e265c8",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/elizabethtown-gas/": [
-"bcf5d55e311b78fe",
+"021102befc7a6ce4",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/elkton-gas/": [
@@ -932,8 +932,8 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/empire-district-electric/": [
-"ad4ea3f8ca934fca",
-"2026-12-30"
+"ae6a8ac3971b4974",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/empire-district-gas/": [
 "7a8c56cd5f5fbacd",
@@ -956,15 +956,15 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/enstar-natural-gas/": [
-"96208c24ae955af5",
-"2026-12-31"
+"4f23aa2034fcfca0",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/entergy-arkansas/": [
 "c4fd42e4edba0f94",
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/entergy-louisiana/": [
-"ca3fe294eb0b498d",
+"2c924f250984e9ac",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/entergy-mississippi/": [
@@ -976,7 +976,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/entergy-texas/": [
-"f414c3db27cc59ef",
+"10bebe0eba7fdde8",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/epcor-gas-texas/": [
@@ -988,19 +988,19 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/evergy-kansas-central/": [
-"d9237b7a980c5980",
+"133d44bc00241aa1",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/evergy-kansas-metro/": [
-"e1abc04007cd53ec",
+"f77aea2583a2474d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/evergy-missouri-metro/": [
-"be1b8124f7153309",
-"2026-12-30"
+"09671541fce6bcc1",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/evergy-missouri-west/": [
-"70760296404cd711",
+"41212ec948b0604e",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/eversource-gas-company-of-massachusetts/": [
@@ -1008,8 +1008,8 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/farmers-rural-electric-cooperative/": [
-"6bd9baa5dacb6efb",
-"2026-12-30"
+"fcc08c7fb03eb8d2",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/fayette-electric-cooperative/": [
 "b9529bc01c5ac834",
@@ -1020,15 +1020,15 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/fishers-island-electric/": [
-"be20a4e6bc34a340",
+"f2f09777a7cc764c",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/fitchburg-gas-and-electric/": [
-"e8f0b3427e0cc2d6",
-"2026-12-30"
+"88c5c9cf4fb0bcb0",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/fleming-mason-energy-cooperative/": [
-"54d504f592b7b6aa",
+"90b8dcca52e27240",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/floresville-electric-light-power-system/": [
@@ -1036,15 +1036,15 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/florida-city-gas/": [
-"94dda77a087dcf81",
-"2026-12-31"
+"fa19fe8ff510d6ea",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/florida-power-light/": [
-"9c79847eb67e82d5",
+"b9ab1c7503899aa5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/florida-public-utilities/": [
-"2c7a01726689f4c5",
+"f547bfc0c22c75d3",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/fort-cobb-fuel-authority/": [
@@ -1060,7 +1060,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/georgia-power/": [
-"288e51e94e41f1b3",
+"99ed3f26794de50d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/geus/": [
@@ -1072,7 +1072,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/golden-spread-electric-cooperative/": [
-"16572e887f6fcf0f",
+"0dd5ba97678a92e9",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/grayson-rural-electric-cooperative/": [
@@ -1088,15 +1088,15 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/green-mountain-power/": [
-"ac660087eb5e5d61",
-"2026-12-30"
+"84d1cb474f774941",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/gulf-power/": [
 "49edcaaf0ad11254",
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/hagerstown-light-department/": [
-"209e2648cc7f995a",
+"2506ec883b4118d5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/hamilton-municipal-utilities-commission/": [
@@ -1120,11 +1120,11 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/idaho-power/": [
-"3401314bd9ed5025",
-"2026-12-30"
+"6ce8fd167416cc0b",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/indiana-michigan-power/": [
-"07b09a89c64ac8c6",
+"97964e63707f559d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/indiana-natural-gas/": [
@@ -1132,7 +1132,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/indiana-utilities-corporation/": [
-"7a223cc7b7e8e29e",
+"2d7fafbd779e2f18",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/inter-county-energy-cooperative/": [
@@ -1140,31 +1140,31 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/intermountain-gas/": [
-"b814b75d6a9f938b",
-"2026-12-31"
+"fa5c1e90786eccfb",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/interstate-power-and-light/": [
-"10928202e393a0cf",
+"659d0bd3d4f58c93",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/jackson-energy-cooperative/": [
-"8933aea6e16657f6",
+"e8a1fbfa09adaf10",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/jackson-purchase-energy/": [
-"e83bf2f2ecff33a5",
+"b1021e7feb5790f2",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/jamestown-board-of-public-utilities/": [
-"0991f2de490baf80",
-"2026-12-31"
+"7ba9d57a58bd0053",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/jefferson-davis-electric-cooperative/": [
 "070e0af18e2c7957",
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/jersey-central-power-light/": [
-"5064ccfb7805e8a1",
+"1d6067295a60d4be",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/johnson-county-gas/": [
@@ -1180,11 +1180,11 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/kauai-island-utility-cooperative/": [
-"8a9ab44757c4b910",
+"a334ae3128ce10d5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/kenergy/": [
-"14ef085b9919253a",
+"6e0fc7e1301062ff",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/kentucky-frontier-gas/": [
@@ -1192,12 +1192,12 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/kentucky-power/": [
-"ffab7f1074d5e10f",
-"2026-12-31"
+"8674e605cb470149",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/kentucky-utilities/": [
-"91333060eed97a6b",
-"2026-12-31"
+"58397b68066eb875",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/kerrville-public-utility-board/": [
 "7420b598544b2a2f",
@@ -1216,7 +1216,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/lcra-transmission-services/": [
-"4a03ae1b14769f65",
+"9fdb41eb0be243c7",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/ldc/": [
@@ -1228,27 +1228,27 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/liberty-utilities/": [
-"40a2f5a3ee62daad",
-"2026-12-31"
+"ad3d814c15b4357c",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/licking-valley-rural-electric-cooperative/": [
-"65412facd6cb0088",
+"1150050caf9e3a3a",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/lone-star-transmission/": [
-"97c3a5d622eb062b",
-"2026-12-30"
+"1a59db23437cf657",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/louisville-gas-and-electric/": [
-"e39b40270e674d85",
-"2026-12-31"
+"89df000f88041bb7",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/lubbock-power-light/": [
-"39cd314b646fc0a4",
+"5170ea8f992d5694",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/madison-gas-and-electric/": [
-"aee7ee6c04192e84",
+"0989955fa029a63a",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/martin-gas/": [
@@ -1256,7 +1256,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/massachusetts-electric/": [
-"d09836aa152dbbbe",
+"25e0a8ddece8e50c",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/massena-electric-department/": [
@@ -1268,7 +1268,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/meade-county-rural-electric-cooperative/": [
-"d54fc497d04d2853",
+"a8de6db14181cfb7",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/metropolitan-edison/": [
@@ -1276,7 +1276,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/michigan-gas-utilities/": [
-"ba45529774c57c4a",
+"b22fd4749e602743",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/midamerican-energy/": [
@@ -1292,7 +1292,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/minnesota-power/": [
-"10272aa7b8903e90",
+"40ad3432745eb297",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/mississippi-power/": [
@@ -1308,27 +1308,27 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/mon-power-potomac-edison/": [
-"e0cdfe0279440f64",
-"2026-12-30"
+"8384f8f578051734",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/montana-dakota-utilities/": [
-"f34ea9c9ba81368c",
-"2026-12-30"
+"6eccab74f313092a",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/mountaineer-gas/": [
 "4b7eb8e00b629a83",
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/mt-carmel-public-utility/": [
-"674b93ee70de8558",
-"2026-12-30"
+"8571f6ebd22190d5",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/natgas/": [
 "2086be3bbe5f7d4b",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/national-fuel-gas-distribution/": [
-"00ab5b4fa596acc9",
+"5e2d27587ce621e5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/navitas-ky-ng/": [
@@ -1340,15 +1340,15 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/nevada-power/": [
-"a82479155360aaad",
-"2026-12-30"
+"95c08584f37af84f",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/new-braunfels-utilities/": [
-"357e40f697226a75",
+"b254ba4df21cce5a",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/new-jersey-natural-gas/": [
-"6860c2229bcf8b83",
+"89048815ea4ff7c0",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/new-mexico-gas-company/": [
@@ -1356,15 +1356,15 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/new-river-light-and-power/": [
-"8a0849f2dfadb6bc",
+"f9871a7242212081",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/new-york-state-electric-gas/": [
-"d9f6ffed68ce7686",
+"49de3159e97833e5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/niagara-mohawk/": [
-"bc9921b5000ee2e9",
+"91ec870ab535545d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/nicor-gas/": [
@@ -1372,7 +1372,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/nipsco/": [
-"8df80dde01e4f730",
+"31609cca6c239edf",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/nolin-rural-electric-cooperative/": [
@@ -1384,7 +1384,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/northeast-louisiana-power-cooperative/": [
-"a52b453c5093eb7e",
+"50ec119bdc5030e5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/northeast-ohio-natural-gas/": [
@@ -1392,7 +1392,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/northeast-oklahoma-electric-cooperative/": [
-"4f5cd7ce5fdbad5a",
+"a06f078128aa87b3",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/northern-neck-electric-cooperative/": [
@@ -1404,16 +1404,16 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/northern-states-power-wisconsin/": [
-"7053ea565f777f6a",
-"2026-12-31"
+"88c615e5eb823833",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/northern-utilities/": [
 "2fe85eed58003a37",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/northwestern-energy/": [
-"e99f78d1f48b4440",
-"2026-12-30"
+"edc5a2a8ce76c677",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/nstar-electric/": [
 "170a6a6af6799cd3",
@@ -1424,23 +1424,23 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/nw-natural/": [
-"7a313ecb5b9159da",
-"2026-12-31"
+"ddab867c59f1add8",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/ohio-edison-cleveland-electric-illuminating-toledo-edison/": [
-"7ddd1439882b61c4",
+"57db4eac1a6c08cf",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/ohio-power/": [
-"290ee36b048a11a5",
-"2026-12-30"
+"7cbbf0284068c500",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/ohio-valley-gas/": [
-"a16b649173956fb6",
+"b84da5279f917173",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/oklahoma-gas-and-electric/": [
-"27db264e67c1ab08",
+"5865692abfc4c7e0",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/oklahoma-natural-gas/": [
@@ -1452,43 +1452,43 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/oncor-electric-delivery/": [
-"507d20a0a9d2daf5",
-"2026-12-30"
+"2fdac1f7b74aa21b",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/orange-and-rockland-utilities/": [
-"9c7fd23f8e5c7043",
+"2210b14e7504e0d9",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/otter-tail-power/": [
-"756baeeb3a703bcb",
-"2026-12-30"
+"ce4ee734126c3f64",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/pacific-gas-and-electric/": [
-"7a55906db262f8b7",
-"2026-12-31"
+"8c303579ed505a3f",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/pacific-power/": [
-"6c3849686c2fa535",
+"7faa7c1136963a05",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/panola-harrison-electric-cooperative/": [
-"1931b574e1fbf2b8",
+"c6073645d9c50f2d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/pascoag-utility-district/": [
-"8647fab441176348",
+"8366513d2d235328",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/peco-energy/": [
-"87f81e288354ad19",
+"a9bb8ad5ab16b85d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/penn-yan-municipal-utilities-board/": [
-"e5ed78428e479222",
+"11150820e4d2e142",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/pennsylvania-electric/": [
-"745688c111bd56ec",
+"dadbd9e09809da1e",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/pennsylvania-power/": [
@@ -1504,8 +1504,8 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/peoples-gas-system/": [
-"7024743a7857b4a9",
-"2026-12-31"
+"71caf4b2e7ab2c44",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/peoples-natural-gas/": [
 "8b617ec6dae51b20",
@@ -1516,8 +1516,8 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/piedmont-natural-gas/": [
-"f0989fcab363efab",
-"2026-12-31"
+"4762367d7827b335",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/pierre-part-natural-gas/": [
 "eef44a0527e076f7",
@@ -1536,31 +1536,31 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/portland-general-electric/": [
-"a44ec9c0b59edcb3",
+"68de1515c9e99cb1",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/potomac-edison/": [
-"959c83f7bb7d011e",
+"c3600884b4efcdfa",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/potomac-electric-power/": [
-"60c854b6a11082c8",
-"2026-12-30"
+"5e48ef14cef85f43",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/ppl-electric-utilities/": [
-"63236608465d2f48",
-"2026-12-30"
+"8d54e95bd4722b81",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/public-service-co-of-colorado/": [
-"b1c5927ebc193cf9",
-"2026-12-31"
+"d9a2de66c173ec60",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/public-service-co-of-new-hampshire/": [
-"433e98cbbbf1b959",
-"2026-12-30"
+"5589c736a6243127",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/public-service-co-of-new-mexico/": [
-"e3d77a487076e858",
+"f25ec1e5e3e041bd",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/public-service-co-of-north-carolina/": [
@@ -1568,15 +1568,15 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/public-service-co-of-oklahoma/": [
-"a34b565f960c84f5",
-"2026-12-30"
+"4dcc184722378947",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/public-service-electric-gas/": [
-"ffc318cced4fb850",
+"8d6d9ed6b6d42566",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/puget-sound-energy/": [
-"7a80beebea20ac45",
+"64666989cc640c8a",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/rappahannock-electric-cooperative/": [
@@ -1588,8 +1588,8 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/rhode-island-energy/": [
-"0e865f55a3ec17ca",
-"2026-12-30"
+"762f23fe67f69e7a",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/richmond-power-light/": [
 "2e38651dcb3afda0",
@@ -1604,47 +1604,47 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/rochester-gas-and-electric/": [
-"ee75087c828c5b8c",
+"cd15577096dd69c2",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/rockland-electric/": [
-"ee88f5afd5b9778a",
-"2026-12-30"
+"f1d1bf64c068d987",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/rocky-mountain-natural-gas/": [
 "cc01df1a16937181",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/rocky-mountain-power/": [
-"d9a836c1ab76115a",
-"2026-12-30"
+"db1f8a4cb24271f2",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/salamanca-board-of-public-utilities/": [
 "24ee5a1d7b61342d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/san-diego-gas-electric/": [
-"e4e7a0745f2eb799",
-"2026-12-31"
+"92d400fe4ab762e6",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/sebring-gas-system/": [
 "b956587f3a608faf",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/semco-energy-gas/": [
-"52137b47a8f03452",
-"2026-12-30"
+"2f2912fd94eb0088",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/sentra-corporation/": [
 "299966c588d10a75",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/sharyland-utilities/": [
-"a6dbcd86eba71458",
+"3e322ea29d829d87",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/shelby-energy-cooperative/": [
-"e5a7e0cb01515e06",
+"b1aaa6ce97187bd5",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/shenandoah-valley-electric-cooperative/": [
@@ -1652,12 +1652,12 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/sienergy/": [
-"0ff0af44f74f9f0d",
-"2026-12-30"
+"bee882f16cf9c4ea",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/sierra-pacific-power/": [
-"1a67d59fdfbfd4bc",
-"2026-12-30"
+"3b93063421eda532",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/socorro-electric-cooperative/": [
 "83c35e61f3e1783d",
@@ -1676,11 +1676,11 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/south-jersey-gas/": [
-"0aed15649737286b",
-"2026-12-31"
+"bd9b94d2c12c102a",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/south-kentucky-rural-electric-cooperative/": [
-"a02f5a4327129e54",
+"f8617fa1f83f0b61",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/south-louisiana-electric-cooperative-association/": [
@@ -1688,19 +1688,19 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/southern-california-edison/": [
-"13a1c2543e6570f7",
-"2026-12-31"
+"adedac607b9b6551",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/southern-california-gas/": [
-"2ec9cb2077d7cf39",
-"2026-12-31"
+"983a9d599257a3ed",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/southern-connecticut-gas/": [
 "b0bf9ff8eb469f0a",
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/southern-maryland-electric-cooperative/": [
-"edd931a972176824",
+"e07ad1a3c28b0f77",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/southern-pioneer-electric/": [
@@ -1712,19 +1712,19 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/southwest-gas/": [
-"bdcee89c18eaea58",
-"2026-12-31"
+"1972f4bea47c6e77",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/southwest-louisiana-electric-membership-corporation/": [
-"559e5822e182b58c",
+"f957a0da84c1565f",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/southwestern-electric-power/": [
-"4064b4ee0927786c",
-"2026-12-30"
+"2877a37e3ed3a5bb",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/southwestern-public-service/": [
-"a1b3a8a28999afa2",
+"dc128faba9887d45",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/spire-alabama/": [
@@ -1752,7 +1752,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/st-joe-natural-gas/": [
-"5b52d330b4dfa928",
+"2ed2ccebaacc3159",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/suburban-natural-gas/": [
@@ -1768,7 +1768,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/summit-utilities-arkansas/": [
-"222d3c9f96f74d2a",
+"e3fd271f03d844c9",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/summit-utilities-oklahoma/": [
@@ -1776,7 +1776,7 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/superior-water-light-and-power/": [
-"f235cc7a587e7706",
+"26cfe82c016d08df",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/switzerland-county-natural-gas/": [
@@ -1792,36 +1792,36 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/tampa-electric/": [
-"65ac74c59e7fb55a",
+"50975f6778c2c070",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/taylor-county-rural-electric-cooperative/": [
-"61bf3ccc9582d816",
+"8b89c549264c3a93",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/texas-gas-service/": [
-"09f640313a860a1b",
-"2026-12-31"
+"e18508911ef4634c",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/texas-new-mexico-power/": [
-"b6f84929b7a4980b",
-"2026-12-30"
+"5c10665cfd3384f6",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/thurmont-municipal-light-company/": [
-"f33e71b15bc8ef87",
-"2026-12-30"
+"263bfda6fbb046f7",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/trico-electric-cooperative/": [
 "2304ddb6cd2ba0e1",
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/tucson-electric-power/": [
-"e2bfe513131e22b0",
-"2026-12-30"
+"2ca3bba552f45c66",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/ugi-electric/": [
-"d51d57f8df8d0e8a",
-"2026-12-30"
+"342f5bcf3df81443",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/ugi-penn-natural-gas/": [
 "fabe84e0708c3b26",
@@ -1832,39 +1832,39 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/united-illuminating/": [
-"dfba2735014cfbdb",
-"2026-12-30"
+"5e16033f04dedc68",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/unitil-energy-systems/": [
-"75de8b31d3cd9555",
-"2026-12-30"
+"f9805251aa52e4dd",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/uns-electric/": [
-"549ba3aa585f9491",
+"9502a5f5ab3b424d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/uns-gas/": [
-"e51d2693be8e27b9",
-"2026-12-31"
+"41c9077acc0bd24d",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/upper-michigan-energy-resources/": [
-"75cca624438d47c9",
+"d1f69e1df1e358d9",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/upper-peninsula-power/": [
-"c41b18d10482e855",
-"2026-12-30"
+"b2bff38413529392",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/valley-energy/": [
-"50c4559c4939e277",
-"2026-12-29"
+"dfbca1ab5b48d4aa",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/valley-gas/": [
 "c3415162c19c018d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/vermont-electric-cooperative/": [
-"e26d153304cbbd56",
+"586352665dfabd01",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/vermont-gas-systems/": [
@@ -1872,7 +1872,7 @@
 "2026-12-31"
 ],
 "https://docketanddollar.com/utilities/versant-power/": [
-"2d1d1b49169dcb8c",
+"f74cfeed9773fb28",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-akron-electric/": [
@@ -1884,11 +1884,11 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-arcade-electric/": [
-"905dad249d4af2be",
-"2026-12-30"
+"1d51a9e7ba6bf456",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-bangor-electric/": [
-"a15222bedff7cc95",
+"87a62ecc705c715d",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-churchville-electric/": [
@@ -1896,7 +1896,7 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-endicott-electric/": [
-"d5b69b81c3fdf9c6",
+"41fea906af14ec8a",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-fairport-electric/": [
@@ -1904,56 +1904,56 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-freeport-electric/": [
-"7e96e3e3f8cb0120",
-"2026-12-30"
+"7dce591c65547ccf",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-greene-electric/": [
-"f47fb5fb48d5110d",
-"2026-12-30"
+"364768f67890be19",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-groton-electric/": [
 "1b6fdf76b4878590",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-philadelphia-electric/": [
-"603a519d8b002612",
+"0a82f1e076d1f024",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-richmondville-electric/": [
-"ea12c7bba31b9450",
-"2026-12-30"
+"09e7e8f80f941e37",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-rouses-point-electric/": [
-"1acd535716d37def",
-"2026-12-30"
+"cb4cd0a202934c39",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-silver-springs-electric/": [
 "480ae18a999ce3e8",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-spencerport-electric/": [
-"c8f3f7c519c587d0",
+"2e723e15be6de063",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-theresa-electric/": [
-"46540e47abfadff1",
+"bdebdcca50d19af4",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-wellsville-electric/": [
-"69866507b8e0a449",
+"2de44e09d9b64710",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/village-of-westfield-electric/": [
-"9d1123bf831c4a44",
+"27ae7b6af00bb441",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/virginia-natural-gas/": [
-"f21224a8e2da3725",
-"2026-12-31"
+"0109a9a1c2f25e06",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/washington-gas-light/": [
-"340a7df06f264543",
-"2026-12-31"
+"f9a190668e106acd",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/washington-st-tammany-electric-cooperative/": [
 "24b95fe97d1cfa4b",
@@ -1964,15 +1964,15 @@
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/west-coast-gas/": [
-"aa17d74e7ca73d25",
-"2026-12-31"
+"5d8bcead96e79899",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/west-penn-power/": [
 "a95597d3e8f5e502",
 "2026-12-29"
 ],
 "https://docketanddollar.com/utilities/west-texas-gas-utility/": [
-"168eb644266e8a77",
+"7f3a896534d94c39",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/western-carolina-university/": [
@@ -1988,24 +1988,24 @@
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/wind-energy-transmission-texas/": [
-"79da0c85bbc036b8",
+"9ee6136d0a07dbda",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/wisconsin-electric-power/": [
-"1068351a0459c96a",
-"2026-12-30"
+"a190c6f3ab3c8a3e",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/wisconsin-gas/": [
-"fd91f2283584ce55",
-"2026-12-31"
+"ba005bb254635b7a",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/wisconsin-power-and-light/": [
-"545ab124402834f9",
+"23c8aa0c871e0dee",
 "2027-01-01"
 ],
 "https://docketanddollar.com/utilities/wisconsin-public-service/": [
-"2998349a5a5d6275",
-"2026-12-30"
+"197d571b4c15df20",
+"2027-01-01"
 ],
 "https://docketanddollar.com/utilities/yankee-gas/": [
 "33a42afb4faad33e",

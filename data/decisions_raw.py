@@ -4156,5 +4156,16 @@ D[-1].update(filed="2026-05-20", appr_rb=587.076924, req_ror=8.15, req_cod=5.04,
              fsrc={"appr_rev": _ky99, "bill": _ky99, "bill_note": ("The Lane Report, Dec 29, 2026", "https://lanereport.com/191078/2026/12/columbia-gas-kentucky-rate-increase-2026/")})
 LABELS = {"Future test year": ["2026-00099"]}
 
+# Sierra Pacific Power electric, Nevada 22-06014. The order is a copy the commission emailed to us (commission-emails/nevada-orders/); there is no direct public link,
+# so the url is the commission's public document search. Figures read from pages 8, 9, 31, 35, 36, 311 of the order.
+_nv22 = ("NV Energy customer notice, Jul 2022", "https://www.nvenergy.com/publish/content/dam/nvenergy/bill_inserts/2022/07_jul/GRC_Notice_North_2022-07_1_31.pdf")
+pr("NV", "Sierra Pacific Power (NV Energy)", "Berkshire Hathaway Energy", "Electric", "22-06014", "2023-02-16", 88.0, None, 10.1, 9.5, 54.9, 52.4, "Fully litigated",
+   "Granted in part. The date is the commission's modified final order; a first order came in December 2022. The order does not state the dollar amount granted. The amount asked is the company's rounded figure.",
+   "Nevada PUC modified final order, Feb 16, 2023 (supplied by the commission; search for docket 22-06014)", "https://puc-onbase.nv.gov/", t="order")
+D[-1].update(filed="2022-06-06", req_ror=7.47, appr_ror=6.95, appr_cod=4.14,
+             roe_why="Kept the ROE at 9.50%, as its staff recommended, and found that the company's own analysis averages 9.55% once corrected.",
+             fsrc={"req_rev": _nv22})
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

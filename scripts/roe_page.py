@@ -64,7 +64,7 @@ def build(html, docs, dec, coms, make_nav, site, signup_url, ix, updated):
             x = by[s].get(y)
             if not x: continue
             v, a = roe(x), ask(x)
-            tr += (f'<tr><td>{y}{" (so far)" if y == cur else ""}</td><td class="n"><b>{mean(v):.2f}%</b></td><td class="n">{med(v):.2f}%</td><td class="n">{f"{mean(a):.2f}%" if a else "–"}</td>'
+            tr += (f'<tr><td>{y}{" (so far)" if y == cur else ""}</td><td class="n"><b>{mean(v):.2f}%</b></td><td class="n">{med(v) + 1e-9:.2f}%</td><td class="n">{f"{mean(a):.2f}%" if a else "–"}</td>'
                    f'<td class="n o">{min(v):.2f}% to {max(v):.2f}%</td><td class="n">{len(v)}</td></tr>')
         return ('<table class="roet"><thead><tr><th>Year</th><th class="n">Average allowed</th><th class="n">Median allowed</th><th class="n">Average asked</th><th class="n o">Lowest to highest</th><th class="n">Decisions</th></tr></thead>'
                 f'<tbody>{tr}</tbody></table>')
