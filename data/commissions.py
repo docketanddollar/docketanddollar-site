@@ -70,7 +70,7 @@ R = {
  "CT": ["Thomas Wiehl*", "David Arconti Jr.", "Janice Beecher", "Holly Cheeseman", "Everett Smith"],
  "DE": ["Harold Gray*", "Regina A. Iorii", "Michael T. Richard", "Robert C. Wheatley", "Anthony J. DePrima"],
  "FL": ["Gary Clark", "Mike La Rosa", "Gabriella Passidomo Smith", "Bobby Payne", "Ana Ortega"],
- "GA": ["Jason Shaw (R)", "Alicia Johnson (D)", "Peter Hubbard (D)", "Lauren McDonald Jr. (R)", "Stan Wise"],
+ "GA": ["Jason Shaw (R)*", "Alicia Johnson (D)", "Peter Hubbard (D)", "Lauren McDonald Jr. (R)", "Shelia Edwards (D)"],
  "HI": ["Jon Itomura*", "Naomi Kuwaye", "Colin Yost"],
  "ID": ["Edward Lodge*", "John Hammond", "Dayn Hardie"],
  "IL": ["Doug Scott", "Michael Carrigan", "Ann McCabe", "Stacey Paradis", "Conrad Reddick"],

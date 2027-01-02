@@ -256,4 +256,6 @@ T = {
  ('AL', 'Chris Beeker III'): ('2024-09-23', '2027-01', 'https://www.sos.alabama.gov/alabama-votes/voter/election-data', "appointed to finish his father's unexpired Place 2 term; Jim Zeigler (R) won the seat on Nov 3, 2026", 'https://psc.alabama.gov/wp-content/uploads/2026/01/2025-APSC-Annual-Report-FINAL-a.pdf'),
  ('LA', 'Eric Skrmetta'): ('2009-01-01', '2026-12-31', 'https://voterportal.sos.la.gov/static/2026-11-03/resultsRace/Multiparish', 'Stephanie Hilferty (R) won the District 1 seat on Nov 3, 2026'),
  ('LA', 'Foster Campbell'): ('2003-01-01', '2026-12-31', 'https://voterportal.sos.la.gov/static/2026-11-03/resultsRace/Multiparish', 'John Atkins (R) won the District 5 seat on Nov 3, 2026'),
+ # Georgia, Jan 2, 2027: commission page.
+ ("GA", "Shelia Edwards"): ("2027-01-01", "2032-12-31", "https://psc.ga.gov/about-the-psc/commissioners/shelia-edwards/", "elected Nov 3, 2026, to the District 5 seat"),
 }
